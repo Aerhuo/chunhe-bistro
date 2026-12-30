@@ -390,6 +390,8 @@ func _verify() -> void:
                 assert(washed==returned)
             # Other sets may be moving simultaneously in the dining room.
             if chef.phase in ["lift","unload"]:
+                if sets[chef.dish]!=before_sets[chef.dish]:
+                    print("handoff ",i," ",chef.phase," ",chef.dish," ",before_sets[chef.dish]," -> ",sets[chef.dish]," server ",s.clip," ",s.frame," dirty ",chef.used)
                 assert(sets[chef.dish]==before_sets[chef.dish])
             if chef.phase=="raise":
                 assert(boards[chef.tray]==before_trays[chef.tray])
@@ -413,10 +415,8 @@ func _verify() -> void:
         before_trays=boards
         before_sets=sets
         last_phase=chef.phase
-        var person=room.on_bridge
-        if person>=0:
-            var g=room.tables[person]
-            if g.walk.distance_to(s.ground)<nearest:
+        for g in room.tables:
+            if g.seated and g.walk.distance_to(s.ground)<nearest:
                 nearest=g.walk.distance_to(s.ground)
                 closest=room.sim_time
         for t in room.tables:

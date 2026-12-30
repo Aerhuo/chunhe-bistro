@@ -24,6 +24,7 @@ func _run() -> void:
         assert(length==absf(seat.x-end.x)+absf(seat.y-end.y))
         print("Seat ",t.id," length ",length," aligned exit ",path)
     var seen:={}
+    var opposing:=false
     var cash:=0
     for i in range(25*300):
         var previous:Array=room.tables.map(func(t):return t.state)
@@ -36,12 +37,15 @@ func _run() -> void:
                 # The last floor row is still a transverse walkway.
                 if t.walk.y>room.Plan.GATE.y:
                     assert(t.walk.x==room.Plan.BRIDGE_X)
-            if t.state=="enter":
-                assert(room.departures.is_empty())
+            if t.state=="enter" and t.walk.y>room.Plan.THRESHOLD.y:
+                for g in room.departures:
+                    if absf(g.walk.y-t.walk.y)<1.5:
+                        opposing=true
+                        assert(absf(room._walker_point(t).x-room._walker_point(g).x)>=10)
         assert(cash==room.cash)
         for g in room.departures:
             assert(g.walk.x==room.Plan.BRIDGE_X)
-    assert(seen.size()==4 and cash>0)
-    print("All exits seen, cash ",cash," no table coin or opposing bridge traffic")
+    assert(seen.size()==4 and cash>0 and opposing)
+    print("All exits seen, cash ",cash," opposing bridge traffic ",opposing)
     room.free()
     quit()

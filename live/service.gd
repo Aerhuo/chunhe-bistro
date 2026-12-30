@@ -1,7 +1,7 @@
 extends RefCounted
 # Each job owns its dish from the pickup frame to the release frame.
 const Plan = preload("res://floor_plan.gd")
-const SPEED := Plan.STAFF_SPEED
+const SPEED := 64.0
 const LOADED_SPEED := Plan.LOADED_SPEED
 const STRIDE := 20
 const TRANSFER := 26
@@ -110,7 +110,7 @@ func start_wash(wash_rate:float) -> void:
     _stride([WASH_CLEAN,Plan.WAIT],false,false)
     _sample()
 
-func start(t:Dictionary, task:String, aisle_busy:=false,pace:=1.0) -> void:
+func start(t:Dictionary, task:String, pace:=1.0) -> void:
     if can_chain():
         actions.clear()
         job=""
@@ -128,12 +128,6 @@ func start(t:Dictionary, task:String, aisle_busy:=false,pace:=1.0) -> void:
     # connect the hand-off point to the table.
     var origin:=ground
     var dock:Vector2=t.route.back()
-    # If a guest is walking between the two dining sections, stay on the
-    # staff side for the crossing instead of cutting through their lane.
-    if not deliver and aisle_busy and minf(origin.y,dock.y)>Plan.PASS.y and origin.x!=dock.x:
-        var junction:=Vector2(origin.x,Plan.PASS.y)
-        _stride([origin,junction],false,false)
-        origin=junction
     var empty_route:=[origin,dock]
     var home:=[Plan.WAIT,t.route.back()]
     if job in ["order","refill"]:
@@ -186,33 +180,6 @@ static func _stride_point(a:Dictionary,distance:float) -> Vector2:
     var corner:Vector2=a.corner
     var origin:Vector2=a.origin
     return origin.move_toward(corner,distance) if distance<a.bend else corner.move_toward(a.destination,distance-a.bend)
-
-# Check only the time needed to cross the lane. Sample the same walk as
-# the renderer, including the return trip. The extra clearance over the
-# 18-unit collision radius covers motion between samples.
-func crossing_clear(start:Vector2,end:Vector2,speed:float,read_seconds:float) -> bool:
-    var until:=start.distance_to(end)/speed
-    var point:=ground
-    var clock:=-elapsed
-    for a in actions:
-        var finish:float=clock+a.duration
-        if a.clip=="listen":
-            # Reading starts during the menu handoff.
-            var remaining:=maxf(0,read_seconds-table.time) if table.state=="reading" else read_seconds
-            finish=maxf(clock,remaining)
-        var time:=maxf(clock,0)
-        while time<=minf(until,finish):
-            if a.has("origin"):
-                point=_stride_point(a,_stride_distance(a,time-clock))
-            if point.distance_squared_to(start.move_toward(end,time*speed))<22.0*22.0:
-                return false
-            time+=0.04
-        if finish>=until:
-            return true
-        if a.has("to"):
-            point=a.to
-        clock=finish
-    return true
 
 func _sample() -> void:
     var a:Dictionary=actions.front()

@@ -40,7 +40,6 @@ func _ready() -> void:
     assert(p==start and circuit.size()==12)
     # The right table places an order while a second diner eats at the
     # low table. No unrelated arrival crosses the inspection loop.
-    on_bridge=-1
     for i in [2,3]:
         tables[i].seated=false
         _state(tables[i],"vacant")

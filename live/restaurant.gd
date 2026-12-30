@@ -53,7 +53,9 @@ var served_count:=0
 var speed:=1
 var bells_enabled:=true
 var paused := false
-var on_bridge := -1
+# Each table owns its arriving or departing guest until the threshold.
+# Detached departures continue independently even after the table is reused.
+var next_arrival:=0.0
 var departures:Array = []
 # Keep the menu ID on the physical bowl, including when two orders share the bin.
 var residue:Array[int]=[]
@@ -217,8 +219,7 @@ func _tick(delta:float) -> void:
     _advance_walkers(delta)
     for t in tables:
         _guest(t,delta)
-    if not exchange.active and not exchange.pending:
-        _seat_next()
+    _seat_next()
     grid.tick(delta)
     _dispatch(delta)
     work.update_status(self)
@@ -226,7 +227,8 @@ func _tick(delta:float) -> void:
         grid.press(Slot.CLEAN,smoothstep(5,11,server.frame))
     if kitchen.phase=="replace":
         grid.press(Slot.CLEAN,(kitchen.frame-1)/5.0)
-    if server.clip=="unload" and server.held and server.frame>5:
+    # A paused hand must not depress the rack under the cook's pickup.
+    if server.clip=="unload" and server.held and server.frame>5 and not _used_rack_reserved():
         grid.press(Slot.USED,(server.frame-5)/6.0)
     if server.clip=="stow" and server.has_tray and server.frame>4:
         grid.press(Slot.TRAYS,(server.frame-4)/6.0)
@@ -236,10 +238,11 @@ func _tick(delta:float) -> void:
         blink_index+=1
 
 func _advance_walkers(delta:float) -> void:
-    for g in departures:
+    for i in range(departures.size()-1,-1,-1):
+        var g:Dictionary=departures[i]
         _move_guest(g,g.walk+Vector2.DOWN*WALK_SPEED[g.kind%3]*delta)
-    while not departures.is_empty() and departures.front().walk.y>=Plan.BRIDGE.y:
-        departures.pop_front()
+        if g.walk.y>=Plan.BRIDGE.y:
+            departures.remove_at(i)
 
 func _oldest(state:String) -> Dictionary:
     var best := {}
@@ -263,7 +266,7 @@ func _front_options() -> Array:
     var clear_ok:=grid.accepts(Slot.USED,"dirty_bowl") and grid.accepts(Slot.TRAYS,"tray")
     for t in tables:
         var task:String=Work.FRONT_TASKS.get(t.state,"")
-        if task.is_empty() or not _can_work(t):
+        if task.is_empty():
             continue
         if task=="deliver" and not _pass_open(Plan.PASS):
             continue
@@ -324,9 +327,6 @@ func _dispatch(dt:float) -> void:
         if exchange.pending and not exchange.clear_path(self):
             exchange.pending=false
             work.blocked=true
-        if exchange.pending and on_bridge==1:
-            # The guest uses the end of the counter. Let them clear it first.
-            exchange.pending=false
         if exchange.pending and back_free and server.job.is_empty():
             kitchen.enter("idle")
             exchange.begin(self)
@@ -454,32 +454,8 @@ func _kitchen(dt:float) -> void:
                 "let_go": kitchen.enter("home")
                 "home": kitchen.enter("idle")
 
-func _conflict(guest_id:int,job_id:int) -> bool:
-    # Only the two approaches to the far side cross the service lane.
-    return guest_id==job_id or (guest_id in [1,2] and job_id>=2)
-
-func _can_work(t:Dictionary) -> bool:
-    if on_bridge<0:
-        return true
-    var g:Dictionary=tables[on_bridge]
-    if g.id==t.id:
-        return false
-    if g.state not in ["enter","leave"] or not _conflict(g.id,t.id):
-        return true
-    if g.state=="leave":
-        return g.walk.y>=Plan.GATE.y or g.walk.x>=Plan.BRIDGE_X+Grid.SIDE
-    return g.walk.x<=Plan.GUEST_LANE or g.walk.y>Plan.CROSSING.y or g.walk.x>=Plan.CROSSING.x
-
-func _available(state:String) -> Dictionary:
-    var best:Dictionary={}
-    for t in tables:
-        if t.state!=state or not _can_work(t):
-            continue
-        if state in ["called","refill_called"] and not Grid.can_use(t.walk,t.cell):
-            continue
-        if best.is_empty() or t.time>best.time:
-            best=t
-    return best
+func _used_rack_reserved() -> bool:
+    return kitchen.phase=="unload" or (work.owner==work.back and not work.started)
 
 func _service(dt:float) -> void:
     if not exchange.pending and (server.job.is_empty() or server.can_chain()):
@@ -493,7 +469,6 @@ func _service(dt:float) -> void:
         elif not chosen.is_empty():
             var target:Dictionary=chosen.table
             var task:String=chosen.task
-            var aisle_busy:bool=on_bridge>=0 and tables[on_bridge].walk.y<=Plan.GATE.y and tables[on_bridge].state in ["enter","leave"]
             var next:String={"order":"claimed","clear":"clearing","deliver":"pickup"}[task]
             var pace:float=work.staff[work.front].speed[task]
             if target.state=="refill_called":
@@ -501,7 +476,7 @@ func _service(dt:float) -> void:
                 next="refill_claimed"
             elif target.state=="repeat_wait":
                 next="collecting"
-            server.start(target,task,aisle_busy,pace)
+            server.start(target,task,pace)
             _state(target,next)
             return
         elif server.job.is_empty():
@@ -510,7 +485,7 @@ func _service(dt:float) -> void:
     # Wait in the first hand pose if the other worker is already lifting.
     if server.clip=="stow" and server.has_tray and kitchen.phase in ["lower","settle","raise"]:
         return
-    if server.clip=="unload" and server.held and (kitchen.phase=="unload" or (work.owner==work.back and not work.started)):
+    if server.clip=="unload" and server.held and _used_rack_reserved():
         return
     if server.clip=="wash_store" and server.wash_bowl>=0 and kitchen.phase in ["reach_clean","lift"]:
         return
@@ -608,7 +583,6 @@ func _guest(t:Dictionary,dt:float) -> void:
         "sit":
             if t.time>=SIT_TIME:
                 t.seated=true
-                on_bridge=-1
                 _state(t,"waiting_menu")
         "reading":
             if t.time>=READ_SECONDS and server.clip=="listen" and server.table.id==t.id and server.can_operate("listen"):
@@ -641,27 +615,24 @@ func wants_another(t:Dictionary) -> bool:
     return t.servings==1 and FAVOURITES[t.kind]==t.food
 
 func _seat_next() -> void:
-    if on_bridge>=0:
-        return
-    var leaving := _oldest("paid")
-    if not leaving.is_empty() and leaving.time>=0.8 and Grid.can_use(leaving.walk,leaving.cell):
-        if server.job!="" and _conflict(leaving.id,server.table.id) and (server.ground.y>Plan.CROSSING.y-Grid.SIDE*0.5-2 or server.clip not in ["back","backCarry"]):
-            return
-        var path:=layout.exit_path(leaving.chair)
+    # Paid guests can stand up together, even while someone comes in.
+    for guest in tables:
+        if guest.state!="paid" or guest.time<0.8 or not Grid.can_use(guest.walk,guest.cell):
+            continue
+        var path:=layout.exit_path(guest.chair)
         if path.is_empty():
-            return
-        leaving.path=path
-        on_bridge=leaving.id
-        leaving.seated=false
-        leaving.walk=leaving.aisle.back()
-        _state(leaving,"rise")
-        return
-    # The centre of the bridge is one lane. Do not spawn an incoming
-    # diner inside someone heading out of view.
-    if not departures.is_empty():
+            continue
+        guest.path=path
+        guest.seated=false
+        guest.walk=guest.aisle.back()
+        _state(guest,"rise")
+    # Stagger only the creation of new diners at the same offscreen point.
+    # Once spawned, no person reserves a walkway or waits for another.
+    if sim_time<next_arrival:
         return
     var open := _oldest("vacant")
     if not open.is_empty() and open.time>0.7:
+        next_arrival=sim_time+1.2
         open.trip+=1
         open.kind=(open.id+3*open.trip)%6
         open.food=-1
@@ -672,7 +643,6 @@ func _seat_next() -> void:
         _walk(open,true)
 
 func _walk(t:Dictionary,entering:bool) -> void:
-    on_bridge=t.id
     t.seated=false
     if entering:
         t.path=t.aisle
@@ -688,12 +658,6 @@ func _advance_feet(t:Dictionary,distance:float) -> void:
     t.stopped=false
     while distance>0.0001:
         var next:Vector2=t.path[t.segment+1]
-        # Yield only at the actual crossing, never for the whole bridge.
-        if t.walk.y==next.y and t.walk.y<Plan.GATE.y and minf(t.walk.x,next.x)<=Plan.BRIDGE_X and maxf(t.walk.x,next.x)>Plan.BRIDGE_X:
-            if server.job!="" and (_conflict(t.id,server.table.id) or (server.ground.x>Plan.GUEST_LANE and server.ground.y>Plan.PASS.y)):
-                if not entering or not server.crossing_clear(t.walk,next,WALK_SPEED[t.kind%3],READ_SECONDS):
-                    t.stopped=true
-                    return
         t.direction=next-t.walk
         var step := minf(distance,t.direction.length())
         _move_guest(t,t.walk.move_toward(next,step))
@@ -713,7 +677,6 @@ func _advance_feet(t:Dictionary,distance:float) -> void:
                 # Once off the floor, the diner is independent of the table.
                 departures.append({"kind":t.kind,"walk":t.walk,"distance":t.distance,
                     "direction":Vector2.DOWN,"state":"leave","stopped":false})
-                on_bridge=-1
                 _state(t,"dirty")
                 return
 
@@ -999,9 +962,11 @@ func _scenery() -> void:
         _sprite("shadow",server.pos)
     for g in departures:
         _sprite("shadow",_walker_point(g))
-    if on_bridge>=0:
-        var g:Dictionary=tables[on_bridge]
-        _sprite("shadow",_walker_point(g) if g.state in ["enter","leave"] else _chair_point(g))
+    for g in tables:
+        if g.state in ["enter","leave"]:
+            _sprite("shadow",_walker_point(g))
+        elif g.state in ["sit","rise"]:
+            _sprite("shadow",_chair_point(g))
     _layer("window")
     _layer("rear")
     _mounts(false)
@@ -1153,7 +1118,13 @@ func _stance_offset(t:Dictionary) -> Vector2:
     return Vector2(-dx if t.seat_flip else dx,pose.backY if t.back else pose.frontY)
 
 func _walker_point(t:Dictionary) -> Vector2:
-    var feet:=Plan.project(t.walk.round())
+    var ground:Vector2=t.walk
+    # Opposing streams use opposite edges of the bridge visually. Keep
+    # the route and all chair/operation anchors on the original grid.
+    if t.state in ["enter","leave"] and ground.y>Plan.GATE.y:
+        var side:float=-6.0 if t.state=="enter" else 6.0
+        ground.x+=side*smoothstep(Plan.GATE.y,Plan.THRESHOLD.y,ground.y)
+    var feet:=Plan.project(ground.round())
     if not t.has("chair"):
         return feet
     var remaining:float=t.walk.round().distance_to(Grid.ground_center(t.chair))
@@ -1397,11 +1368,10 @@ func _draw() -> void:
     # Once the walker is on the bridge they both go behind the walker.
     units.append([Plan.screen(Plan.DOOR).y+2.5,-4])
     for g in departures:
-        units.append([Plan.project(g.walk.round()).y,-3,g])
-    if on_bridge>=0:
-        var guest:Dictionary=tables[on_bridge]
-        if guest.state not in ["sit","rise"]:
-            units.append([_walker_point(guest).y,-2])
+        units.append([_walker_point(g).y,-2,g])
+    for guest in tables:
+        if guest.state in ["enter","leave"]:
+            units.append([_walker_point(guest).y,-2,guest])
     units.sort_custom(func(a,b):return a[0]<b[0])
     for unit in units:
         match unit[1]:
@@ -1409,8 +1379,7 @@ func _draw() -> void:
             -6: _furniture(unit[2],unit[3],unit[4])
             -5: _chair(unit[2])
             -4: _layer("behind")
-            -3: _walker(unit[2])
-            -2: _walker(tables[on_bridge])
+            -2: _walker(unit[2])
             -1: _server()
             _: _table(tables[unit[1]])
     _mounts(true)

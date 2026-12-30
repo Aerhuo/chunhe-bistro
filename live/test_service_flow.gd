@@ -9,23 +9,21 @@ func _verify() -> void:
     room.set_process(false)
     var chef=room.kitchen
     var grid=room.grid
-    # A blocked older request cannot veto a reachable one.
+    # A passing guest cannot veto an older call. An invalid seat still cannot order.
     var left:Dictionary=room.tables[0]
     var far:Dictionary=room.tables[3]
     left.state="called"
     far.state="called"
     far.time=10.0
-    # The bridge and the parallel aisle are clear of the service lane.
-    room.tables[2].walk=room.Plan.GATE
-    assert(room._available("called").id==far.id)
-    room.tables[2].walk=Vector2(room.Plan.GUEST_LANE,136)
-    assert(room._available("called").id==far.id)
     room.tables[2].walk=Vector2(room.Plan.PASS.x,136)
-    assert(room._available("called").id==left.id)
+    assert(room._best_front(room.work.front,room._front_options()).table.id==far.id)
+    var original:Vector2=far.walk
+    far.walk=room.Plan.GATE
+    assert(room._best_front(room.work.front,room._front_options()).table.id==left.id)
+    far.walk=original
     left.state="order"
     left.food=0
     far.state="waiting_menu"
-    room.on_bridge=-1
     # A ticket preempts optional prep. Leave the finished meal unclaimed.
     chef.enter("prep")
     room._kitchen(0.04)

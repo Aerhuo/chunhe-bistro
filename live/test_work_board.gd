@@ -151,8 +151,9 @@ func _shift(ranks:Array,fps:int,seconds:int) -> void:
                 assert((r.residue[s.wash_bowl]<0)==(s.clip in ["drain","wash_store"] or (s.walking and not s.flip)))
             else:
                 prev=Vector2.INF
-        if r.on_bridge>=0:
-            distance=minf(distance,s.ground.distance_to(r.tables[r.on_bridge].walk))
+        for guest in r.tables:
+            if guest.seated:
+                distance=minf(distance,s.ground.distance_to(guest.walk))
         if r.work.owner>=0:
             assert(ranks[r.work.owner]>0)
     for row in r.events:

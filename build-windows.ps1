@@ -64,6 +64,10 @@ Invoke-GodotBuildStep 'passing' @('--quit-after','40','--script','res://test_pas
 if (!(Select-String -LiteralPath (Join-Path $stage 'passing.log') -SimpleMatch 'Passing checks passed')) {
     throw 'Passing checks did not complete.'
 }
+Invoke-GodotBuildStep 'exit' @('--quit-after','40','--script','res://test_exit.gd')
+if (!(Select-String -LiteralPath (Join-Path $stage 'exit.log') -SimpleMatch 'opposing bridge traffic true')) {
+    throw 'Concurrent guest traffic checks did not complete.'
+}
 Invoke-GodotBuildStep 'export' @('--export-release','Windows Desktop',$build)
 if ((Get-Item -LiteralPath $build).Length -le (Get-Item -LiteralPath $runtime).Length) {
     throw 'Game resources missing from Windows executable'

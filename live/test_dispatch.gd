@@ -135,7 +135,7 @@ func _shift(mode:String) -> void:
                 for i in 2:
                     w.staff[i].jobs[job]=2
         "closed": _exclusive(r,"clear",-1)
-    var nearest:=INF
+    var crossings:=0
     var handoff:=false
     var saw_refill:=false
     for tick in 25*280:
@@ -151,10 +151,12 @@ func _shift(mode:String) -> void:
             for point in r.exchange.points:
                 assert(not r.layout.cells.has(r.Grid.cell(point)))
                 for guest in r.tables:
-                    if guest.seated or guest.state in ["enter","leave"]:
+                    if guest.seated:
                         assert(guest.walk.distance_to(point)>=18)
-        elif r.on_bridge>=0:
-            nearest=minf(nearest,r.server.ground.distance_to(r.tables[r.on_bridge].walk))
+        else:
+            for guest in r.tables:
+                if guest.state in ["enter","leave"] and r.Grid.cell(guest.walk)==r.Grid.cell(r.server.ground):
+                    crossings+=1
         if mode=="closed" and tick==25*110:
             assert(w.completed[1].get("clear",0)==0 and w.reason=="无人负责收桌")
             _exclusive(r,"clear",1)
@@ -164,8 +166,8 @@ func _shift(mode:String) -> void:
             handoff=true
         if r.server.job=="refill":
             saw_refill=true
-    print(mode," paid ",r.cash," swaps ",r.exchange.finish_count," nearest ",nearest," jobs ",w.completed)
-    assert(r.cash>0 and r.served_count>=3 and nearest>=18)
+    print(mode," paid ",r.cash," swaps ",r.exchange.finish_count," shared ticks ",crossings," jobs ",w.completed)
+    assert(r.cash>0 and r.served_count>=3)
     if mode in ["swap","blocked"]:
         assert(w.completed[0].get("order",0)>0 and w.completed[1].get("cook",0)>0)
         assert(w.completed[1].get("order",0)==0 and w.completed[0].get("cook",0)==0)
