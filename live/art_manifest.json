@@ -1,6 +1,6 @@
 {
   "schema": "spring-bistro-art",
-  "version": 31,
+  "version": 32,
   "mapGrid": {
     "first": [
       28,
@@ -7212,7 +7212,7 @@
     "contact": 5
   },
   "width": 2048,
-  "height": 4646,
+  "height": 6037,
   "viewport": {
     "x": 128,
     "y": 48,
@@ -7369,7 +7369,8 @@
     "riverside/hanging_bell.cjs",
     "riverside/bins.cjs",
     "riverside/view.cjs",
-    "riverside/river_props.cjs"
+    "riverside/river_props.cjs",
+    "riverside/staff_variants.cjs"
   ],
   "tiles": [
     "foundation",

@@ -167,6 +167,7 @@ for(let n=0;n<20;n++){
   register('s0_bowl2_'+n,rear.image,48,62,[14,-22])
 }
 require('../riverside/river_props.cjs')(register)
+require('../riverside/staff_variants.cjs')(register,images)
 const W=2048,meta={},unique=[...used.values()]
 let x=0,y=0,row=0
 for(const [name,v] of Object.entries(images)){
@@ -180,7 +181,7 @@ const atlas=px(W,y+row)
 for(const s of unique)atlas.blit(s,s._slot.x,s._slot.y)
 meta._meta={
   schema:'spring-bistro-art',
-  version:31, mapGrid,
+  version:32, mapGrid,
   chairPull:guestWalk.drawIn,
   chairStance:guestWalk.stance,
   tableBell:require('../riverside/table_bell.cjs').socket,
@@ -209,6 +210,7 @@ meta._meta={
 }
 meta._meta.source.push('riverside/sideboard.cjs','riverside/map_parts.cjs','riverside/house.cjs','riverside/garden.cjs','riverside/props.cjs','riverside/back_diner.cjs','riverside/long_table.cjs','riverside/menu_give.cjs','riverside/menu_read.cjs','riverside/chef_portrait.cjs','riverside/table_bell.cjs','riverside/arm.cjs','riverside/interaction.cjs','riverside/chef_motion.cjs','riverside/server_motion.cjs','riverside/crockery.cjs','riverside/sink.cjs','riverside/pass_bell.cjs','riverside/hanging_bell.cjs','riverside/bins.cjs')
 meta._meta.source.push('riverside/view.cjs','riverside/river_props.cjs')
+meta._meta.source.push('riverside/staff_variants.cjs')
 meta._meta.categories.scene.push('nearTrees','stoneLight','riverSkiff')
 meta._meta.categories.props.push('leftovers0','leftovers1','leftovers2','trayDeck','cleanBin3','dirtyBin2','trayBin2','washTub','washLip')
 meta._meta.sideboard={height:22,width:20,length:76,segments:3,fronts:[[1,0],[0,1],[-1,0],[0,-1]]}
