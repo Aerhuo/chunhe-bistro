@@ -1030,12 +1030,15 @@ func _scenery() -> void:
     var behind_cook:bool=kitchen.phase=="bring" or (kitchen.phase=="to_stove" and sprites._meta.chefMotion.layers[kitchen.pose].behind) or (kitchen.phase=="swing" and back_turn)
     if behind_cook:
         _empty(kitchen.dish,kitchen.tray_point(sprites))
-    if exchange.active:
-        _sprite("chefWok",Grid.STOVE)
-    elif kitchen.moving:
+    var stove_pose:="chefIdle0"
+    if kitchen.phase=="cook":
+        stove_pose="chef"+str(floori(kitchen.time/kitchen.duration*48)%24)
+    elif kitchen.phase=="prep":
+        stove_pose="chefIdle"+str([0,1,2,3,4,4,4,4,5,6,7][mini(10,floori(kitchen.time*7))])
+    if kitchen.moving:
         _sprite(kitchen.pose,kitchen.pos)
-    else:
-        _sprite("chefFeet",kitchen.pos)
+    elif not exchange.active:
+        _sprite(stove_pose,kitchen.pos)
     if behind_cook:
         _sprite(kitchen.pose+"_arm",kitchen.pos)
     for slot in Grid.TYPES.size():
@@ -1056,14 +1059,13 @@ func _scenery() -> void:
     _sprite("burner",Grid.STOVE)
     _sprite("washTub",Chef.TUB)
     match kitchen.phase:
-        "cook":
-            _sprite("chef"+str(floori(kitchen.time/kitchen.duration*48)%24),kitchen.pos)
-            _steam(Grid.STOVE+Vector2(-2,-13),13)
-        "prep":
-            _sprite("chefIdle"+str([0,1,2,3,4,4,4,4,5,6,7][mini(10,floori(kitchen.time*7))]),kitchen.pos)
-        "idle":
-            if not exchange.active:
-                _sprite("chefIdle0",kitchen.pos)
+        "cook","prep","idle":
+            if exchange.active:
+                _sprite("chefWok",Grid.STOVE)
+            else:
+                _sprite(stove_pose+"_tool",kitchen.pos)
+                if kitchen.phase=="cook":
+                    _steam(Grid.STOVE+Vector2(-2,-13),13)
         "to_clean","reach_clean","lift","to_stove":
             _sprite("hotWok",Grid.STOVE)
         "scoop":

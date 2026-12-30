@@ -7212,7 +7212,7 @@
     "contact": 5
   },
   "width": 2048,
-  "height": 6037,
+  "height": 5740,
   "viewport": {
     "x": 128,
     "y": 48,
@@ -7276,8 +7276,8 @@
       "deskLegs"
     ],
     "characters": [
-      "chefFeet",
       "chef0",
+      "chef0_tool",
       "chefIdle0",
       "g0_0_body_0",
       "g0_walk_0",
@@ -7370,7 +7370,10 @@
     "riverside/bins.cjs",
     "riverside/view.cjs",
     "riverside/river_props.cjs",
-    "riverside/staff_variants.cjs"
+    "riverside/staff_variants.cjs",
+    "riverside/cheng_service.cjs",
+    "riverside/chun_kitchen.cjs",
+    "riverside/stir_fry.cjs"
   ],
   "tiles": [
     "foundation",

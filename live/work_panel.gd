@@ -4,7 +4,7 @@ const Ledger=preload("res://ledger.gd")
 enum { SALES, STAFF, STOCK, OPTIONS }
 const NAMES:=["营业","分工","库存","设置"]
 const SYMBOLS:=["ledger","staff","stock","settings"]
-const PORTRAITS:={"chef":["chefIdle0",22,30],"s0":["s0_wait_10",0,29]}
+const PORTRAITS:={"chef":["staffPortraitCheng",0,30],"s0":["s0_wait_10",0,29]}
 const Board=preload("res://work_board.gd")
 const DESCRIPTIONS:=["递菜单、记录点单和加单","取碗、烹饪、装盘和出餐","从出餐台取菜并送到桌上","收碗和托盘，送回柜台","从回收柜取碗，洗净入柜"]
 var selected_employee:=0
@@ -249,7 +249,7 @@ func _portrait(i:int,y:int) -> void:
         return
     var portrait:Array=PORTRAITS[look]
     var a:Dictionary=room.sprites[portrait[0]]
-    var src:=Rect2(a.x+portrait[1],a.y,portrait[2],32)
+    var src:=Rect2(a.x+portrait[1],a.y,mini(portrait[2],a.w-portrait[1]),mini(32,a.h))
     draw_texture_rect_region(room.atlas,Rect2(Vector2(168-src.size.x,y+4),src.size*2),src)
 
 func _staff() -> void:

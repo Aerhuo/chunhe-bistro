@@ -20,10 +20,19 @@ func _exclusive(r,job:String,worker:int) -> void:
 
 func _run() -> void:
     if DisplayServer.get_name()!="headless":
-        await _captures()
+        if "--record-stove" in OS.get_cmdline_args():
+            await _record_stove(false)
+            await _record_stove(true)
+        else:
+            await _captures()
         quit()
         return
     var r=_room()
+    for key in r.sprites:
+        if key.begins_with("s0_") or (key.begins_with("chef") and key!="chefWok"):
+            var other:String=("acheng_" if key.begins_with("s0_") else "xiaochun_")+key
+            assert(r.sprites.has(other),other)
+            assert(r.sprites[key].get("grip")==r.sprites[other].get("grip"),other)
     var options:=[{"task":"order","table":{"time":2.0}},{"task":"clear","table":{"time":9.0}}]
     assert(r._best_front(1,options).task=="clear")
     r.work.staff[1].jobs.order=1
@@ -54,6 +63,34 @@ func _run() -> void:
         _shift(mode)
     print("Dispatch tests passed")
     quit()
+
+func _record_stove(swap:bool) -> void:
+    var folder:="res://../preview/Stove/"+("chun/" if swap else "cheng/")
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+    var r=_room()
+    if swap:
+        for job in Board.JOBS:
+            _exclusive(r,job,1 if job in ["cook","wash"] else 0)
+    var count:=0
+    var tail:=-1
+    for tick in 1500:
+        r._process(0.04)
+        if not count and r.kitchen.phase!="cook":
+            continue
+        if r.server.held and r.server.job=="deliver" and tail<0:
+            tail=86
+        r.queue_redraw()
+        await RenderingServer.frame_post_draw
+        var path:=folder+"%04d.png"%count
+        assert(root.get_texture().get_image().save_png(path)==OK)
+        count+=1
+        if tail==0:
+            break
+        if tail>0:
+            tail-=1
+    assert(tail==0)
+    print(folder,count," frames")
+    r.free()
 
 func _captures() -> void:
     const OUT="res://../preview/Management/"

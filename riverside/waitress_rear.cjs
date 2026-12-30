@@ -257,4 +257,4 @@ function rear(t,loaded,angle=3,fold=-1){
  image.blit(d,29,12)
  return {image,grip:loaded?[18,-22]:null}
 }
-module.exports={rear,profile:head}
+module.exports={rear,profile:head,dress,leg}

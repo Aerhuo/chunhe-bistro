@@ -25,6 +25,8 @@
 
 用 `godot --headless --path live --script res://test_dispatch.gd` 检查优先级、交接、通道阻塞、全员关闭后的恢复和跨岗营业。去掉 `--headless` 会在屏幕外采集换岗截图。
 
+用 `godot --path live --position -32000,-32000 --audio-driver Dummy --fixed-fps 25 --script res://test_dispatch.gd --record-stove` 在屏幕外录制两种分工。每组从第一份菜开火开始，按 25 帧每秒保存到 `preview/Stove/cheng/` 和 `preview/Stove/chun/`。用 `node riverside/check_stove.cjs` 单独检查两人颠锅时的握点和锅身轨迹。
+
 单个水槽只允许一人领取。一个任务从预约脏碗持续到净碗入柜。两个员工在柜台两侧操作，操作格均需与柜格共边。通道被挡、净碗柜满或无人负责时，存在脏碗才在主画面提示。
 
 启动参数 `--front-wash` 让小春单独洗碗，`--work-panel` 展开面板。录制脚本支持 `--capture-wash`，从正常营业推进至第一只碗送回时开始录制。用 `godot --headless --path live --script res://test_work_board.gd` 检查分工、餐具守恒、工作位、暂停调整和多帧率。保留版本 `v0.1.0` 可回看改造前的营业方式。

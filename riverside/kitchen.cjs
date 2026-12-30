@@ -678,4 +678,4 @@ function serving(n){
  const image=cook('finish',n,spoon)
  return {image,spoon}
 }
-module.exports={uniform,stock,waist,stove,stoveFoot,movingHead,movingArm,portrait,back,counterCell,burner,pass,chef,chefIdle,chefFinish,plating,chefWok,chefMove,scoop,serving}
+module.exports={uniform,wok,toss,stock,waist,stove,stoveFoot,movingHead,movingArm,portrait,back,counterCell,burner,pass,chef,chefIdle,chefFinish,plating,chefWok,chefMove,scoop,serving}

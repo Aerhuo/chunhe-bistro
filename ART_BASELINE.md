@@ -1,6 +1,8 @@
 # 春和小馆美术重建基线
 
-当前[员工跨岗图集](riverside/staff_variants.cjs)保留原动作的脚底和持物锚点，复用另一工位的身体动作并合成对应人物的头部及配色。需要分别检查背面、持物、发梢和眨眼。菜单改用[随包点阵字体](live/fonts/SOURCES.txt)。
+当前[员工跨岗图集](riverside/staff_variants.cjs)按人物调用[阿诚前厅](riverside/cheng_service.cjs)和[小春后厨](riverside/chun_kitchen.cjs)的身体、衣装和步态。工位提供朝向、接触时间和持物锚点。原动作的手部遮挡层仍可复用，换岗时要检查正背面、肘腕、膝盖、鞋底和持物。菜单使用[随包点阵字体](live/fonts/SOURCES.txt)。
+
+[灶台动作](riverside/stir_fry.cjs)沿用原锅具的 24 帧颠锅轨迹。身体在柜台后，袖子、手掌和锅在台面上。两只手随同一个锅柄移动，核对手腕时保留原食材、火焰和锅身轨迹。运行 `node riverside/check_stove.cjs` 检查脚底、握点与锅内像素。
 
 本项目从现在开始沿用一条运行链，避免多套图集和多个场景播放器继续分叉。
 

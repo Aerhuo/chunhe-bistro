@@ -62,8 +62,6 @@ register('pierFront',house.frontStep('front'))
 register('tableTea',require('../riverside/props.cjs').diningLayer('table',2,true),64,64)
 // Full-scene layers are intentionally retained as reusable environmental prefabs.
 for(const [name,v] of Object.entries({garden:require('../riverside/garden.cjs').garden(),base:require('../riverside/house.cjs').base(),walls:require('../riverside/house.cjs').walls(),rail:require('../riverside/house.cjs').rail(),jetty:require('../riverside/house.cjs').frontStep(),back:kitchen.back(),pass:kitchen.pass(),cabinet:require('../riverside/props.cjs').cabinet()}))register(name,v)
-for(let n=0;n<24;n++){register('chef'+n,kitchen.chef(n),...kitchen.stoveFoot);register('chefIdle'+n%8,kitchen.chefIdle(n%8),...kitchen.stoveFoot);if(n<12)register('chefFinish'+n,kitchen.chefFinish(n))}
-register('chefFeet',require('../riverside/chef_motion.cjs').stoveLegs(),40,62)
 register('wallKitchen',kitchen.back(true))
 const metrics=require('../riverside/interaction.cjs').metrics
 register('counterCell',kitchen.counterCell(),226,123-metrics.height)
@@ -168,6 +166,7 @@ for(let n=0;n<20;n++){
 }
 require('../riverside/river_props.cjs')(register)
 require('../riverside/staff_variants.cjs')(register,images)
+require('../riverside/stir_fry.cjs').registerStove(register)
 const W=2048,meta={},unique=[...used.values()]
 let x=0,y=0,row=0
 for(const [name,v] of Object.entries(images)){
@@ -201,7 +200,7 @@ meta._meta={
   categories:{
     scene:['garden','base','walls','railRear','railFront','pierRear','pierFront','back','pass','cabinet','wallKitchen','wallsExtended','wallRack'],
     furniture:['diningLegs','diningTop0','diningTop1','diningTop2','counterCell','cleanCabinet0','dirtyCabinet0','trayCabinet0','burner','table0','table1','tableTea','foot0','foot1','seat0','seat1','desk0','desk1','desk2','bench0','bench1','bench2','deskLegs'],
-    characters:['chefFeet','chef0','chefIdle0','g0_0_body_0','g0_walk_0','s0_walk_0'],
+    characters:['chef0','chef0_tool','chefIdle0','g0_0_body_0','g0_walk_0','s0_walk_0'],
     props:['deskBell0','passBell15','passArch','passSideFrame','bellBracket','hangBell19','stock0','stock1','food0_0','bowl0','vase','planter','lamp0','flowers','dishTray','trayShade'],
     feedback:['steam0','glint0','lids0','lids1']
   },
@@ -210,7 +209,7 @@ meta._meta={
 }
 meta._meta.source.push('riverside/sideboard.cjs','riverside/map_parts.cjs','riverside/house.cjs','riverside/garden.cjs','riverside/props.cjs','riverside/back_diner.cjs','riverside/long_table.cjs','riverside/menu_give.cjs','riverside/menu_read.cjs','riverside/chef_portrait.cjs','riverside/table_bell.cjs','riverside/arm.cjs','riverside/interaction.cjs','riverside/chef_motion.cjs','riverside/server_motion.cjs','riverside/crockery.cjs','riverside/sink.cjs','riverside/pass_bell.cjs','riverside/hanging_bell.cjs','riverside/bins.cjs')
 meta._meta.source.push('riverside/view.cjs','riverside/river_props.cjs')
-meta._meta.source.push('riverside/staff_variants.cjs')
+meta._meta.source.push('riverside/staff_variants.cjs','riverside/cheng_service.cjs','riverside/chun_kitchen.cjs','riverside/stir_fry.cjs')
 meta._meta.categories.scene.push('nearTrees','stoneLight','riverSkiff')
 meta._meta.categories.props.push('leftovers0','leftovers1','leftovers2','trayDeck','cleanBin3','dirtyBin2','trayBin2','washTub','washLip')
 meta._meta.sideboard={height:22,width:20,length:76,segments:3,fronts:[[1,0],[0,1],[-1,0],[0,-1]]}
