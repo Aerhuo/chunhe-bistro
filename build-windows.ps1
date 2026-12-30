@@ -60,6 +60,10 @@ Invoke-GodotBuildStep 'dispatch' @('--quit-after','40','--script','res://test_di
 if (!(Select-String -LiteralPath (Join-Path $stage 'dispatch.log') -SimpleMatch 'Dispatch tests passed')) {
     throw 'Dispatch checks did not complete.'
 }
+Invoke-GodotBuildStep 'passing' @('--quit-after','40','--script','res://test_passing.gd')
+if (!(Select-String -LiteralPath (Join-Path $stage 'passing.log') -SimpleMatch 'Passing checks passed')) {
+    throw 'Passing checks did not complete.'
+}
 Invoke-GodotBuildStep 'export' @('--export-release','Windows Desktop',$build)
 if ((Get-Item -LiteralPath $build).Length -le (Get-Item -LiteralPath $runtime).Length) {
     throw 'Game resources missing from Windows executable'

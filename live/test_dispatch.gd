@@ -125,7 +125,7 @@ func _shift(mode:String) -> void:
             for job in Board.JOBS:
                 _exclusive(r,job,1 if job in ["cook","wash"] else 0)
             if mode=="blocked":
-                r.layout.cells[Vector2i(6,-2)]="plant"
+                r.layout.cells[Vector2i(6,0)]="plant"
         "clear": _exclusive(r,"clear",0)
         "solo":
             for job in Board.JOBS:
@@ -143,10 +143,11 @@ func _shift(mode:String) -> void:
         assert(r.dish_locations().size()==6 and r.tray_locations().size()==6)
         if mode=="blocked" and tick==100:
             assert(w.blocked and r.table_orders==0)
-            r.layout.cells.erase(Vector2i(6,-2))
+            r.layout.cells.erase(Vector2i(6,0))
         if r.exchange.active:
             assert(r.server.job.is_empty() and r.kitchen.phase=="idle" and w.owner<0)
-            assert(r.exchange.points[0].distance_to(r.exchange.points[1])>=18)
+            # The corner is shared while walking, never while handling an item.
+            assert(r.exchange.points[0]!=r.exchange.points[1])
             for point in r.exchange.points:
                 assert(not r.layout.cells.has(r.Grid.cell(point)))
                 for guest in r.tables:

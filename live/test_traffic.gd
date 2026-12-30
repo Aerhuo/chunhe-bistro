@@ -14,9 +14,15 @@ func _verify() -> void:
         var info:=[]
         var misses:=0
         var opening_wait:=0
+        var stationary_steps:=0
+        var longest:=0
+        var previous:=Vector2.INF
         var first_sit:=-1.0
         for i in 720*fps:
             room._process(1.0/fps)
+            stationary_steps=stationary_steps+1 if s.walking and previous==s.pos else 0
+            longest=maxi(longest,stationary_steps)
+            previous=s.pos
             if room.on_bridge<0:
                 continue
             var g:Dictionary=room.tables[room.on_bridge]
@@ -35,6 +41,8 @@ func _verify() -> void:
                     print("first conflict ",info)
         print("FPS ",fps," nearest ",closest," ",info," conflicts ",misses," orders ",room.table_orders)
         print("Opening wait ",float(opening_wait)/fps," s, reached chair ",first_sit)
+        print("Longest service stride hold ",float(longest)/fps," s")
+        ok=ok and longest<=ceilf(0.12*fps)
         ok=ok and misses==0 and room.table_orders>=18 and opening_wait<fps and first_sit>0 and first_sit<17
         room.free()
     quit(0 if ok else 1)
