@@ -11,16 +11,22 @@ const GOLD:="ffdc84"
 const RED:="ad3729"
 const COLOURS:=["796554","bd412b","1c7262","956120"]
 var pointer:=Vector2.INF
-var regular:=SystemFont.new()
-var bold:=SystemFont.new()
+const BODY=preload("res://fonts/fusion/fusion-pixel-10px-proportional-zh_hans.ttf")
+const DISPLAY=preload("res://fonts/ark/ark-pixel-12px-proportional-zh_hans.ttf")
 @onready var room=get_parent()
 @onready var work=room.work
 
-func _ready() -> void:
-    for font in [regular,bold]:
-        font.font_names=PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","PingFang SC"])
-        font.subpixel_positioning=TextServer.SUBPIXEL_POSITIONING_DISABLED
-    bold.font_weight=700
+# Scale each face on its own grid. Use one face throughout a label if Ark
+# lacks a glyph so that the replacement never lands on a fractional grid.
+func _pixel_size(s:String,size:int,strong:bool) -> int:
+    if size<=22 or (size==23 and not strong):
+        return 20
+    if size>=28 and size<33:
+        return 30
+    for ch in s:
+        if not DISPLAY.has_char(ch.unicode_at(0)):
+            return 20 if size<28 else 30
+    return 24 if size<28 else 36
 
 func _box(x:int,y:int,w:int,h:int,color:String) -> void:
     draw_rect(Rect2(x,y,w,h),Color(color))
@@ -32,11 +38,13 @@ func _tile(x:int,y:int,w:int,h:int,color:String,r:=4) -> void:
         _box(x+2,y+2,w-4,h-4,color)
 
 func _text(x:int,y:int,s:String,size:=24,c:=INK,strong:=false) -> void:
-    draw_string(bold if strong else regular,Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color(c))
+    size=_pixel_size(s,size,strong)
+    draw_string(DISPLAY if size%12==0 else BODY,Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color(c))
 
 func _center(rect:Rect2,s:String,size:=24,c:=INK,strong:=true) -> void:
-    var y:=roundi(rect.get_center().y+size*0.35)
-    draw_string(bold if strong else regular,Vector2(rect.position.x,y),s,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,Color(c))
+    size=_pixel_size(s,size,strong)
+    var y:=roundi(rect.get_center().y+size*(0.375 if size%12==0 else 0.35))
+    draw_string(DISPLAY if size%12==0 else BODY,Vector2(rect.position.x,y),s,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,Color(c))
 
 func _icon(key:String,x:int,y:int,unit:=2) -> void:
     Icons.draw(self,key,Vector2(x,y),unit)

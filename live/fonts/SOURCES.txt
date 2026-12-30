@@ -1,0 +1,9 @@
+Upstream TrueType files, unmodified. Both fonts use SIL Open Font License 1.1.
+
+Fusion Pixel Font 10px proportional, Simplified Chinese
+https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-10px-proportional-ttf-v2026.11.10.zip
+See fusion/OFL.txt and fusion/LICENSES for the original notices.
+
+Ark Pixel Font 12px proportional, Simplified Chinese
+https://github.com/TakWolf/ark-pixel-font/releases/download/2026.11.10/ark-pixel-font-12px-proportional-ttf-v2026.11.10.zip
+See ark/OFL.txt for the original notice.
