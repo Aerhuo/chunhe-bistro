@@ -34,13 +34,7 @@ function base(){
    }
    rule('ffe495',0,223,0,224,223);rule('ffbf6a',223,0,0,223,224)
    // A jetty connects the entrance to the lower edge of the viewport.
-   block(130,224,55,191,-9,8,'71383b','773b32','46283a')
-   for(let v=224;v<415;v+=8){
-     block(130,v,55,7,-2,2,'c67945','aa513a','763538')
-     rule('f3aa61',130,v,0,185,v)
-     rule('d78c4e',130+(v%19),v+3,0,154+(v%19),v+3)
-     for(const u of [133,181]){const [x,y]=P(u,v+3);box(x,y,x+1,y,'63363b');p(x,y+1,'ffc26c')}
-   }
+   boardwalk(d,iso(d),415)
    // Pale stone in the chef aisle. Joints run parallel to the cabinet faces.
    for(let u=6;u<171;u+=13)for(let v=6;v<45;v+=13){
      top(u,v,13,13,0,'a77655')
@@ -50,14 +44,31 @@ function base(){
    }
  })
 }
-function frontStep(layer='both'){
- return sheet((d,{block,side,rule})=>{
+function boardwalk(d,{block,rule,project},end){
+   block(130,224,55,end-224,-9,8,'71383b','773b32','46283a')
+   for(let v=224;v<end;v+=8){
+     block(130,v,55,7,-2,2,'c67945','aa513a','763538')
+     rule('f3aa61',130,v,0,185,v)
+     rule('d78c4e',130+(v%19),v+3,0,154+(v%19),v+3)
+     for(const u of [133,181]){const [x,y]=project(u,v+3);d.box(x,y,x+1,y,'63363b');d.p(x,y+1,'ffc26c')}
+   }
+}
+function frontStep(layer='both',view=null){
+ const end=view?560:415
+ function surface(draw){
+   if(!view)return sheet(draw)
+   const d=px(view.width,view.height)
+   draw(d,iso(d,(...args)=>{const [x,y]=P(...args);return [x+view.x,y+view.y]}))
+   return d
+ }
+ if(layer==='deck')return surface((d,projection)=>boardwalk(d,projection,end))
+ return surface((d,{block,side,rule,project})=>{
    for(const u of [130,183]){
      if(layer==='flag')continue
      if(((layer==='rear'||layer==='railOnly')&&u===183)||(layer==='front'&&u===130))continue
-     block(u-1,224,3,191,0,3,'f5','w2','w0')
-     block(u,224,2,191,12,3,'f6','w3','w1')
-     for(let v=225;v<=414;v+=22){
+     block(u-1,224,3,end-224,0,3,'f5','w2','w0')
+     block(u,224,2,end-224,12,3,'f6','w3','w1')
+     for(let v=225;v<end;v+=22){
        block(u-1,v,4,4,-2,20,'f6','w2','w1')
        block(u-2,v-1,6,6,17,3,'w7','w4','w3')
        rule('w8',u-2,v+5,20,u+4,v+5)
@@ -73,7 +84,7 @@ function frontStep(layer='both'){
    side(131,278,14,23,30,'ef4e2e')
    for(const v of [275,284,292])side(131,v,2,53,3,'ffe29f')
    for(const z of [24,51])side(131,274,21,z,0,'ffb752')
-   const flag=(x,y,c)=>d.p(...P(131,294-x,50-y),c)
+   const flag=(x,y,c)=>d.p(...project(131,294-x,50-y),c)
    const logo=[
     '......o...o.....','.....o...o......','......o...o.....',
     '....o...o...o...','.....o...o...o..','................',

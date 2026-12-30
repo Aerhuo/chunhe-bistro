@@ -22,6 +22,7 @@ var server := Service.new()
 var kitchen := Chef.new()
 const Work=preload("res://work_board.gd")
 var work:=Work.new()
+var panel:=preload("res://work_panel.gd").new()
 signal meal_ready(table_id:int)
 signal guest_called(table_id:int)
 const TAP_STEP:=0.064
@@ -67,6 +68,9 @@ var events:Array = []
 var record_events := false
 
 func _ready() -> void:
+    panel.top_level=true
+    add_child(panel)
+    draw.connect(panel.queue_redraw)
     for option in OS.get_cmdline_args():
         if option=="--front-wash":
             work.staff[Work.BACK].jobs.wash=Work.OFF
@@ -90,6 +94,10 @@ func _ready() -> void:
     atlas_mask.create_from_image_alpha(atlas.get_image())
     vapor=load("res://dish_steam.png")
     sprites=JSON.parse_string(FileAccess.get_file_as_string("res://atlas.json"))
+    var framing:Dictionary=sprites._meta.viewport
+    scale=Vector2.ONE*framing.scale
+    position=Vector2(framing.x,framing.y)*scale
+    assert(Vector2(framing.width,framing.height)*scale==Vector2(1536,864))
     var map:Dictionary=sprites._meta.mapGrid
     assert(map.side==Grid.SIDE and Vector2(map.first[0],map.first[1])==Grid.FIRST)
     assert(Vector2i(map.door[0],map.door[1])==Plan.DOOR)
@@ -617,10 +625,11 @@ func _advance_feet(t:Dictionary,distance:float) -> void:
 func _notification(what:int) -> void:
     if what in [NOTIFICATION_WM_MOUSE_EXIT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
         rack_labels.pointer=Vector2.INF
+        panel.pointer=Vector2.INF
         queue_redraw()
 
 func _unhandled_input(event:InputEvent) -> void:
-    if work.input(event,make_canvas_position_local(event.position) if event is InputEventMouseButton else Vector2.ZERO):
+    if panel.handle(event):
         work.update_status(self)
         queue_redraw()
         return
@@ -847,14 +856,19 @@ func _mounts(lights:bool) -> void:
 func _scenery() -> void:
     _layer("bank")
     _layer("pond")
+    _sprite("stoneLight",Vector2(-66,179))
+    _sprite("stoneLight",Vector2(568,176))
     for a in [[2,9,0,-9,1],[2,9,15,4,5],[7,9,-10,-4,3],[10,4,5,-8,2],[10,1,6,-8,7],[9,0,-19,1,3],[3,8,0,6,0],[10,5,-14,4,5]]:
         var p:=Plan.screen(Vector2i(a[0],a[1]))
         _sprite("glint"+str(_anim(8,2,a[4])),p+Vector2(a[2]+3*sin(sim_time*0.44+a[4]),a[3]))
     var wave := sim_time*0.23
+    _sprite("fish"+str(_anim(8,2.4,2)),Vector2(-42+24*sin(wave),274-12*sin(wave)),true)
+    _sprite("fish"+str(_anim(8,2.8,6)),Vector2(214+36*sin(wave),350-18*sin(wave)))
     _sprite("fish"+str(_anim(8,3)),Plan.screen(Vector2i(2,9))+Vector2(12+16*sin(wave),5-7*sin(wave)+2*sin(wave*3)))
     _sprite("fish"+str(_anim(8,2.6,3)),Plan.screen(Vector2i(10,2))+Vector2(-16-19*sin(wave+2),-2-8*sin(wave+2)+2*sin(wave*2)),true)
     for tile in layout.water_plants:
         _sprite(layout.water_plants[tile],Plan.screen(tile))
+    _sprite("riverSkiff",Vector2(557,276+sin(sim_time*1.6)))
     _layer("base")
     for tile in layout.surfaces:
         _sprite(tile.key,tile.pos)
@@ -1262,11 +1276,10 @@ func _draw() -> void:
             _: _table(tables[unit[1]])
     _mounts(true)
     _layer("front")
+    _sprite("nearTrees")
     if grid_review:
         _draw_map_grid()
     _draw_stock()
-    rack_labels.draw_notice(self)
-    work.draw(self,self)
 
 func _draw_stock() -> void:
     # The label belongs to the stationary housing, not the moving lift.

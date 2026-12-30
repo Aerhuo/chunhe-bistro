@@ -21,7 +21,7 @@ func _check(condition:bool,detail:String) -> void:
 
 func _move(point:Vector2) -> void:
     var motion:=InputEventMouseMotion.new()
-    motion.position=point
+    motion.position=room.get_global_transform_with_canvas()*point
     root.push_input(motion,true)
 
 func _cycle() -> void:
@@ -39,8 +39,9 @@ func _state(tag:String,expected:Array,hovered:=-1) -> void:
     _check(room.rack_labels.hovered==hovered,tag+" unexpected hover "+str(room.rack_labels.hovered))
     for i in 3:
         var slot:int=Grid.RACKS[i]
-        var location:=Vector2i(Grid.center(slot)+Labels.OFFSET)
-        var observed:=image.get_pixelv(location+Vector2i.ONE)
+        var transform:Transform2D=room.get_global_transform_with_canvas()
+        var location:=Grid.center(slot)+Labels.OFFSET
+        var observed:=image.get_pixelv(Vector2i(transform*(location+Vector2.ONE)))
         if expected[i]<0:
             _check(not observed in Labels.BACKGROUNDS,tag+" unexpected label "+str(i))
         else:
@@ -49,7 +50,7 @@ func _state(tag:String,expected:Array,hovered:=-1) -> void:
             for x in texture.get_width():
                 for y in texture.get_height():
                     var color:=texture.get_pixel(x,y)
-                    if color.a>0.5 and color.to_rgba32()!=image.get_pixelv(location+Vector2i(x,y)).to_rgba32():
+                    if color.a>0.5 and color.to_rgba32()!=image.get_pixelv(Vector2i(transform*(location+Vector2(x,y)))).to_rgba32():
                         correct=false
             _check(correct,tag+" incorrect digits or color at "+str(i))
     _check(image.save_png(OUT+tag+".png")==OK,"Cannot save "+tag)

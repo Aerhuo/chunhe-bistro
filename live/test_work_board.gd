@@ -62,9 +62,25 @@ func _run() -> void:
     var click:=InputEventMouseButton.new()
     click.pressed=true
     click.button_index=MOUSE_BUTTON_LEFT
-    assert(r.work.input(click,Vector2(391,222)) and r.work.priority(0)==1)
-    assert(r.work.input(click,Vector2(480,205)) and not r.work.opened)
-    assert(r.work.input(click,Vector2(470,19)) and r.work.opened)
+    assert(r.get_global_transform()*Vector2(256,168)==Vector2(768,432))
+    r.paused=true
+    before=r.sim_time
+    click.position=Vector2(391,222)
+    r._unhandled_input(click)
+    assert(r.work.priority(0)==0)
+    click.position=Vector2(1400,600)
+    r._unhandled_input(click)
+    assert(r.work.priority(0)==1)
+    click.position=Vector2(1460,526)
+    r._unhandled_input(click)
+    assert(not r.work.opened)
+    click.position=Vector2(1440,55)
+    r._unhandled_input(click)
+    assert(r.work.opened)
+    click.position=Vector2(1180,712)
+    r._unhandled_input(click)
+    r._process(0.04)
+    assert(r.work.priority(1)==1 and r.sim_time==before)
     r.free()
     for ranks in [[3,0],[0,2],[3,1],[1,3],[0,0]]:
         _shift(ranks,25,720)

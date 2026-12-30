@@ -46,13 +46,15 @@ func _capture() -> void:
         return
     await scene_changed
     # Advance the ordinary shift to the first return, without seeding bowls.
-    if "--capture-wash" in OS.get_cmdline_args():
+    var show_scrub:="--capture-scrub" in OS.get_cmdline_args()
+    if show_scrub or "--capture-wash" in OS.get_cmdline_args():
+        var clip:="scrub" if show_scrub else "unload"
         for i in 25*120:
-            if current_scene.server.clip=="unload":
+            if current_scene.server.clip==clip:
                 break
             current_scene._process(0.04)
-        if current_scene.server.clip!="unload":
-            _fail("No dish returned during the first two minutes")
+        if current_scene.server.clip!=clip:
+            _fail("No "+clip+" during the first two minutes")
             return
         current_scene.bell_player.stop()
         current_scene.table_player.stop()
@@ -91,6 +93,12 @@ func _capture() -> void:
         var kind:String=layout.cells.get(tile,"access" if layout.reserved.has(tile) else "floor")
         floor_map.store_line("%d,%d,%d,%d,%s,%s" % [tile.x,tile.y,part.pos.x,part.pos.y,part.key,kind])
     floor_map.close()
+    var inventory:=FileAccess.open(output.path_join("stock_total.txt"),FileAccess.WRITE)
+    if inventory==null:
+        _fail("Cannot record total stock")
+        return
+    inventory.store_line(str(current_scene.residue.size()))
+    inventory.close()
     var start_time := 0.0
     var trace := FileAccess.open(output.path_join("shift.csv"),FileAccess.WRITE)
     if trace==null:

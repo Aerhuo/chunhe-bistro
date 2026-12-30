@@ -5,8 +5,9 @@ const {PNG}=require(libs+'/pngjs')
 function crop(key){
   const src=PNG.sync.read(fs.readFileSync(path.join(root,'..','StockModes',key+'.png')))
   const d=px(154,100)
+  const view=src.width===512?{scale:1,x:0,y:0}:require('../riverside/view.cjs')
   for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++)
-    d.p(x,y,src.data.readUIntBE(4*((y+79)*src.width+x+227),3))
+    d.p(x,y,src.data.readUIntBE(4*view.scale*((y+79+view.y)*src.width+x+227+view.x),3))
   return d
 }
 const v=canvas(984,1114)

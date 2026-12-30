@@ -34,28 +34,29 @@ function pondPlant(type){
   if(type==='lily')pad(d,27,32,7)
   return d
 }
-function garden(includePond=true){
-  const d=px(512,336),{box,line,bars,dots,p,poly,rr,el,pic}=d,R=rng(1909)
+function garden(includePond=true,view={width:512,height:336,x:0,y:0},foreground=false){
+  const {width:W,height:H,x:ox,y:oy}=view
+  const d=px(W,H),{box,line,bars,dots,p,poly,rr,el,pic}=d,R=rng(1909)
   // Jagged bands of shade reflected from the timber platform.
-  for(let y=0;y<336;y++){
-    const edge=256+(y-316)*2+R(8)-4
-    box(0,y,511,y,water[1])
+  for(let y=0;y<H;y++){
+    const edge=W/2+(y-oy-316)*2+R(8)-4
+    box(0,y,W-1,y,water[1])
     const wobble=R(16)-8
     for(const [dist,i] of [[5,2],[12,3],[24,4],[38,5],[60+wobble,6],[91+wobble,5],[136+wobble,4]]){
       box(0,y,edge-dist,y,water[i])
-      box(512-edge+dist,y,511,y,water[i])
+      box(W-edge+dist,y,W-1,y,water[i])
     }
   }
-  for(let n=0;n<500;n++){
-    const x=R(512),y=186+R(150),w=4+R(25),ink=Math.max(1,Math.min(7,water.indexOf(d.get(x,y).toString(16))))
+  for(let n=0;n<(ox?980:500);n++){
+    const x=R(W),y=186+oy+R(H-186-oy),w=4+R(25),ink=Math.max(1,Math.min(7,water.indexOf(d.get(x,y).toString(16))))
     const tint=R(3)?1:-1
     bars(water[ink+tint],x,y,x+w,x+w-5,y-1,x+w+2)
     if(R(5)===0)bars(water[ink+2],x-4,y,x,x+4,y+1,x+6)
   }
   // Coping and stone foundation. Both banks follow the same 2:1 slope.
   for(let side=0;side<2;side++){
-    const s=side?-1:1, X=x=>side?511-x:x,Y=x=>183-Math.floor(x/2)
-    for(let i=0;i<256;i++){
+    const s=side?-1:1, X=x=>side?W-1-x:x,Y=x=>183+oy-Math.floor((x-ox)/2)
+    for(let i=0;i<W/2;i++){
       const x=X(i),y=Y(i)
       box(x,0,x,y-21,green[6])
       box(x,y-20,x,y+3,rock[0])
@@ -64,7 +65,7 @@ function garden(includePond=true){
     }
     for(let row=0;row<3;row++){
       const h=row===2?3:7
-      for(let i=-8+row%2*7;i<256;){
+      for(let i=-8+row%2*7;i<W/2;){
         const width=12+2*R(5),k=row===0?1+R(2):row===1?2+R(2):4
         for(let j=0;j<width-1;j++){
           const x=X(i+j),y=Y(i+j)-(row===2?17:row*8)
@@ -77,7 +78,7 @@ function garden(includePond=true){
         i+=width
       }
     }
-    for(let i=0;i<160;i+=7){
+    for(let i=0;i<160+ox;i+=7){
       const x=X(i),y=Y(i)-25
       for(let j=0;j<4;j++)line(green[3+R(4)],x+s*j,y,x+s*(j-1+R(3)),y-1-R(5))
       if(R(6)===0)for(let j=0;j<4;j++){
@@ -89,6 +90,7 @@ function garden(includePond=true){
   }
   // Clustered leaf planes, with individually broken sunlit edges.
   function foliage(x,y,r,palette,green=leaves){
+    x+=ox;y+=oy
     const h=Math.round(r*.72)
     const edge=[]
     for(let i=0;i<17;i++){
@@ -119,29 +121,37 @@ function garden(includePond=true){
     }
   }
   const leaves=green
-  for(let j=0;j<4;j++)for(let x=-12;x<540;x+=27+R(11)){
-    const y=j*30+R(18)-12
+  for(let j=0;j<(ox?9:4);j++)for(let x=-12-ox;x<540+ox;x+=27+R(11)){
+    const y=j*30+R(18)-12-oy
     if(y+26<151-Math.min(x,511-x)/2)foliage(x,y,17+R(11),R(3)+1)
   }
   for(const [x,y,r,k] of [[13,105,27,1],[48,90,17,3],[86,85,13,2],[108,66,18,2],
    [402,63,21,2],[430,78,18,1],[463,96,24,3],[500,93,28,1],[509,121,14,2],
    [-5,133,14,3],[35,123,10,2],[444,103,10,2],[490,132,8,3]])foliage(x,y,r,k)
   const blossom=['683c53','914d5a','be5862','e57472','f18e77','ffa07f','ffbd93','ffd6a6','ffe2ae','fff0bc']
+  if(foreground){
+    d.a.fill(0)
+    for(const [x,y,r,k] of [[-4,372,30,1],[-37,352,44,1],[-75,351,37,1],[-106,337,39,2],[-127,308,31,2],[-53,393,38,2],[16,399,29,3],[611,380,45,1],[640,336,33,2]])foliage(x,y,r,k)
+    for(const [x,y,r,k] of [[-101,377,32,1],[-73,366,32,2],[-117,346,38,2],[-36,390,25,3],[-93,394,35,3]])foliage(x,y,r,k,blossom)
+    return d
+  }
+  if(ox)for(const [x,y,r,k] of [[611,101,29,1],[640,72,34,2],[585,62,33,2],[614,36,39,3],[548,54,21,1],[564,31,27,2],[585,7,33,3],[-88,111,19,1],[-123,109,31,2],[-101,81,25,3]])foliage(x,y,r,k,blossom)
   for(const [x,y,r,k] of [[16,58,24,1],[54,39,25,2],[81,16,18,2],[26,23,28,2],[52,0,23,3],[-6,-4,33,3]])
     foliage(x,y,r,k,blossom)
   for(const [x,y,r,k] of [[147,36,14,3],[213,12,21,2],[259,-3,25,3],[320,28,16,2],[357,43,12,3],[479,134,11,3]])
     foliage(x,y,r,k)
   // Bankside hydrangeas and loose swaying grass.
-  for(const [xx,yy] of [[11,136],[31,127],[463,117],[504,134],[72,86],[395,51]]){
+  for(const [xx,yy] of [[11,136],[31,127],[463,117],[504,134],[72,86],[395,51],[-38,164],[-92,185],[-108,189],[571,161],[609,184]]){
     for(let a=0;a<8;a++){
-      const x=xx+R(19)-9,y=yy+R(10)-4
+      const x=xx+ox+R(19)-9,y=yy+oy+R(10)-4
       el(x,y,4,3,green[2]);el(x-1,y-1,4,3,green[4]);bars(green[7],x-3,y-2,x-1)
     }
     for(let i=-1;i<=1;i++){
-      const x=xx+i*6,y=yy-5+R(5)
+      const x=xx+ox+i*6,y=yy+oy-5+R(5)
       pic(x-3,y-3,'..aaa../.abcbc./abccaba/abbbccb/.abbba./..aaa..',{a:'705881',b:'a689c0',c:'ffe4dc'})
     }
   }
+  if(ox)return d
   if(includePond)for(const v of [[8,219,6],[15,232,9,1],[31,233,5],[4,239,6],[46,300,7],[32,309,10,1],[57,313,9],[25,322,7],[88,326,6],
     [488,217,6],[505,222,10,1],[482,275,6],[460,283,9,1],[476,287,6],[494,293,10],[450,298,6],[389,331,7]])pad(d,...v)
   for(const [x,y] of [[0,306],[12,332],[502,315],[493,337],[464,351],[14,209],[505,216]])blades(!includePond&&y<250?px(1,1):d,x,y,R)

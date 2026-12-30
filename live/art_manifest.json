@@ -1,6 +1,6 @@
 {
   "schema": "spring-bistro-art",
-  "version": 30,
+  "version": 31,
   "mapGrid": {
     "first": [
       28,
@@ -73,6 +73,36 @@
         "layer": "pond"
       },
       {
+        "key": "pond_9_-3",
+        "u": 9,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_-3",
+        "u": 10,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_-3",
+        "u": 11,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_-3",
+        "u": 12,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_-3",
+        "u": 13,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
         "key": "pond_-1_-2",
         "u": -1,
         "v": -2,
@@ -87,6 +117,36 @@
       {
         "key": "pond_9_-2",
         "u": 9,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_-2",
+        "u": 10,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_-2",
+        "u": 11,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_-2",
+        "u": 12,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_-2",
+        "u": 13,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_-2",
+        "u": 14,
         "v": -2,
         "layer": "pond"
       },
@@ -111,6 +171,30 @@
       {
         "key": "pond_10_-1",
         "u": 10,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_-1",
+        "u": 11,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_-1",
+        "u": 12,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_-1",
+        "u": 13,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_-1",
+        "u": 14,
         "v": -1,
         "layer": "pond"
       },
@@ -141,6 +225,24 @@
       {
         "key": "pond_11_0",
         "u": 11,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_0",
+        "u": 12,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_0",
+        "u": 13,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_0",
+        "u": 14,
         "v": 0,
         "layer": "pond"
       },
@@ -177,6 +279,18 @@
       {
         "key": "pond_12_1",
         "u": 12,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_1",
+        "u": 13,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_1",
+        "u": 14,
         "v": 1,
         "layer": "pond"
       },
@@ -219,6 +333,12 @@
       {
         "key": "pond_13_2",
         "u": 13,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_2",
+        "u": 14,
         "v": 2,
         "layer": "pond"
       },
@@ -313,6 +433,12 @@
         "layer": "pond"
       },
       {
+        "key": "pond_14_4",
+        "u": 14,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
         "key": "pond_-1_5",
         "u": -1,
         "v": 5,
@@ -349,6 +475,18 @@
         "layer": "pond"
       },
       {
+        "key": "pond_13_5",
+        "u": 13,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_5",
+        "u": 14,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
         "key": "pond_-1_6",
         "u": -1,
         "v": 6,
@@ -375,6 +513,24 @@
       {
         "key": "pond_11_6",
         "u": 11,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_6",
+        "u": 12,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_6",
+        "u": 13,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_6",
+        "u": 14,
         "v": 6,
         "layer": "pond"
       },
@@ -445,6 +601,30 @@
         "layer": "pond"
       },
       {
+        "key": "pond_11_7",
+        "u": 11,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_7",
+        "u": 12,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_7",
+        "u": 13,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_7",
+        "u": 14,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
         "key": "pond_-1_8",
         "u": -1,
         "v": 8,
@@ -505,6 +685,36 @@
         "layer": "pond"
       },
       {
+        "key": "pond_10_8",
+        "u": 10,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_8",
+        "u": 11,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_8",
+        "u": 12,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_8",
+        "u": 13,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_9",
+        "u": -1,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
         "key": "pond_0_9",
         "u": 0,
         "v": 9,
@@ -553,6 +763,42 @@
         "layer": "pond"
       },
       {
+        "key": "pond_9_9",
+        "u": 9,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_9",
+        "u": 10,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_9",
+        "u": 11,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_9",
+        "u": 12,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_10",
+        "u": -1,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_10",
+        "u": 0,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
         "key": "pond_1_10",
         "u": 1,
         "v": 10,
@@ -589,6 +835,48 @@
         "layer": "pond"
       },
       {
+        "key": "pond_8_10",
+        "u": 8,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_10",
+        "u": 9,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_10",
+        "u": 10,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_10",
+        "u": 11,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_11",
+        "u": -1,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_11",
+        "u": 0,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_11",
+        "u": 1,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
         "key": "pond_2_11",
         "u": 2,
         "v": 11,
@@ -613,6 +901,54 @@
         "layer": "pond"
       },
       {
+        "key": "pond_7_11",
+        "u": 7,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_11",
+        "u": 8,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_11",
+        "u": 9,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_11",
+        "u": 10,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_12",
+        "u": -1,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_12",
+        "u": 0,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_12",
+        "u": 1,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_12",
+        "u": 2,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
         "key": "pond_3_12",
         "u": 3,
         "v": 12,
@@ -625,9 +961,123 @@
         "layer": "pond"
       },
       {
+        "key": "pond_6_12",
+        "u": 6,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_12",
+        "u": 7,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_12",
+        "u": 8,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_12",
+        "u": 9,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_13",
+        "u": -1,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_13",
+        "u": 0,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_13",
+        "u": 1,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_13",
+        "u": 2,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_13",
+        "u": 3,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
         "key": "pond_4_13",
         "u": 4,
         "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_13",
+        "u": 6,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_13",
+        "u": 7,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_13",
+        "u": 8,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_14",
+        "u": 0,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_14",
+        "u": 1,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_14",
+        "u": 2,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_14",
+        "u": 3,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_14",
+        "u": 4,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_14",
+        "u": 6,
+        "v": 14,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_14",
+        "u": 7,
+        "v": 14,
         "layer": "pond"
       },
       {
@@ -676,6 +1126,30 @@
         "key": "boardwalk12",
         "u": 5,
         "v": 12,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk13",
+        "u": 5,
+        "v": 13,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk14",
+        "u": 5,
+        "v": 14,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk15",
+        "u": 5,
+        "v": 15,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk16",
+        "u": 5,
+        "v": 16,
         "layer": "base"
       },
       {
@@ -6738,10 +7212,13 @@
     "contact": 5
   },
   "width": 2048,
-  "height": 4547,
+  "height": 4646,
   "viewport": {
-    "width": 512,
-    "height": 336
+    "x": 128,
+    "y": 48,
+    "width": 768,
+    "height": 432,
+    "scale": 2
   },
   "fps": 25,
   "anchor": "foot-contact",
@@ -6768,7 +7245,10 @@
       "cabinet",
       "wallKitchen",
       "wallsExtended",
-      "wallRack"
+      "wallRack",
+      "nearTrees",
+      "stoneLight",
+      "riverSkiff"
     ],
     "furniture": [
       "diningLegs",
@@ -6887,7 +7367,9 @@
     "riverside/sink.cjs",
     "riverside/pass_bell.cjs",
     "riverside/hanging_bell.cjs",
-    "riverside/bins.cjs"
+    "riverside/bins.cjs",
+    "riverside/view.cjs",
+    "riverside/river_props.cjs"
   ],
   "tiles": [
     "foundation",

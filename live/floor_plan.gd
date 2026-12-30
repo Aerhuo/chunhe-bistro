@@ -146,11 +146,11 @@ func _init(walkthrough:=false):
     if not walkthrough:
         _protect_routes()
     decor.furnish()
-    for tile in [Vector2i(0,8),Vector2i(3,11),Vector2i(9,-1),Vector2i(11,2)]:
+    for tile in [Vector2i(0,8),Vector2i(3,11),Vector2i(9,-1),Vector2i(11,2),Vector2i(0,12),Vector2i(7,12),Vector2i(13,6),Vector2i(14,-1)]:
         add_water_plant(tile,"lotus")
-    for tile in [Vector2i(-1,7),Vector2i(9,-2),Vector2i(12,2)]:
+    for tile in [Vector2i(-1,7),Vector2i(9,-2),Vector2i(12,2),Vector2i(-1,10),Vector2i(-1,12),Vector2i(11,-3)]:
         add_water_plant(tile,"reeds")
-    for tile in [Vector2i(11,5),Vector2i(3,10),Vector2i(12,3)]:
+    for tile in [Vector2i(11,5),Vector2i(3,10),Vector2i(12,3),Vector2i(0,11),Vector2i(1,13),Vector2i(7,11),Vector2i(14,5)]:
         add_water_plant(tile,"lily")
 
 # Preview a different furnishing without changing the room or its actors.

@@ -20,7 +20,6 @@ var bowl:=-1
 var started:=false
 var finished:=[0,0]
 var opened:=false
-var font:SystemFont
 var reason:=""
 
 func priority(index:int) -> int:
@@ -75,32 +74,7 @@ func update_status(room) -> void:
     elif not can_claim(room,BACK) and not can_claim(room,FRONT):
         reason="洗碗通道被挡"
 
-func input(event:InputEvent,point:Vector2) -> bool:
-    if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_W or (opened and event.keycode==KEY_ESCAPE):
-            opened=not opened
-            return true
-        if opened and event.keycode in [KEY_1,KEY_2]:
-            cycle(0 if event.keycode==KEY_1 else 1)
-            return true
-    if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-        if (opened and Rect2(422,186,82,30).has_point(point)) or (not opened and _button().has_point(point)):
-            opened=not opened
-            return true
-        if opened:
-            for i in 2:
-                if Rect2(287,216+i*26,211,24).has_point(point):
-                    cycle(i)
-                    return true
-    return false
-
-func _text(canvas,at:Vector2,label:String,color:Color) -> void:
-    canvas.draw_string(font,at,label,HORIZONTAL_ALIGNMENT_LEFT,-1,13,color)
-
-func _button() -> Rect2:
-    return Rect2(430,8,74,24) if reason.is_empty() else Rect2(361,8,143,24)
-
-func _status(room) -> String:
+func status(room) -> String:
     if owner<0:
         if not reason.is_empty():
             return reason
@@ -114,28 +88,3 @@ func _status(room) -> String:
         else:
             action="前往水槽"
     return "%s · %s%s" % [staff[owner].name,action,"（完成后停）" if not priority(owner) else ""]
-
-func draw(canvas,room) -> void:
-    if font==null:
-        font=SystemFont.new()
-        font.font_names=PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","PingFang SC"])
-    var cream:=Color("fff3c6")
-    var mint:=Color("94e4c1")
-    var gold:=Color("ffcc70")
-    var dark:=Color("142937")
-    if not opened:
-        var rect:=_button()
-        canvas.draw_rect(rect,dark)
-        _text(canvas,rect.position+Vector2(8,17),"分工  W" if reason.is_empty() else reason+"  [W]",cream if reason.is_empty() else gold)
-        return
-    # Place the controls below the work aisle so the player can watch it.
-    canvas.draw_rect(Rect2(281,186,223,127),dark)
-    canvas.draw_rect(Rect2(283,188,219,123),Color("164240"))
-    _text(canvas,Vector2(292,207),"洗碗分工                 W 收起",cream)
-    for i in 2:
-        var y:=234+i*26
-        canvas.draw_rect(Rect2(287,y-18,211,24),dark)
-        _text(canvas,Vector2(293,y),"%d  %s   %s" % [i+1,staff[i].name,LEVELS[priority(i)]],mint if priority(i) else Color("c0b6a8"))
-        _text(canvas,Vector2(415,y),"洗好 %d 只" % finished[i],cream)
-    _text(canvas,Vector2(292,284),_status(room),gold)
-    _text(canvas,Vector2(292,303),"点击员工或按 1 / 2 调整",cream)
