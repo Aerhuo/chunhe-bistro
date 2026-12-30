@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>春和小馆 · 午市</title>
+  <style>
+    :root { color-scheme: dark; --cream: #fff2cc; --gold: #ffc569; }
+    * { box-sizing: border-box; }
+    html, body, main { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #251912; }
+    main { position: relative; user-select: none; cursor: none; }
+    canvas {
+      display: block; width: 100%; height: 100%; object-fit: contain;
+      image-rendering: crisp-edges; image-rendering: pixelated; touch-action: manipulation;
+    }
+    #controls {
+      position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+      width: min(440px, calc(100% - 24px)); padding: 4px 7px;
+      display: flex; align-items: center; gap: 3px;
+      background: rgb(40 25 18 / 92%); color: var(--cream);
+      clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0,
+        calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px),
+        calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+        4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+      opacity: 0; transform: translate(-50%, 5px); pointer-events: none;
+      transition: opacity 140ms, transform 140ms;
+    }
+    main.visible { cursor: auto; }
+    .visible #controls { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    button, input { cursor: pointer; color: inherit; border: 0; padding: 0; margin: 0; background: transparent; }
+    button {
+      height: 32px; min-width: 32px; display: grid; place-items: center;
+      font: bold 13px/1 "Microsoft YaHei", sans-serif; touch-action: manipulation;
+    }
+    button[hidden] { display: none; }
+    button:hover, button[aria-pressed="true"] { background: #593b29; color: var(--gold); }
+    button:active { transform: translateY(1px); }
+    :focus-visible { outline: 1px dashed var(--gold); outline-offset: -2px; }
+    svg { width: 16px; height: 16px; fill: currentColor; shape-rendering: crispEdges; }
+    #speed { min-width: 42px; }
+    #seek {
+      --fill: 0%; appearance: none; flex: 1; min-width: 0; height: 32px; margin: 0 9px;
+      background: linear-gradient(to right, var(--gold) var(--fill), #80654f var(--fill)) center/100% 4px no-repeat;
+      touch-action: none;
+    }
+    #seek::-webkit-slider-thumb {
+      appearance: none; width: 10px; height: 12px; background: var(--cream); box-shadow: 0 2px #af6b35;
+    }
+    #seek::-moz-range-thumb {
+      border: 0; border-radius: 0; width: 10px; height: 12px; background: var(--cream); box-shadow: 0 2px #af6b35;
+    }
+    #seek::-moz-range-track { background: transparent; }
+    @media (prefers-reduced-motion: reduce) { #controls { transition: none; } }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="screen" aria-label="饭店像素动画"></canvas>
+    <div id="controls" role="group" aria-label="播放控制">
+      <button id="play" aria-label="暂停" aria-keyshortcuts="Space">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 0h2v8H1zM5 0h2v8H5z"/></svg>
+      </button>
+      <button id="speed" aria-pressed="false" aria-keyshortcuts="1 2">半速</button>
+      <input id="seek" type="range" min="0" value="0" step="1" aria-label="播放进度">
+      <button id="full" aria-label="全屏" aria-keyshortcuts="F">
+        <svg viewBox="0 0 8 8" aria-hidden="true">
+          <path d="M0 0h3v1H1v2H0zM5 0h3v3H7V1H5zM0 5h1v2h2v1H0zM7 5h1v3H5V7h2z"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+  <script>
+    'use strict';
+    const scene = __SCENE_JSON__;
+    const { width, height, fps, sprites, frames } = scene;
+    const count = frames.length;
+    const stage = document.getElementById('stage');
+    const controls = document.getElementById('controls');
+    const canvas = document.getElementById('screen');
+    const play = document.getElementById('play');
+    const speed = document.getElementById('speed');
+    const seek = document.getElementById('seek');
+    const full = document.getElementById('full');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const atlas = new Image();
+    seek.max = count - 1;
+
+    let ready = false, playing = true, dragging = false, rate = 1;
+    let position = 0, shown = -1, lastTime = 0, request = 0, hideTimer;
+    const pauseIcon = play.querySelector('path').getAttribute('d');
+    const playIcon = 'M1 0h2v1h2v1h1v1h2v2H6v1H5v1H3v1H1z';
+    const fullIcon = full.querySelector('path').getAttribute('d');
+    const exitIcon = 'M2 0h1v3H0V2h2zM5 0h1v2h2v1H5zM0 5h3v3H2V6H0zM5 5h3v1H6v2H5z';
+
+    function draw() {
+      const index = Math.floor(position);
+      if (!ready || index === shown) return;
+      shown = index;
+      const list = frames[index];
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < list.length; i += 3) {
+        const [sx, sy, w, h] = sprites[list[i]];
+        ctx.drawImage(atlas, sx, sy, w, h, Math.round(list[i+1]), Math.round(list[i+2]), w, h);
+      }
+      seek.value = index;
+      seek.style.setProperty('--fill', 100 * index / Math.max(1, count - 1) + '%');
+    }
+
+    function tick(now) {
+      position = (position + Math.max(0, now - lastTime) * fps * rate / 1000) % count;
+      lastTime = now;
+      draw();
+      request = requestAnimationFrame(tick);
+    }
+
+    function syncClock() {
+      cancelAnimationFrame(request);
+      if (ready && playing && !dragging && !document.hidden) {
+        lastTime = performance.now();
+        request = requestAnimationFrame(tick);
+      }
+    }
+
+    function reveal() {
+      stage.classList.add('visible');
+      clearTimeout(hideTimer);
+      if (!dragging) hideTimer = setTimeout(hide, playing ? 1800 : 3500);
+    }
+
+    function hide() {
+      if (!dragging) stage.classList.remove('visible');
+    }
+
+    function setPlaying(value) {
+      playing = value;
+      play.setAttribute('aria-label', playing ? '暂停' : '播放');
+      play.querySelector('path').setAttribute('d', playing ? pauseIcon : playIcon);
+      syncClock();
+      reveal();
+    }
+
+    function setRate(value) {
+      rate = value;
+      speed.setAttribute('aria-pressed', String(rate === 0.5));
+      reveal();
+    }
+
+    async function toggleFullscreen() {
+      if (!document.fullscreenEnabled) return;
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await stage.requestFullscreen();
+      } catch (error) {
+        console.warn(error);
+      }
+    }
+
+    full.hidden = !document.fullscreenEnabled;
+    document.addEventListener('fullscreenchange', () => {
+      const active = !!document.fullscreenElement;
+      full.setAttribute('aria-label', active ? '退出全屏' : '全屏');
+      full.querySelector('path').setAttribute('d', active ? exitIcon : fullIcon);
+      reveal();
+    });
+    document.addEventListener('visibilitychange', syncClock);
+    stage.addEventListener('pointermove', reveal);
+    stage.addEventListener('pointerleave', hide);
+    controls.addEventListener('focusin', reveal);
+    canvas.addEventListener('click', () => setPlaying(!playing));
+    play.addEventListener('click', () => setPlaying(!playing));
+    speed.addEventListener('click', () => setRate(rate === 1 ? 0.5 : 1));
+    full.addEventListener('click', toggleFullscreen);
+    seek.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      dragging = true;
+      seek.setPointerCapture(event.pointerId);
+      syncClock();
+      reveal();
+    });
+    seek.addEventListener('input', () => {
+      position = seek.valueAsNumber;
+      draw();
+      reveal();
+    });
+    function finishScrub() {
+      if (!dragging) return;
+      dragging = false;
+      syncClock();
+      reveal();
+    }
+    seek.addEventListener('lostpointercapture', finishScrub);
+    window.addEventListener('pointerup', finishScrub);
+    window.addEventListener('pointercancel', finishScrub);
+    window.addEventListener('blur', finishScrub);
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const key = event.key.toLowerCase();
+      if (![' ', 'r', 'f', '1', '2', 'arrowleft', 'arrowright'].includes(key)) return;
+      event.preventDefault();
+      if (event.repeat && !key.startsWith('arrow')) return;
+      switch (key) {
+        case ' ': setPlaying(!playing); break;
+        case 'r': position = 0; draw(); setPlaying(true); break;
+        case 'f': toggleFullscreen(); break;
+        case '1': setRate(1); break;
+        case '2': setRate(0.5); break;
+        default:
+          setPlaying(false);
+          position = (Math.floor(position) + (key === 'arrowright' ? 1 : -1) + count) % count;
+          draw();
+      }
+    });
+
+    atlas.onload = () => {
+      ready = true;
+      draw();
+      syncClock();
+    };
+    atlas.src = '__ATLAS_URL__';
+  </script>
+</body>
+</html>

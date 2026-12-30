@@ -1,0 +1,32 @@
+# Local editors, build caches and dependencies
+/.codex/
+/.git-initial-empty/
+.godot/
+.mono/
+.vscode/
+.idea/
+node_modules/
+/tools/.video/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+__pycache__/
+
+# Rendered demos and review captures. Keep the runtime atlases.
+/preview/
+/*.html
+/exports/
+*.mp4
+*.avi
+
+# Private local configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+export_credentials.cfg
+*.keystore

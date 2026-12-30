@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="春和小馆 · 服务员步态测试"
+run/main_scene="res://Walk.tscn"
+[display]
+window/size/viewport_width=192
+window/size/viewport_height=120
+window/size/window_width_override=960
+window/size/window_height_override=600
+window/stretch/mode="viewport"
+window/size/borderless=false
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+

@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>春和小馆 · 服务员动作册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6eedc;color:#33282a;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif} main{max-width:1120px;margin:auto;padding:24px}header,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}h1{margin:0;font-size:26px}b{color:#8e4227}nav{display:flex;flex-wrap:wrap;gap:6px}button,select{font:inherit;color:inherit;padding:6px 13px;border:1px solid #decbb1;background:#fffaf0;border-radius:7px;cursor:pointer}button[aria-pressed=true],button:hover{background:#1b5047;color:#fffbee;border-color:#1b5047}.line{margin:14px 0}.line b{width:60px}#options{display:grid;grid-template-columns:repeat(4,1fr);width:100%}canvas{image-rendering:pixelated;display:block;width:100%}#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}article{padding:6px 0 10px;background:#fffaf1;text-align:center;border-radius:8px;border:2px solid transparent;cursor:pointer}article.on{border-color:#ad622d}#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:5px}#strip button{padding:0 0 5px;font-size:13px}#strip canvas{max-width:230px;margin:auto}#slider{min-width:100px;flex:1;accent-color:#195044}#readout{min-width:72px}small{color:#795f4b}a{color:#245644}hr{border:0;height:1px;background:#d7c7ab;margin:20px 0}#detail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#detail span{font-weight:bold;color:#8b4428}button:focus-visible{outline:3px solid #e5a73c}@media(max-width:720px){main{padding:12px}#cards{grid-template-columns:repeat(3,1fr)}#options{grid-template-columns:repeat(2,1fr)}button,select{font-size:14px}#strip{grid-template-columns:repeat(3,1fr)}}
+</style><main>
+<header><h1>春和小馆　/　服务员动作册</h1><small>四个方向　·　五种持物状态　·　直接切向</small></header>
+<div class="line"><b>动作</b><nav id="mode"></nav><select id="menu" aria-label="菜品"></select></div>
+<nav id="options"></nav><hr><div id="cards"></div>
+<div class="line"><button id="prev">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><input type="range" min="0" id="slider" aria-label="帧"><span id="readout"></span><select id="speed" aria-label="速度"><option value="1">原速</option><option value="0.5" selected>半速</option><option value="0.25">四分之一速</option></select></div>
+<div id="detail"><span id="title"></span><small>点上方人物切换状态，点下方小图定格。方向键逐帧查看，空格播放。</small><a id="save" download="frames.png" href="#">保存透明帧条</a></div><div id="strip"></div>
+</main><script>
+const data=/*MOTION*/null,by=id=>document.getElementById(id),img=new Image()
+let state=3,kind='walks',run=1,tick=0,active=true,last=0
+const names=Object.fromEntries(data.headings.map((n,i)=>[n,data.names[i]]))
+const modes={standing:'站立',walks:'行走'}
+const seq=(i=state)=>data.map.find(v=>v.id===data.states[i].id&&(v.menu===(i<3?0:by('menu').selectedIndex))).clips[run]
+const name=r=>names[r.from]
+function btn(text,pressed,action){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',pressed);b.onclick=action;return b}
+function canvas(){const d=document.createElement('canvas');d.width=data.width;d.height=data.height;return d}
+function show(el,n,x=0){const ctx=el.getContext('2d'),w=data.width,h=data.height;ctx.clearRect(x,0,w,h);ctx.drawImage(img,n%data.columns*w,Math.floor(n/data.columns)*h,w,h,x,0,w,h)}
+function play(on){active=on;by('play').textContent=on?'暂停':'播放';last=performance.now()}
+function seek(n){play(false);tick=(n+seq().length)%seq().length;draw()}
+function draw(){
+ const list=seq(),ratio=list.length===1?0:tick/(list.length-1)
+ for(let j=0;j<5;j++){const frames=seq(j);show(by('card'+j),frames[Math.round(ratio*(frames.length-1))])}
+ by('slider').value=tick;by('readout').textContent=(tick+1)+' / '+list.length
+ ;[...by('strip').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===tick))
+}
+function build(keep=0){
+ const list=seq();tick=Math.min(list.length-1,Math.round(keep*(list.length-1)))
+ by('slider').max=list.length-1
+ by('mode').replaceChildren(...Object.entries(modes).map(([k,v])=>btn(v,k===kind,()=>{kind=k;run=data.runs.findIndex(r=>r.kind===kind&&r.from===data.runs[run].from);build()})))
+ by('options').replaceChildren(...data.runs.flatMap((r,i)=>r.kind===kind?[btn(name(r),i===run,()=>{run=i;build()})]:[]))
+ by('cards').replaceChildren(...data.states.map((s,i)=>{const e=document.createElement('article'),d=canvas();d.id='card'+i;e.className=state===i?'on':'';e.append(d,document.createTextNode(s.name));e.onclick=()=>{const ratio=tick/Math.max(1,list.length-1);state=i;build(ratio)};return e}))
+ const strip=canvas();strip.width*=list.length
+ by('strip').replaceChildren(...list.map((id,j)=>{const el=btn('',false,()=>seek(j)),d=canvas();show(d,id);show(strip,id,j*data.width);el.append(d,document.createTextNode(String(j+1).padStart(2,'0')));return el}))
+ by('title').textContent=data.states[state].name+'　'+name(data.runs[run])
+ by('save').href=strip.toDataURL();by('save').download=data.states[state].id+'-'+run+'-'+by('menu').selectedIndex+'.png'
+ draw();last=performance.now()
+}
+by('menu').replaceChildren(...data.menus.map(name=>new Option(name,name)))
+by('menu').onchange=()=>build(tick/Math.max(1,seq().length-1))
+by('prev').onclick=()=>seek(tick-1);by('next').onclick=()=>seek(tick+1);by('play').onclick=()=>play(!active)
+by('slider').oninput=e=>seek(+e.target.value)
+window.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play(!active);else seek(tick+(e.key==='ArrowLeft'?-1:1))}}
+function loop(t){
+ if(active&&kind!=='standing'){
+ const hold=40
+ if(t-last>=hold/Number(by('speed').value)){last=t;tick=(tick+1)%seq().length;draw()}
+ }
+ requestAnimationFrame(loop)
+}
+img.onload=()=>{build();requestAnimationFrame(loop)}
+img.src='data:image/png;base64,IMAGE_DATA'
+</script></html>

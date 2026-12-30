@@ -1,0 +1,6984 @@
+{
+  "schema": "spring-bistro-art",
+  "version": 29,
+  "mapGrid": {
+    "first": [
+      28,
+      58
+    ],
+    "side": 26,
+    "door": [
+      5,
+      6
+    ],
+    "parts": [
+      {
+        "key": "pond_-1_-3",
+        "u": -1,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_-3",
+        "u": 0,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_-3",
+        "u": 1,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_-3",
+        "u": 2,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_-3",
+        "u": 3,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_-3",
+        "u": 4,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_5_-3",
+        "u": 5,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_-3",
+        "u": 6,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_-3",
+        "u": 7,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_-3",
+        "u": 8,
+        "v": -3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_-2",
+        "u": -1,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_-2",
+        "u": 8,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_-2",
+        "u": 9,
+        "v": -2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_-1",
+        "u": -1,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_-1",
+        "u": 8,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_-1",
+        "u": 9,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_-1",
+        "u": 10,
+        "v": -1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_0",
+        "u": -1,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_0",
+        "u": 8,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_0",
+        "u": 9,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_0",
+        "u": 10,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_0",
+        "u": 11,
+        "v": 0,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_1",
+        "u": -1,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_1",
+        "u": 8,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_1",
+        "u": 9,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_1",
+        "u": 10,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_1",
+        "u": 11,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_1",
+        "u": 12,
+        "v": 1,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_2",
+        "u": -1,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_2",
+        "u": 8,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_2",
+        "u": 9,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_2",
+        "u": 10,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_2",
+        "u": 11,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_2",
+        "u": 12,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_2",
+        "u": 13,
+        "v": 2,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_3",
+        "u": -1,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_3",
+        "u": 8,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_3",
+        "u": 9,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_3",
+        "u": 10,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_3",
+        "u": 11,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_3",
+        "u": 12,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_3",
+        "u": 13,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_14_3",
+        "u": 14,
+        "v": 3,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_4",
+        "u": -1,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_4",
+        "u": 8,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_4",
+        "u": 9,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_4",
+        "u": 10,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_4",
+        "u": 11,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_4",
+        "u": 12,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_13_4",
+        "u": 13,
+        "v": 4,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_5",
+        "u": -1,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_5",
+        "u": 8,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_5",
+        "u": 9,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_5",
+        "u": 10,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_5",
+        "u": 11,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_12_5",
+        "u": 12,
+        "v": 5,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_6",
+        "u": -1,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_6",
+        "u": 8,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_6",
+        "u": 9,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_6",
+        "u": 10,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_11_6",
+        "u": 11,
+        "v": 6,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_7",
+        "u": -1,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_7",
+        "u": 0,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_7",
+        "u": 1,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_7",
+        "u": 2,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_7",
+        "u": 3,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_7",
+        "u": 4,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_7",
+        "u": 6,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_7",
+        "u": 7,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_7",
+        "u": 8,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_7",
+        "u": 9,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_10_7",
+        "u": 10,
+        "v": 7,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_-1_8",
+        "u": -1,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_8",
+        "u": 0,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_8",
+        "u": 1,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_8",
+        "u": 2,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_8",
+        "u": 3,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_8",
+        "u": 4,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_8",
+        "u": 6,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_8",
+        "u": 7,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_8",
+        "u": 8,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_9_8",
+        "u": 9,
+        "v": 8,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_0_9",
+        "u": 0,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_9",
+        "u": 1,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_9",
+        "u": 2,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_9",
+        "u": 3,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_9",
+        "u": 4,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_9",
+        "u": 6,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_9",
+        "u": 7,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_8_9",
+        "u": 8,
+        "v": 9,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_1_10",
+        "u": 1,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_10",
+        "u": 2,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_10",
+        "u": 3,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_10",
+        "u": 4,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_10",
+        "u": 6,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_7_10",
+        "u": 7,
+        "v": 10,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_2_11",
+        "u": 2,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_11",
+        "u": 3,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_11",
+        "u": 4,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_6_11",
+        "u": 6,
+        "v": 11,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_3_12",
+        "u": 3,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_12",
+        "u": 4,
+        "v": 12,
+        "layer": "pond"
+      },
+      {
+        "key": "pond_4_13",
+        "u": 4,
+        "v": 13,
+        "layer": "pond"
+      },
+      {
+        "key": "shore",
+        "u": 0,
+        "v": 0,
+        "layer": "bank"
+      },
+      {
+        "key": "floorEdge",
+        "u": 0,
+        "v": 0,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk7",
+        "u": 5,
+        "v": 7,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk8",
+        "u": 5,
+        "v": 8,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk9",
+        "u": 5,
+        "v": 9,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk10",
+        "u": 5,
+        "v": 10,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk11",
+        "u": 5,
+        "v": 11,
+        "layer": "base"
+      },
+      {
+        "key": "boardwalk12",
+        "u": 5,
+        "v": 12,
+        "layer": "base"
+      },
+      {
+        "key": "windowPanel0",
+        "u": 0,
+        "v": -2,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel1",
+        "u": 0,
+        "v": -1,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel2",
+        "u": 0,
+        "v": 0,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel3",
+        "u": 0,
+        "v": 1,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel4",
+        "u": 0,
+        "v": 2,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel5",
+        "u": 0,
+        "v": 3,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel6",
+        "u": 0,
+        "v": 4,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel7",
+        "u": 0,
+        "v": 5,
+        "layer": "window"
+      },
+      {
+        "key": "windowPanel8",
+        "u": 0,
+        "v": 6,
+        "layer": "window"
+      },
+      {
+        "key": "rearPanel0",
+        "u": 0,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel1",
+        "u": 1,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel2",
+        "u": 2,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel3",
+        "u": 3,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel4",
+        "u": 4,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel5",
+        "u": 5,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel6",
+        "u": 6,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "rearPanel7",
+        "u": 7,
+        "v": -2,
+        "layer": "rear"
+      },
+      {
+        "key": "backFence",
+        "u": 0,
+        "v": 6,
+        "layer": "behind"
+      },
+      {
+        "key": "bridgePost",
+        "u": 5,
+        "v": 7,
+        "layer": "behind"
+      },
+      {
+        "key": "shopFlag",
+        "u": 5,
+        "v": 8,
+        "layer": "behind"
+      },
+      {
+        "key": "frontFence",
+        "u": 7,
+        "v": 6,
+        "layer": "front"
+      },
+      {
+        "key": "bridgeFront",
+        "u": 5,
+        "v": 7,
+        "layer": "front"
+      }
+    ]
+  },
+  "chairPull": [
+    -3,
+    -3,
+    -3,
+    -3,
+    -3,
+    -2,
+    -1,
+    0,
+    2,
+    4,
+    5,
+    6,
+    6,
+    6,
+    6
+  ],
+  "chairStance": {
+    "x": 9,
+    "frontY": 2,
+    "backY": 0
+  },
+  "tableBell": [
+    18,
+    2
+  ],
+  "sideHook": [
+    -10,
+    -31
+  ],
+  "archHook": [
+    -10,
+    -32
+  ],
+  "interaction": {
+    "side": 26,
+    "depth": 20,
+    "height": 18,
+    "tableHeight": 22,
+    "rack": 2,
+    "bowlRise": 4,
+    "trayRise": 3,
+    "counter": [
+      26,
+      -31
+    ],
+    "table": [
+      26,
+      -9
+    ],
+    "chef": [
+      -26,
+      -5
+    ]
+  },
+  "passBellSocket": {
+    "u": 10,
+    "v": -8
+  },
+  "serviceMotion": {
+    "headings": [
+      2,
+      6,
+      10,
+      14
+    ],
+    "names": [
+      "右后",
+      "右前",
+      "左前",
+      "左后"
+    ],
+    "anchor": [
+      48,
+      62
+    ],
+    "states": [
+      {
+        "id": "free",
+        "name": "空手",
+        "body": "walk",
+        "item": null
+      },
+      {
+        "id": "tray",
+        "name": "空托盘",
+        "body": "carry",
+        "item": null
+      },
+      {
+        "id": "clean",
+        "name": "净碗",
+        "body": "carry",
+        "item": "food0_0"
+      },
+      {
+        "id": "full",
+        "name": "上菜",
+        "body": "carry",
+        "item": "food@_2"
+      },
+      {
+        "id": "used",
+        "name": "脏碗",
+        "body": "carry",
+        "item": "leftovers@"
+      }
+    ],
+    "standing": {
+      "walk2": [
+        {
+          "key": "s0_walk2_-1",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "walk6": [
+        {
+          "key": "s0_walk6_-1",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "walk10": [
+        {
+          "key": "s0_walk6_-1",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "walk14": [
+        {
+          "key": "s0_walk2_-1",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "carry2": [
+        {
+          "key": "s0_carry2_-1",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "carry6": [
+        {
+          "key": "s0_carry6_-1",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "carry10": [
+        {
+          "key": "s0_carry6_-1",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "carry14": [
+        {
+          "key": "s0_carry2_-1",
+          "flip": true,
+          "behind": false
+        }
+      ]
+    },
+    "walks": {
+      "walk2": [
+        {
+          "key": "s0_walk2_0",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_1",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_2",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_3",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_4",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_5",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_6",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_7",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_8",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_9",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_10",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_11",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_12",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_13",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_14",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_15",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_16",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_17",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_18",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_19",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "walk6": [
+        {
+          "key": "s0_walk6_0",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_1",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_2",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_3",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_4",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_5",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_6",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_7",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_8",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_9",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_10",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_11",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_12",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_13",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_14",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_15",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_16",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_17",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_18",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_19",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "walk10": [
+        {
+          "key": "s0_walk6_0",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_1",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_2",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_3",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_4",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_5",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_6",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_7",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_8",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_9",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_10",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_11",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_12",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_13",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_14",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_15",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_16",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_17",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_18",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk6_19",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "walk14": [
+        {
+          "key": "s0_walk2_0",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_1",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_2",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_3",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_4",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_5",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_6",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_7",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_8",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_9",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_10",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_11",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_12",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_13",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_14",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_15",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_16",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_17",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_18",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_walk2_19",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "carry2": [
+        {
+          "key": "s0_carry2_0",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_1",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_2",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_3",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_4",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_5",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_6",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_7",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_8",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_9",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_10",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_11",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_12",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_13",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_14",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_15",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_16",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_17",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_18",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_19",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "carry6": [
+        {
+          "key": "s0_carry6_0",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_1",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_2",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_3",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_4",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_5",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_6",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_7",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_8",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_9",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_10",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_11",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_12",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_13",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_14",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_15",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_16",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_17",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_18",
+          "flip": false,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_19",
+          "flip": false,
+          "behind": false
+        }
+      ],
+      "carry10": [
+        {
+          "key": "s0_carry6_0",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_1",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_2",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_3",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_4",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_5",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_6",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_7",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_8",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_9",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_10",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_11",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_12",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_13",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_14",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_15",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_16",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_17",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_18",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry6_19",
+          "flip": true,
+          "behind": false
+        }
+      ],
+      "carry14": [
+        {
+          "key": "s0_carry2_0",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_1",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_2",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_3",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_4",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_5",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_6",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_7",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_8",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_9",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_10",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_11",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_12",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_13",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_14",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_15",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_16",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_17",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_18",
+          "flip": true,
+          "behind": false
+        },
+        {
+          "key": "s0_carry2_19",
+          "flip": true,
+          "behind": false
+        }
+      ]
+    }
+  },
+  "chefMotion": {
+    "directions": [
+      "ne",
+      "se",
+      "sw",
+      "nw"
+    ],
+    "names": [
+      "右后",
+      "右前",
+      "左前",
+      "左后"
+    ],
+    "states": [
+      "空手",
+      "双手端碗",
+      "空托盘",
+      "托盘加碗"
+    ],
+    "clips": [
+      {
+        "state": 0,
+        "kind": "idle",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_free_t4"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 0,
+        "kind": "walk",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_free_ne_0",
+          "chef4_free_ne_1",
+          "chef4_free_ne_2",
+          "chef4_free_ne_3",
+          "chef4_free_ne_4",
+          "chef4_free_ne_5",
+          "chef4_free_ne_6",
+          "chef4_free_ne_7",
+          "chef4_free_ne_8",
+          "chef4_free_ne_9",
+          "chef4_free_ne_10",
+          "chef4_free_ne_11",
+          "chef4_free_ne_12",
+          "chef4_free_ne_13",
+          "chef4_free_ne_14",
+          "chef4_free_ne_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 0,
+        "to": 1,
+        "keys": [
+          "chef4_free_t4",
+          "chef4_free_t5",
+          "chef4_free_t6",
+          "chef4_free_t7",
+          "chef4_free_t8",
+          "chef4_free_t9",
+          "chef4_free_t10",
+          "chef4_free_t11",
+          "chef4_free_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 0,
+        "to": 2,
+        "keys": [
+          "chef4_free_t4",
+          "chef4_free_t5",
+          "chef4_free_t6",
+          "chef4_free_t7",
+          "chef4_free_t8",
+          "chef4_free_t9",
+          "chef4_free_t10",
+          "chef4_free_t11",
+          "chef4_free_t12",
+          "chef4_free_t13",
+          "chef4_free_t14",
+          "chef4_free_t15",
+          "chef4_free_t16",
+          "chef4_free_t17",
+          "chef4_free_t18",
+          "chef4_free_t19",
+          "chef4_free_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 0,
+        "to": 3,
+        "keys": [
+          "chef4_free_t4",
+          "chef4_free_t3",
+          "chef4_free_t2",
+          "chef4_free_t1",
+          "chef4_free_t0",
+          "chef4_free_t31",
+          "chef4_free_t30",
+          "chef4_free_t29",
+          "chef4_free_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "idle",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_free_t12"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 0,
+        "kind": "walk",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_free_se_0",
+          "chef4_free_se_1",
+          "chef4_free_se_2",
+          "chef4_free_se_3",
+          "chef4_free_se_4",
+          "chef4_free_se_5",
+          "chef4_free_se_6",
+          "chef4_free_se_7",
+          "chef4_free_se_8",
+          "chef4_free_se_9",
+          "chef4_free_se_10",
+          "chef4_free_se_11",
+          "chef4_free_se_12",
+          "chef4_free_se_13",
+          "chef4_free_se_14",
+          "chef4_free_se_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 1,
+        "to": 0,
+        "keys": [
+          "chef4_free_t12",
+          "chef4_free_t11",
+          "chef4_free_t10",
+          "chef4_free_t9",
+          "chef4_free_t8",
+          "chef4_free_t7",
+          "chef4_free_t6",
+          "chef4_free_t5",
+          "chef4_free_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 1,
+        "to": 2,
+        "keys": [
+          "chef4_free_t12",
+          "chef4_free_t13",
+          "chef4_free_t14",
+          "chef4_free_t15",
+          "chef4_free_t16",
+          "chef4_free_t17",
+          "chef4_free_t18",
+          "chef4_free_t19",
+          "chef4_free_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 1,
+        "to": 3,
+        "keys": [
+          "chef4_free_t12",
+          "chef4_free_t13",
+          "chef4_free_t14",
+          "chef4_free_t15",
+          "chef4_free_t16",
+          "chef4_free_t17",
+          "chef4_free_t18",
+          "chef4_free_t19",
+          "chef4_free_t20",
+          "chef4_free_t21",
+          "chef4_free_t22",
+          "chef4_free_t23",
+          "chef4_free_t24",
+          "chef4_free_t25",
+          "chef4_free_t26",
+          "chef4_free_t27",
+          "chef4_free_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "idle",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_free_t20"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 0,
+        "kind": "walk",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_free_sw_0",
+          "chef4_free_sw_1",
+          "chef4_free_sw_2",
+          "chef4_free_sw_3",
+          "chef4_free_sw_4",
+          "chef4_free_sw_5",
+          "chef4_free_sw_6",
+          "chef4_free_sw_7",
+          "chef4_free_sw_8",
+          "chef4_free_sw_9",
+          "chef4_free_sw_10",
+          "chef4_free_sw_11",
+          "chef4_free_sw_12",
+          "chef4_free_sw_13",
+          "chef4_free_sw_14",
+          "chef4_free_sw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 2,
+        "to": 0,
+        "keys": [
+          "chef4_free_t20",
+          "chef4_free_t19",
+          "chef4_free_t18",
+          "chef4_free_t17",
+          "chef4_free_t16",
+          "chef4_free_t15",
+          "chef4_free_t14",
+          "chef4_free_t13",
+          "chef4_free_t12",
+          "chef4_free_t11",
+          "chef4_free_t10",
+          "chef4_free_t9",
+          "chef4_free_t8",
+          "chef4_free_t7",
+          "chef4_free_t6",
+          "chef4_free_t5",
+          "chef4_free_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 2,
+        "to": 1,
+        "keys": [
+          "chef4_free_t20",
+          "chef4_free_t19",
+          "chef4_free_t18",
+          "chef4_free_t17",
+          "chef4_free_t16",
+          "chef4_free_t15",
+          "chef4_free_t14",
+          "chef4_free_t13",
+          "chef4_free_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 2,
+        "to": 3,
+        "keys": [
+          "chef4_free_t20",
+          "chef4_free_t21",
+          "chef4_free_t22",
+          "chef4_free_t23",
+          "chef4_free_t24",
+          "chef4_free_t25",
+          "chef4_free_t26",
+          "chef4_free_t27",
+          "chef4_free_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "idle",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_free_t28"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 0,
+        "kind": "walk",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_free_nw_0",
+          "chef4_free_nw_1",
+          "chef4_free_nw_2",
+          "chef4_free_nw_3",
+          "chef4_free_nw_4",
+          "chef4_free_nw_5",
+          "chef4_free_nw_6",
+          "chef4_free_nw_7",
+          "chef4_free_nw_8",
+          "chef4_free_nw_9",
+          "chef4_free_nw_10",
+          "chef4_free_nw_11",
+          "chef4_free_nw_12",
+          "chef4_free_nw_13",
+          "chef4_free_nw_14",
+          "chef4_free_nw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 3,
+        "to": 0,
+        "keys": [
+          "chef4_free_t28",
+          "chef4_free_t29",
+          "chef4_free_t30",
+          "chef4_free_t31",
+          "chef4_free_t0",
+          "chef4_free_t1",
+          "chef4_free_t2",
+          "chef4_free_t3",
+          "chef4_free_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 3,
+        "to": 1,
+        "keys": [
+          "chef4_free_t28",
+          "chef4_free_t27",
+          "chef4_free_t26",
+          "chef4_free_t25",
+          "chef4_free_t24",
+          "chef4_free_t23",
+          "chef4_free_t22",
+          "chef4_free_t21",
+          "chef4_free_t20",
+          "chef4_free_t19",
+          "chef4_free_t18",
+          "chef4_free_t17",
+          "chef4_free_t16",
+          "chef4_free_t15",
+          "chef4_free_t14",
+          "chef4_free_t13",
+          "chef4_free_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 0,
+        "kind": "turn",
+        "from": 3,
+        "to": 2,
+        "keys": [
+          "chef4_free_t28",
+          "chef4_free_t27",
+          "chef4_free_t26",
+          "chef4_free_t25",
+          "chef4_free_t24",
+          "chef4_free_t23",
+          "chef4_free_t22",
+          "chef4_free_t21",
+          "chef4_free_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "idle",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_t4"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 1,
+        "kind": "walk",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_ne_0",
+          "chef4_bowl_ne_1",
+          "chef4_bowl_ne_2",
+          "chef4_bowl_ne_3",
+          "chef4_bowl_ne_4",
+          "chef4_bowl_ne_5",
+          "chef4_bowl_ne_6",
+          "chef4_bowl_ne_7",
+          "chef4_bowl_ne_8",
+          "chef4_bowl_ne_9",
+          "chef4_bowl_ne_10",
+          "chef4_bowl_ne_11",
+          "chef4_bowl_ne_12",
+          "chef4_bowl_ne_13",
+          "chef4_bowl_ne_14",
+          "chef4_bowl_ne_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 0,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_t4",
+          "chef4_bowl_t5",
+          "chef4_bowl_t6",
+          "chef4_bowl_t7",
+          "chef4_bowl_t8",
+          "chef4_bowl_t9",
+          "chef4_bowl_t10",
+          "chef4_bowl_t11",
+          "chef4_bowl_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 0,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_t4",
+          "chef4_bowl_t5",
+          "chef4_bowl_t6",
+          "chef4_bowl_t7",
+          "chef4_bowl_t8",
+          "chef4_bowl_t9",
+          "chef4_bowl_t10",
+          "chef4_bowl_t11",
+          "chef4_bowl_t12",
+          "chef4_bowl_t13",
+          "chef4_bowl_t14",
+          "chef4_bowl_t15",
+          "chef4_bowl_t16",
+          "chef4_bowl_t17",
+          "chef4_bowl_t18",
+          "chef4_bowl_t19",
+          "chef4_bowl_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 0,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_t4",
+          "chef4_bowl_t3",
+          "chef4_bowl_t2",
+          "chef4_bowl_t1",
+          "chef4_bowl_t0",
+          "chef4_bowl_t31",
+          "chef4_bowl_t30",
+          "chef4_bowl_t29",
+          "chef4_bowl_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "place",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_ne_put0",
+          "chef4_bowl_ne_put1",
+          "chef4_bowl_ne_put2",
+          "chef4_bowl_ne_put3",
+          "chef4_bowl_ne_put4",
+          "chef4_bowl_ne_put5",
+          "chef4_bowl_ne_put6",
+          "chef4_bowl_ne_put7",
+          "chef4_bowl_ne_put8",
+          "chef4_bowl_ne_put9",
+          "chef4_bowl_ne_put10",
+          "chef4_bowl_ne_put11",
+          "chef4_bowl_ne_put12",
+          "chef4_bowl_ne_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "pick",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_ne_put13",
+          "chef4_bowl_ne_put12",
+          "chef4_bowl_ne_put11",
+          "chef4_bowl_ne_put10",
+          "chef4_bowl_ne_put9",
+          "chef4_bowl_ne_put8",
+          "chef4_bowl_ne_put7",
+          "chef4_bowl_ne_put6",
+          "chef4_bowl_ne_put5",
+          "chef4_bowl_ne_put4",
+          "chef4_bowl_ne_put3",
+          "chef4_bowl_ne_put2",
+          "chef4_bowl_ne_put1",
+          "chef4_bowl_ne_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "idle",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_t12"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 1,
+        "kind": "walk",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_se_0",
+          "chef4_bowl_se_1",
+          "chef4_bowl_se_2",
+          "chef4_bowl_se_3",
+          "chef4_bowl_se_4",
+          "chef4_bowl_se_5",
+          "chef4_bowl_se_6",
+          "chef4_bowl_se_7",
+          "chef4_bowl_se_8",
+          "chef4_bowl_se_9",
+          "chef4_bowl_se_10",
+          "chef4_bowl_se_11",
+          "chef4_bowl_se_12",
+          "chef4_bowl_se_13",
+          "chef4_bowl_se_14",
+          "chef4_bowl_se_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 1,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_t12",
+          "chef4_bowl_t11",
+          "chef4_bowl_t10",
+          "chef4_bowl_t9",
+          "chef4_bowl_t8",
+          "chef4_bowl_t7",
+          "chef4_bowl_t6",
+          "chef4_bowl_t5",
+          "chef4_bowl_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 1,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_t12",
+          "chef4_bowl_t13",
+          "chef4_bowl_t14",
+          "chef4_bowl_t15",
+          "chef4_bowl_t16",
+          "chef4_bowl_t17",
+          "chef4_bowl_t18",
+          "chef4_bowl_t19",
+          "chef4_bowl_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 1,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_t12",
+          "chef4_bowl_t13",
+          "chef4_bowl_t14",
+          "chef4_bowl_t15",
+          "chef4_bowl_t16",
+          "chef4_bowl_t17",
+          "chef4_bowl_t18",
+          "chef4_bowl_t19",
+          "chef4_bowl_t20",
+          "chef4_bowl_t21",
+          "chef4_bowl_t22",
+          "chef4_bowl_t23",
+          "chef4_bowl_t24",
+          "chef4_bowl_t25",
+          "chef4_bowl_t26",
+          "chef4_bowl_t27",
+          "chef4_bowl_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "place",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_se_put0",
+          "chef4_bowl_se_put1",
+          "chef4_bowl_se_put2",
+          "chef4_bowl_se_put3",
+          "chef4_bowl_se_put4",
+          "chef4_bowl_se_put5",
+          "chef4_bowl_se_put6",
+          "chef4_bowl_se_put7",
+          "chef4_bowl_se_put8",
+          "chef4_bowl_se_put9",
+          "chef4_bowl_se_put10",
+          "chef4_bowl_se_put11",
+          "chef4_bowl_se_put12",
+          "chef4_bowl_se_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "pick",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_se_put13",
+          "chef4_bowl_se_put12",
+          "chef4_bowl_se_put11",
+          "chef4_bowl_se_put10",
+          "chef4_bowl_se_put9",
+          "chef4_bowl_se_put8",
+          "chef4_bowl_se_put7",
+          "chef4_bowl_se_put6",
+          "chef4_bowl_se_put5",
+          "chef4_bowl_se_put4",
+          "chef4_bowl_se_put3",
+          "chef4_bowl_se_put2",
+          "chef4_bowl_se_put1",
+          "chef4_bowl_se_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "idle",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_t20"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 1,
+        "kind": "walk",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_sw_0",
+          "chef4_bowl_sw_1",
+          "chef4_bowl_sw_2",
+          "chef4_bowl_sw_3",
+          "chef4_bowl_sw_4",
+          "chef4_bowl_sw_5",
+          "chef4_bowl_sw_6",
+          "chef4_bowl_sw_7",
+          "chef4_bowl_sw_8",
+          "chef4_bowl_sw_9",
+          "chef4_bowl_sw_10",
+          "chef4_bowl_sw_11",
+          "chef4_bowl_sw_12",
+          "chef4_bowl_sw_13",
+          "chef4_bowl_sw_14",
+          "chef4_bowl_sw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 2,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_t20",
+          "chef4_bowl_t19",
+          "chef4_bowl_t18",
+          "chef4_bowl_t17",
+          "chef4_bowl_t16",
+          "chef4_bowl_t15",
+          "chef4_bowl_t14",
+          "chef4_bowl_t13",
+          "chef4_bowl_t12",
+          "chef4_bowl_t11",
+          "chef4_bowl_t10",
+          "chef4_bowl_t9",
+          "chef4_bowl_t8",
+          "chef4_bowl_t7",
+          "chef4_bowl_t6",
+          "chef4_bowl_t5",
+          "chef4_bowl_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 2,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_t20",
+          "chef4_bowl_t19",
+          "chef4_bowl_t18",
+          "chef4_bowl_t17",
+          "chef4_bowl_t16",
+          "chef4_bowl_t15",
+          "chef4_bowl_t14",
+          "chef4_bowl_t13",
+          "chef4_bowl_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 2,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_t20",
+          "chef4_bowl_t21",
+          "chef4_bowl_t22",
+          "chef4_bowl_t23",
+          "chef4_bowl_t24",
+          "chef4_bowl_t25",
+          "chef4_bowl_t26",
+          "chef4_bowl_t27",
+          "chef4_bowl_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "place",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_sw_put0",
+          "chef4_bowl_sw_put1",
+          "chef4_bowl_sw_put2",
+          "chef4_bowl_sw_put3",
+          "chef4_bowl_sw_put4",
+          "chef4_bowl_sw_put5",
+          "chef4_bowl_sw_put6",
+          "chef4_bowl_sw_put7",
+          "chef4_bowl_sw_put8",
+          "chef4_bowl_sw_put9",
+          "chef4_bowl_sw_put10",
+          "chef4_bowl_sw_put11",
+          "chef4_bowl_sw_put12",
+          "chef4_bowl_sw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "pick",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_sw_put13",
+          "chef4_bowl_sw_put12",
+          "chef4_bowl_sw_put11",
+          "chef4_bowl_sw_put10",
+          "chef4_bowl_sw_put9",
+          "chef4_bowl_sw_put8",
+          "chef4_bowl_sw_put7",
+          "chef4_bowl_sw_put6",
+          "chef4_bowl_sw_put5",
+          "chef4_bowl_sw_put4",
+          "chef4_bowl_sw_put3",
+          "chef4_bowl_sw_put2",
+          "chef4_bowl_sw_put1",
+          "chef4_bowl_sw_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "idle",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_t28"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 1,
+        "kind": "walk",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_nw_0",
+          "chef4_bowl_nw_1",
+          "chef4_bowl_nw_2",
+          "chef4_bowl_nw_3",
+          "chef4_bowl_nw_4",
+          "chef4_bowl_nw_5",
+          "chef4_bowl_nw_6",
+          "chef4_bowl_nw_7",
+          "chef4_bowl_nw_8",
+          "chef4_bowl_nw_9",
+          "chef4_bowl_nw_10",
+          "chef4_bowl_nw_11",
+          "chef4_bowl_nw_12",
+          "chef4_bowl_nw_13",
+          "chef4_bowl_nw_14",
+          "chef4_bowl_nw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 3,
+        "to": 0,
+        "keys": [
+          "chef4_bowl_t28",
+          "chef4_bowl_t29",
+          "chef4_bowl_t30",
+          "chef4_bowl_t31",
+          "chef4_bowl_t0",
+          "chef4_bowl_t1",
+          "chef4_bowl_t2",
+          "chef4_bowl_t3",
+          "chef4_bowl_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 3,
+        "to": 1,
+        "keys": [
+          "chef4_bowl_t28",
+          "chef4_bowl_t27",
+          "chef4_bowl_t26",
+          "chef4_bowl_t25",
+          "chef4_bowl_t24",
+          "chef4_bowl_t23",
+          "chef4_bowl_t22",
+          "chef4_bowl_t21",
+          "chef4_bowl_t20",
+          "chef4_bowl_t19",
+          "chef4_bowl_t18",
+          "chef4_bowl_t17",
+          "chef4_bowl_t16",
+          "chef4_bowl_t15",
+          "chef4_bowl_t14",
+          "chef4_bowl_t13",
+          "chef4_bowl_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "turn",
+        "from": 3,
+        "to": 2,
+        "keys": [
+          "chef4_bowl_t28",
+          "chef4_bowl_t27",
+          "chef4_bowl_t26",
+          "chef4_bowl_t25",
+          "chef4_bowl_t24",
+          "chef4_bowl_t23",
+          "chef4_bowl_t22",
+          "chef4_bowl_t21",
+          "chef4_bowl_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 1,
+        "kind": "place",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_nw_put0",
+          "chef4_bowl_nw_put1",
+          "chef4_bowl_nw_put2",
+          "chef4_bowl_nw_put3",
+          "chef4_bowl_nw_put4",
+          "chef4_bowl_nw_put5",
+          "chef4_bowl_nw_put6",
+          "chef4_bowl_nw_put7",
+          "chef4_bowl_nw_put8",
+          "chef4_bowl_nw_put9",
+          "chef4_bowl_nw_put10",
+          "chef4_bowl_nw_put11",
+          "chef4_bowl_nw_put12",
+          "chef4_bowl_nw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 1,
+        "kind": "pick",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_bowl_nw_put13",
+          "chef4_bowl_nw_put12",
+          "chef4_bowl_nw_put11",
+          "chef4_bowl_nw_put10",
+          "chef4_bowl_nw_put9",
+          "chef4_bowl_nw_put8",
+          "chef4_bowl_nw_put7",
+          "chef4_bowl_nw_put6",
+          "chef4_bowl_nw_put5",
+          "chef4_bowl_nw_put4",
+          "chef4_bowl_nw_put3",
+          "chef4_bowl_nw_put2",
+          "chef4_bowl_nw_put1",
+          "chef4_bowl_nw_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "idle",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t4"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 2,
+        "kind": "walk",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_0",
+          "chef4_tray_ne_1",
+          "chef4_tray_ne_2",
+          "chef4_tray_ne_3",
+          "chef4_tray_ne_4",
+          "chef4_tray_ne_5",
+          "chef4_tray_ne_6",
+          "chef4_tray_ne_7",
+          "chef4_tray_ne_8",
+          "chef4_tray_ne_9",
+          "chef4_tray_ne_10",
+          "chef4_tray_ne_11",
+          "chef4_tray_ne_12",
+          "chef4_tray_ne_13",
+          "chef4_tray_ne_14",
+          "chef4_tray_ne_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 0,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t5",
+          "chef4_tray_t6",
+          "chef4_tray_t7",
+          "chef4_tray_t8",
+          "chef4_tray_t9",
+          "chef4_tray_t10",
+          "chef4_tray_t11",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 0,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t5",
+          "chef4_tray_t6",
+          "chef4_tray_t7",
+          "chef4_tray_t8",
+          "chef4_tray_t9",
+          "chef4_tray_t10",
+          "chef4_tray_t11",
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 0,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t3",
+          "chef4_tray_t2",
+          "chef4_tray_t1",
+          "chef4_tray_t0",
+          "chef4_tray_t31",
+          "chef4_tray_t30",
+          "chef4_tray_t29",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "place",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_put0",
+          "chef4_tray_ne_put1",
+          "chef4_tray_ne_put2",
+          "chef4_tray_ne_put3",
+          "chef4_tray_ne_put4",
+          "chef4_tray_ne_put5",
+          "chef4_tray_ne_put6",
+          "chef4_tray_ne_put7",
+          "chef4_tray_ne_put8",
+          "chef4_tray_ne_put9",
+          "chef4_tray_ne_put10",
+          "chef4_tray_ne_put11",
+          "chef4_tray_ne_put12",
+          "chef4_tray_ne_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "pick",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_put13",
+          "chef4_tray_ne_put12",
+          "chef4_tray_ne_put11",
+          "chef4_tray_ne_put10",
+          "chef4_tray_ne_put9",
+          "chef4_tray_ne_put8",
+          "chef4_tray_ne_put7",
+          "chef4_tray_ne_put6",
+          "chef4_tray_ne_put5",
+          "chef4_tray_ne_put4",
+          "chef4_tray_ne_put3",
+          "chef4_tray_ne_put2",
+          "chef4_tray_ne_put1",
+          "chef4_tray_ne_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "idle",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t12"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 2,
+        "kind": "walk",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_0",
+          "chef4_tray_se_1",
+          "chef4_tray_se_2",
+          "chef4_tray_se_3",
+          "chef4_tray_se_4",
+          "chef4_tray_se_5",
+          "chef4_tray_se_6",
+          "chef4_tray_se_7",
+          "chef4_tray_se_8",
+          "chef4_tray_se_9",
+          "chef4_tray_se_10",
+          "chef4_tray_se_11",
+          "chef4_tray_se_12",
+          "chef4_tray_se_13",
+          "chef4_tray_se_14",
+          "chef4_tray_se_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 1,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t11",
+          "chef4_tray_t10",
+          "chef4_tray_t9",
+          "chef4_tray_t8",
+          "chef4_tray_t7",
+          "chef4_tray_t6",
+          "chef4_tray_t5",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 1,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 1,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20",
+          "chef4_tray_t21",
+          "chef4_tray_t22",
+          "chef4_tray_t23",
+          "chef4_tray_t24",
+          "chef4_tray_t25",
+          "chef4_tray_t26",
+          "chef4_tray_t27",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "place",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_put0",
+          "chef4_tray_se_put1",
+          "chef4_tray_se_put2",
+          "chef4_tray_se_put3",
+          "chef4_tray_se_put4",
+          "chef4_tray_se_put5",
+          "chef4_tray_se_put6",
+          "chef4_tray_se_put7",
+          "chef4_tray_se_put8",
+          "chef4_tray_se_put9",
+          "chef4_tray_se_put10",
+          "chef4_tray_se_put11",
+          "chef4_tray_se_put12",
+          "chef4_tray_se_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "pick",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_put13",
+          "chef4_tray_se_put12",
+          "chef4_tray_se_put11",
+          "chef4_tray_se_put10",
+          "chef4_tray_se_put9",
+          "chef4_tray_se_put8",
+          "chef4_tray_se_put7",
+          "chef4_tray_se_put6",
+          "chef4_tray_se_put5",
+          "chef4_tray_se_put4",
+          "chef4_tray_se_put3",
+          "chef4_tray_se_put2",
+          "chef4_tray_se_put1",
+          "chef4_tray_se_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "idle",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t20"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 2,
+        "kind": "walk",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_0",
+          "chef4_tray_sw_1",
+          "chef4_tray_sw_2",
+          "chef4_tray_sw_3",
+          "chef4_tray_sw_4",
+          "chef4_tray_sw_5",
+          "chef4_tray_sw_6",
+          "chef4_tray_sw_7",
+          "chef4_tray_sw_8",
+          "chef4_tray_sw_9",
+          "chef4_tray_sw_10",
+          "chef4_tray_sw_11",
+          "chef4_tray_sw_12",
+          "chef4_tray_sw_13",
+          "chef4_tray_sw_14",
+          "chef4_tray_sw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 2,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12",
+          "chef4_tray_t11",
+          "chef4_tray_t10",
+          "chef4_tray_t9",
+          "chef4_tray_t8",
+          "chef4_tray_t7",
+          "chef4_tray_t6",
+          "chef4_tray_t5",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 2,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 2,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t21",
+          "chef4_tray_t22",
+          "chef4_tray_t23",
+          "chef4_tray_t24",
+          "chef4_tray_t25",
+          "chef4_tray_t26",
+          "chef4_tray_t27",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "place",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_put0",
+          "chef4_tray_sw_put1",
+          "chef4_tray_sw_put2",
+          "chef4_tray_sw_put3",
+          "chef4_tray_sw_put4",
+          "chef4_tray_sw_put5",
+          "chef4_tray_sw_put6",
+          "chef4_tray_sw_put7",
+          "chef4_tray_sw_put8",
+          "chef4_tray_sw_put9",
+          "chef4_tray_sw_put10",
+          "chef4_tray_sw_put11",
+          "chef4_tray_sw_put12",
+          "chef4_tray_sw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "pick",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_put13",
+          "chef4_tray_sw_put12",
+          "chef4_tray_sw_put11",
+          "chef4_tray_sw_put10",
+          "chef4_tray_sw_put9",
+          "chef4_tray_sw_put8",
+          "chef4_tray_sw_put7",
+          "chef4_tray_sw_put6",
+          "chef4_tray_sw_put5",
+          "chef4_tray_sw_put4",
+          "chef4_tray_sw_put3",
+          "chef4_tray_sw_put2",
+          "chef4_tray_sw_put1",
+          "chef4_tray_sw_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "idle",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t28"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 2,
+        "kind": "walk",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_0",
+          "chef4_tray_nw_1",
+          "chef4_tray_nw_2",
+          "chef4_tray_nw_3",
+          "chef4_tray_nw_4",
+          "chef4_tray_nw_5",
+          "chef4_tray_nw_6",
+          "chef4_tray_nw_7",
+          "chef4_tray_nw_8",
+          "chef4_tray_nw_9",
+          "chef4_tray_nw_10",
+          "chef4_tray_nw_11",
+          "chef4_tray_nw_12",
+          "chef4_tray_nw_13",
+          "chef4_tray_nw_14",
+          "chef4_tray_nw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 3,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t29",
+          "chef4_tray_t30",
+          "chef4_tray_t31",
+          "chef4_tray_t0",
+          "chef4_tray_t1",
+          "chef4_tray_t2",
+          "chef4_tray_t3",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 3,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t27",
+          "chef4_tray_t26",
+          "chef4_tray_t25",
+          "chef4_tray_t24",
+          "chef4_tray_t23",
+          "chef4_tray_t22",
+          "chef4_tray_t21",
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "turn",
+        "from": 3,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t27",
+          "chef4_tray_t26",
+          "chef4_tray_t25",
+          "chef4_tray_t24",
+          "chef4_tray_t23",
+          "chef4_tray_t22",
+          "chef4_tray_t21",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 2,
+        "kind": "place",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_put0",
+          "chef4_tray_nw_put1",
+          "chef4_tray_nw_put2",
+          "chef4_tray_nw_put3",
+          "chef4_tray_nw_put4",
+          "chef4_tray_nw_put5",
+          "chef4_tray_nw_put6",
+          "chef4_tray_nw_put7",
+          "chef4_tray_nw_put8",
+          "chef4_tray_nw_put9",
+          "chef4_tray_nw_put10",
+          "chef4_tray_nw_put11",
+          "chef4_tray_nw_put12",
+          "chef4_tray_nw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 2,
+        "kind": "pick",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_put13",
+          "chef4_tray_nw_put12",
+          "chef4_tray_nw_put11",
+          "chef4_tray_nw_put10",
+          "chef4_tray_nw_put9",
+          "chef4_tray_nw_put8",
+          "chef4_tray_nw_put7",
+          "chef4_tray_nw_put6",
+          "chef4_tray_nw_put5",
+          "chef4_tray_nw_put4",
+          "chef4_tray_nw_put3",
+          "chef4_tray_nw_put2",
+          "chef4_tray_nw_put1",
+          "chef4_tray_nw_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "idle",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t4"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 3,
+        "kind": "walk",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_0",
+          "chef4_tray_ne_1",
+          "chef4_tray_ne_2",
+          "chef4_tray_ne_3",
+          "chef4_tray_ne_4",
+          "chef4_tray_ne_5",
+          "chef4_tray_ne_6",
+          "chef4_tray_ne_7",
+          "chef4_tray_ne_8",
+          "chef4_tray_ne_9",
+          "chef4_tray_ne_10",
+          "chef4_tray_ne_11",
+          "chef4_tray_ne_12",
+          "chef4_tray_ne_13",
+          "chef4_tray_ne_14",
+          "chef4_tray_ne_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 0,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t5",
+          "chef4_tray_t6",
+          "chef4_tray_t7",
+          "chef4_tray_t8",
+          "chef4_tray_t9",
+          "chef4_tray_t10",
+          "chef4_tray_t11",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 0,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t5",
+          "chef4_tray_t6",
+          "chef4_tray_t7",
+          "chef4_tray_t8",
+          "chef4_tray_t9",
+          "chef4_tray_t10",
+          "chef4_tray_t11",
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 0,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t4",
+          "chef4_tray_t3",
+          "chef4_tray_t2",
+          "chef4_tray_t1",
+          "chef4_tray_t0",
+          "chef4_tray_t31",
+          "chef4_tray_t30",
+          "chef4_tray_t29",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "place",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_put0",
+          "chef4_tray_ne_put1",
+          "chef4_tray_ne_put2",
+          "chef4_tray_ne_put3",
+          "chef4_tray_ne_put4",
+          "chef4_tray_ne_put5",
+          "chef4_tray_ne_put6",
+          "chef4_tray_ne_put7",
+          "chef4_tray_ne_put8",
+          "chef4_tray_ne_put9",
+          "chef4_tray_ne_put10",
+          "chef4_tray_ne_put11",
+          "chef4_tray_ne_put12",
+          "chef4_tray_ne_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "pick",
+        "from": 0,
+        "to": 0,
+        "keys": [
+          "chef4_tray_ne_put13",
+          "chef4_tray_ne_put12",
+          "chef4_tray_ne_put11",
+          "chef4_tray_ne_put10",
+          "chef4_tray_ne_put9",
+          "chef4_tray_ne_put8",
+          "chef4_tray_ne_put7",
+          "chef4_tray_ne_put6",
+          "chef4_tray_ne_put5",
+          "chef4_tray_ne_put4",
+          "chef4_tray_ne_put3",
+          "chef4_tray_ne_put2",
+          "chef4_tray_ne_put1",
+          "chef4_tray_ne_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "idle",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t12"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 3,
+        "kind": "walk",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_0",
+          "chef4_tray_se_1",
+          "chef4_tray_se_2",
+          "chef4_tray_se_3",
+          "chef4_tray_se_4",
+          "chef4_tray_se_5",
+          "chef4_tray_se_6",
+          "chef4_tray_se_7",
+          "chef4_tray_se_8",
+          "chef4_tray_se_9",
+          "chef4_tray_se_10",
+          "chef4_tray_se_11",
+          "chef4_tray_se_12",
+          "chef4_tray_se_13",
+          "chef4_tray_se_14",
+          "chef4_tray_se_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 1,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t11",
+          "chef4_tray_t10",
+          "chef4_tray_t9",
+          "chef4_tray_t8",
+          "chef4_tray_t7",
+          "chef4_tray_t6",
+          "chef4_tray_t5",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 1,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 1,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t12",
+          "chef4_tray_t13",
+          "chef4_tray_t14",
+          "chef4_tray_t15",
+          "chef4_tray_t16",
+          "chef4_tray_t17",
+          "chef4_tray_t18",
+          "chef4_tray_t19",
+          "chef4_tray_t20",
+          "chef4_tray_t21",
+          "chef4_tray_t22",
+          "chef4_tray_t23",
+          "chef4_tray_t24",
+          "chef4_tray_t25",
+          "chef4_tray_t26",
+          "chef4_tray_t27",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "place",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_put0",
+          "chef4_tray_se_put1",
+          "chef4_tray_se_put2",
+          "chef4_tray_se_put3",
+          "chef4_tray_se_put4",
+          "chef4_tray_se_put5",
+          "chef4_tray_se_put6",
+          "chef4_tray_se_put7",
+          "chef4_tray_se_put8",
+          "chef4_tray_se_put9",
+          "chef4_tray_se_put10",
+          "chef4_tray_se_put11",
+          "chef4_tray_se_put12",
+          "chef4_tray_se_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "pick",
+        "from": 1,
+        "to": 1,
+        "keys": [
+          "chef4_tray_se_put13",
+          "chef4_tray_se_put12",
+          "chef4_tray_se_put11",
+          "chef4_tray_se_put10",
+          "chef4_tray_se_put9",
+          "chef4_tray_se_put8",
+          "chef4_tray_se_put7",
+          "chef4_tray_se_put6",
+          "chef4_tray_se_put5",
+          "chef4_tray_se_put4",
+          "chef4_tray_se_put3",
+          "chef4_tray_se_put2",
+          "chef4_tray_se_put1",
+          "chef4_tray_se_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "idle",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t20"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 3,
+        "kind": "walk",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_0",
+          "chef4_tray_sw_1",
+          "chef4_tray_sw_2",
+          "chef4_tray_sw_3",
+          "chef4_tray_sw_4",
+          "chef4_tray_sw_5",
+          "chef4_tray_sw_6",
+          "chef4_tray_sw_7",
+          "chef4_tray_sw_8",
+          "chef4_tray_sw_9",
+          "chef4_tray_sw_10",
+          "chef4_tray_sw_11",
+          "chef4_tray_sw_12",
+          "chef4_tray_sw_13",
+          "chef4_tray_sw_14",
+          "chef4_tray_sw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 2,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12",
+          "chef4_tray_t11",
+          "chef4_tray_t10",
+          "chef4_tray_t9",
+          "chef4_tray_t8",
+          "chef4_tray_t7",
+          "chef4_tray_t6",
+          "chef4_tray_t5",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 2,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 2,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t20",
+          "chef4_tray_t21",
+          "chef4_tray_t22",
+          "chef4_tray_t23",
+          "chef4_tray_t24",
+          "chef4_tray_t25",
+          "chef4_tray_t26",
+          "chef4_tray_t27",
+          "chef4_tray_t28"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "place",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_put0",
+          "chef4_tray_sw_put1",
+          "chef4_tray_sw_put2",
+          "chef4_tray_sw_put3",
+          "chef4_tray_sw_put4",
+          "chef4_tray_sw_put5",
+          "chef4_tray_sw_put6",
+          "chef4_tray_sw_put7",
+          "chef4_tray_sw_put8",
+          "chef4_tray_sw_put9",
+          "chef4_tray_sw_put10",
+          "chef4_tray_sw_put11",
+          "chef4_tray_sw_put12",
+          "chef4_tray_sw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "pick",
+        "from": 2,
+        "to": 2,
+        "keys": [
+          "chef4_tray_sw_put13",
+          "chef4_tray_sw_put12",
+          "chef4_tray_sw_put11",
+          "chef4_tray_sw_put10",
+          "chef4_tray_sw_put9",
+          "chef4_tray_sw_put8",
+          "chef4_tray_sw_put7",
+          "chef4_tray_sw_put6",
+          "chef4_tray_sw_put5",
+          "chef4_tray_sw_put4",
+          "chef4_tray_sw_put3",
+          "chef4_tray_sw_put2",
+          "chef4_tray_sw_put1",
+          "chef4_tray_sw_put0"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "idle",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_t28"
+        ],
+        "fps": 1
+      },
+      {
+        "state": 3,
+        "kind": "walk",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_0",
+          "chef4_tray_nw_1",
+          "chef4_tray_nw_2",
+          "chef4_tray_nw_3",
+          "chef4_tray_nw_4",
+          "chef4_tray_nw_5",
+          "chef4_tray_nw_6",
+          "chef4_tray_nw_7",
+          "chef4_tray_nw_8",
+          "chef4_tray_nw_9",
+          "chef4_tray_nw_10",
+          "chef4_tray_nw_11",
+          "chef4_tray_nw_12",
+          "chef4_tray_nw_13",
+          "chef4_tray_nw_14",
+          "chef4_tray_nw_15"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 3,
+        "to": 0,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t29",
+          "chef4_tray_t30",
+          "chef4_tray_t31",
+          "chef4_tray_t0",
+          "chef4_tray_t1",
+          "chef4_tray_t2",
+          "chef4_tray_t3",
+          "chef4_tray_t4"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 3,
+        "to": 1,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t27",
+          "chef4_tray_t26",
+          "chef4_tray_t25",
+          "chef4_tray_t24",
+          "chef4_tray_t23",
+          "chef4_tray_t22",
+          "chef4_tray_t21",
+          "chef4_tray_t20",
+          "chef4_tray_t19",
+          "chef4_tray_t18",
+          "chef4_tray_t17",
+          "chef4_tray_t16",
+          "chef4_tray_t15",
+          "chef4_tray_t14",
+          "chef4_tray_t13",
+          "chef4_tray_t12"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "turn",
+        "from": 3,
+        "to": 2,
+        "keys": [
+          "chef4_tray_t28",
+          "chef4_tray_t27",
+          "chef4_tray_t26",
+          "chef4_tray_t25",
+          "chef4_tray_t24",
+          "chef4_tray_t23",
+          "chef4_tray_t22",
+          "chef4_tray_t21",
+          "chef4_tray_t20"
+        ],
+        "fps": 25
+      },
+      {
+        "state": 3,
+        "kind": "place",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_put0",
+          "chef4_tray_nw_put1",
+          "chef4_tray_nw_put2",
+          "chef4_tray_nw_put3",
+          "chef4_tray_nw_put4",
+          "chef4_tray_nw_put5",
+          "chef4_tray_nw_put6",
+          "chef4_tray_nw_put7",
+          "chef4_tray_nw_put8",
+          "chef4_tray_nw_put9",
+          "chef4_tray_nw_put10",
+          "chef4_tray_nw_put11",
+          "chef4_tray_nw_put12",
+          "chef4_tray_nw_put13"
+        ],
+        "fps": 20
+      },
+      {
+        "state": 3,
+        "kind": "pick",
+        "from": 3,
+        "to": 3,
+        "keys": [
+          "chef4_tray_nw_put13",
+          "chef4_tray_nw_put12",
+          "chef4_tray_nw_put11",
+          "chef4_tray_nw_put10",
+          "chef4_tray_nw_put9",
+          "chef4_tray_nw_put8",
+          "chef4_tray_nw_put7",
+          "chef4_tray_nw_put6",
+          "chef4_tray_nw_put5",
+          "chef4_tray_nw_put4",
+          "chef4_tray_nw_put3",
+          "chef4_tray_nw_put2",
+          "chef4_tray_nw_put1",
+          "chef4_tray_nw_put0"
+        ],
+        "fps": 20
+      }
+    ],
+    "layers": {
+      "chef4_free_t4": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_0": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_1": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_2": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_3": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_4": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_5": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_6": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_7": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_8": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_9": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_10": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_11": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_12": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_14": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_ne_15": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t5": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t6": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t7": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t8": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t9": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t10": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t11": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t12": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t14": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t15": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t16": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t17": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t18": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t19": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t20": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t3": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t2": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t1": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t0": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t31": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t30": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t29": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t28": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_0": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_1": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_2": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_3": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_4": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_5": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_6": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_7": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_8": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_9": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_10": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_11": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_12": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_14": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_se_15": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t21": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t22": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t23": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t24": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t25": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t26": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_t27": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_0": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_1": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_2": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_3": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_4": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_5": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_6": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_7": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_8": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_9": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_10": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_11": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_12": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_14": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_sw_15": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_0": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_1": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_2": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_3": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_4": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_5": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_6": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_7": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_8": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_9": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_10": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_11": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_12": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_14": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_free_nw_15": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_13": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_14": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_15": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t16": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t17": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t18": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t19": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t20": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t2": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t1": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t0": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t31": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t30": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_t29": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t28": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_ne_put13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_se_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t21": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t22": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t23": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t24": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_t25": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t26": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_t27": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_se_put0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_se_put12": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_se_put13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_sw_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_bowl_sw_put12": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_sw_put13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_bowl_nw_0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_13": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_14": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_15": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_bowl_nw_put13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_13": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_14": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_15": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t16": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t17": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t18": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t19": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t20": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t2": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t1": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t0": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t31": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t30": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_t29": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t28": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_ne_put13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_se_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t21": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t22": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t23": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t24": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_t25": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t26": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_t27": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_se_put0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_se_put11": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_se_put12": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_se_put13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_sw_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_11": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_12": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_13": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_14": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_15": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put9": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put10": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_tray_sw_put11": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_sw_put12": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_sw_put13": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_tray_nw_0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_13": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_14": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_15": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put4": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put8": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put9": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put10": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put11": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put12": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_tray_nw_put13": {
+        "behind": true,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_reach0_0": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_lower0_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_0": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_lower1_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_0": {
+        "behind": false,
+        "arm": false,
+        "palm": false
+      },
+      "chef4_lower2_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_0": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_dip_0": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_reach0_1": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_lower0_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_1": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_lower1_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_1": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_lower2_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_1": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_dip_1": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_reach0_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_2": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_dip_2": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_reach0_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_3": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_dip_3": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_reach0_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_dip_4": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach0_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_5": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_dip_5": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach0_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_6": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_dip_6": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach0_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower0_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise0_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack0_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace0_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach1_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower1_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise1_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack1_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace1_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_reach2_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_lower2_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_raise2_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_stack2_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_replace2_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_out_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_swing_7": {
+        "behind": true,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_dip_7": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_8": {
+        "behind": false,
+        "arm": true,
+        "palm": true
+      },
+      "chef4_pass_9": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_pass_10": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_pass_11": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      },
+      "chef4_pass_12": {
+        "behind": false,
+        "arm": true,
+        "palm": false
+      }
+    }
+  },
+  "directions": {
+    "default": 4,
+    "modes": [
+      4,
+      8,
+      16
+    ],
+    "sourceAngles": 9,
+    "steps": 20,
+    "stand": -1,
+    "behind": [
+      0,
+      1
+    ]
+  },
+  "chef": {
+    "directions": [
+      "sw",
+      "se",
+      "nw",
+      "ne"
+    ],
+    "steps": 16,
+    "lift": "se",
+    "place": "sw",
+    "contact": 5
+  },
+  "width": 2048,
+  "height": 4539,
+  "viewport": {
+    "width": 512,
+    "height": 336
+  },
+  "fps": 25,
+  "anchor": "foot-contact",
+  "layers": [
+    "shadow",
+    "rear",
+    "body",
+    "hands",
+    "table-front",
+    "food",
+    "feedback"
+  ],
+  "categories": {
+    "scene": [
+      "garden",
+      "base",
+      "walls",
+      "railRear",
+      "railFront",
+      "pierRear",
+      "pierFront",
+      "back",
+      "pass",
+      "cabinet",
+      "wallKitchen",
+      "wallsExtended",
+      "wallRack"
+    ],
+    "furniture": [
+      "diningLegs",
+      "diningTop0",
+      "diningTop1",
+      "diningTop2",
+      "counterCell",
+      "cleanCabinet0",
+      "dirtyCabinet0",
+      "trayCabinet0",
+      "burner",
+      "table0",
+      "table1",
+      "tableTea",
+      "foot0",
+      "foot1",
+      "seat0",
+      "seat1",
+      "desk0",
+      "desk1",
+      "desk2",
+      "bench0",
+      "bench1",
+      "bench2",
+      "deskLegs"
+    ],
+    "characters": [
+      "chefFeet",
+      "chef0",
+      "chefIdle0",
+      "g0_0_body_0",
+      "g0_walk_0",
+      "s0_walk_0"
+    ],
+    "props": [
+      "deskBell0",
+      "passBell15",
+      "passArch",
+      "passSideFrame",
+      "bellBracket",
+      "hangBell19",
+      "stock0",
+      "stock1",
+      "food0_0",
+      "bowl0",
+      "vase",
+      "planter",
+      "lamp0",
+      "flowers",
+      "dishTray",
+      "trayShade",
+      "leftovers0",
+      "leftovers1",
+      "leftovers2",
+      "trayDeck",
+      "cleanBin3",
+      "dirtyBin2",
+      "trayBin2",
+      "washTub",
+      "washLip",
+      "sideboard_0_0",
+      "sideboard_0_1",
+      "sideboard_0_2",
+      "sideboard_1_0",
+      "sideboard_1_1",
+      "sideboard_1_2",
+      "sideboard_2_0",
+      "sideboard_2_1",
+      "sideboard_2_2",
+      "sideboard_3_0",
+      "sideboard_3_1",
+      "sideboard_3_2"
+    ],
+    "feedback": [
+      "steam0",
+      "glint0",
+      "lids0",
+      "lids1"
+    ]
+  },
+  "source": [
+    "riverside/straight_arms.cjs",
+    "riverside/north_views.cjs",
+    "riverside/south_views.cjs",
+    "riverside/kitchen.cjs",
+    "riverside/handoff.cjs",
+    "riverside/waitress.cjs",
+    "riverside/waitress_base.cjs",
+    "riverside/waitress_art.cjs",
+    "riverside/waitress_cloth.cjs",
+    "riverside/waitress_pivot.cjs",
+    "riverside/waitress_rear.cjs",
+    "riverside/vapor.cjs",
+    "riverside/server.cjs",
+    "riverside/diners.cjs",
+    "riverside/food.cjs",
+    "riverside/guest_walk.cjs",
+    "riverside/modules.cjs",
+    "riverside/tiles.cjs",
+    "riverside/sideboard.cjs",
+    "riverside/map_parts.cjs",
+    "riverside/house.cjs",
+    "riverside/garden.cjs",
+    "riverside/props.cjs",
+    "riverside/back_diner.cjs",
+    "riverside/long_table.cjs",
+    "riverside/menu_give.cjs",
+    "riverside/menu_read.cjs",
+    "riverside/chef_portrait.cjs",
+    "riverside/table_bell.cjs",
+    "riverside/arm.cjs",
+    "riverside/interaction.cjs",
+    "riverside/chef_motion.cjs",
+    "riverside/server_motion.cjs",
+    "riverside/crockery.cjs",
+    "riverside/sink.cjs",
+    "riverside/pass_bell.cjs",
+    "riverside/hanging_bell.cjs",
+    "riverside/bins.cjs"
+  ],
+  "tiles": [
+    "foundation",
+    "floor0_0",
+    "floor1_0",
+    "floor2_0",
+    "floor3_0",
+    "floor4_0",
+    "floor5_0",
+    "floor6_0",
+    "floor0_1",
+    "floor1_1",
+    "floor2_1",
+    "floor3_1",
+    "floor4_1",
+    "floor5_1",
+    "floor6_1",
+    "floor0_2",
+    "floor1_2",
+    "floor2_2",
+    "floor3_2",
+    "floor4_2",
+    "floor5_2",
+    "floor6_2",
+    "floor0_3",
+    "floor1_3",
+    "floor2_3",
+    "floor3_3",
+    "floor4_3",
+    "floor5_3",
+    "floor6_3",
+    "floor0_4",
+    "floor1_4",
+    "floor2_4",
+    "floor3_4",
+    "floor4_4",
+    "floor5_4",
+    "floor6_4",
+    "floor0_5",
+    "floor1_5",
+    "floor2_5",
+    "floor3_5",
+    "floor4_5",
+    "floor5_5",
+    "floor6_5",
+    "floor0_6",
+    "floor1_6",
+    "floor2_6",
+    "floor3_6",
+    "floor4_6",
+    "floor5_6",
+    "floor6_6",
+    "bridge",
+    "wallLeft0",
+    "wallRight0",
+    "wallLeft1",
+    "wallRight1",
+    "wallLeft2",
+    "wallRight2",
+    "wallLeft3",
+    "wallRight3",
+    "wallLeft4",
+    "wallRight4",
+    "wallLeft5",
+    "wallRight5",
+    "wallLeft6",
+    "wallRight6",
+    "wallCorner"
+  ],
+  "sideboard": {
+    "height": 22,
+    "width": 20,
+    "length": 76,
+    "segments": 3,
+    "fronts": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  }
+}

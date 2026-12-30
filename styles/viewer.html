@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春和小馆 · 六种像素画风</title>
+<style>
+:root{color-scheme:dark;--ink:#211e24;--paper:#fff0d3;--muted:#d5bda5;--line:#684638;--accent:#f7bb63}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1440px,100%);margin:auto;padding:28px 24px 46px}
+h1{margin:0;color:#ffe7bf;font-size:clamp(22px,3vw,36px);letter-spacing:.08em}
+h1 small{display:block;margin-top:8px;color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
+.hero{margin:22px 0 26px;padding:12px;background:#33232b;border:2px solid var(--line);border-radius:14px}
+.hero img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+button{border:2px solid #a16a4c;background:#4b2d32;color:#ffe5bb;padding:8px 15px;border-radius:8px;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#7e483d;color:#fff4d4}
+input{accent-color:var(--accent);flex:1;min-width:180px}.frame{min-width:70px;font-variant-numeric:tabular-nums;color:#f4c98b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
+.card{background:#33232b;border:2px solid var(--line);border-radius:13px;padding:12px;box-shadow:0 8px 20px #0003}
+.card h2{font-size:20px;margin:0 0 2px;color:#ffe5b8}.card h2 span{margin-left:8px;color:#dca479;font-size:13px;font-weight:400}
+.card p{height:42px;margin:5px 0 10px;color:#d9bda3;font-size:13px;line-height:1.55}
+.sheet{width:100%;display:block;image-rendering:pixelated;background:#f2bf72;border:1px solid #9c6849;background-repeat:no-repeat;background-size:400% 400%;background-position:0 0}
+.palette{display:flex;gap:4px;margin-top:8px;height:12px}.swatch{flex:1;border-radius:3px;outline:1px solid #0004}
+.focus{outline:3px solid #f7bb63;outline-offset:2px}
+footer{margin-top:24px;color:#c9aa91;font-size:13px;line-height:1.7}
+@media(max-width:500px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.card p{height:auto;min-height:42px}}
+</style>
+</head>
+<body>
+<main>
+<h1>春和小馆 · 像素画风试样 <small>同一间餐厅、同一个上菜动作，比较六种不同的像素语言</small></h1>
+<section class="hero"><img src="__BOARD__" alt="六种像素画风的四帧对照板"></section>
+<div class="controls">
+  <button id="play" aria-pressed="true">暂停</button>
+  <button id="prev">上一帧</button><button id="next">下一帧</button>
+  <input id="seek" type="range" min="0" max="15" step="1" value="4" aria-label="动作帧">
+  <span class="frame" id="frame">05 / 16</span>
+</div>
+<section class="grid" id="grid"></section>
+<footer>每张图都是独立绘制的 16 帧上菜动作，编号从 01 到 16。A 是当前 V2 的暖木描边，B 提高镜头并缩小角色，C 使用浅色轮廓，D 强调冷暖灯光，E 使用等距投影，F 限制为四种颜色。画面用于确定美术方向，尚未接入经营系统。</footer>
+</main>
+<script>
+'use strict'
+const styles=__STYLES__, grid=document.getElementById('grid'), seek=document.getElementById('seek'), frame=document.getElementById('frame'), play=document.getElementById('play')
+let current=4,playing=true,timer
+function draw(){
+ current=((current%16)+16)%16;seek.value=current;frame.textContent=String(current+1).padStart(2,'0')+' / 16'
+ document.querySelectorAll('.sheet').forEach((image,i)=>{image.style.backgroundPosition=(current%4*33.333)+'% '+(Math.floor(current/4)*33.333)+'%';image.classList.toggle('focus',i===0)})
+ document.querySelectorAll('.pose').forEach((el,i)=>el.textContent='第 '+String(current+1).padStart(2,'0')+' 帧')
+}
+for(const item of styles){
+ const card=document.createElement('article');card.className='card'
+ const title=document.createElement('h2');title.textContent=item.id+' · '+item.name;const type=document.createElement('span');type.textContent=item.type;title.append(type)
+ const note=document.createElement('p');note.textContent=item.note
+ const image=document.createElement('div');image.className='sheet';image.setAttribute('role','img');image.setAttribute('aria-label',item.name+' 当前动作帧');image.style.aspectRatio=item.w+'/'+item.h;image.style.backgroundImage='url("'+item.src+'")'
+ const tag=document.createElement('div');tag.className='pose';tag.style.cssText='margin-top:7px;color:#f3c381;font-size:12px'
+ card.append(title,note,image,tag)
+ if(item.colors?.length){const palette=document.createElement('div');palette.className='palette';for(const color of item.colors){const sw=document.createElement('i');sw.className='swatch';sw.style.background='#'+color.toString(16).padStart(6,'0');palette.append(sw)}card.append(palette)}
+ grid.append(card)
+}
+function toggle(){playing=!playing;play.textContent=playing?'暂停':'播放';play.setAttribute('aria-pressed',playing);clearInterval(timer);if(playing)timer=setInterval(()=>{current++;draw()},160)}
+play.onclick=toggle;document.getElementById('prev').onclick=()=>{current--;draw()};document.getElementById('next').onclick=()=>{current++;draw()};seek.oninput=()=>{current=+seek.value;draw()};draw();timer=setInterval(()=>{if(playing){current++;draw()}},160)
+</script>
+</body>
+</html>

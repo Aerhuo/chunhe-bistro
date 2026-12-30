@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春和小馆 · 素材图鉴</title>
+<style>
+:root{color-scheme:dark;--base:#10232a;--card:#19343b;--line:#31505a;--gold:#ffbf75;--mint:#73ddc1;--muted:#aec6c7;--paper:#fcf2dc}
+*{box-sizing:border-box}body{background:var(--base);color:var(--paper);font:15px/1.55 'Microsoft YaHei',sans-serif;margin:0;border-top:5px solid var(--mint)}main,header{max-width:1440px;margin:auto;padding:22px 3%}header{padding-bottom:0}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:20px}h3{font-size:16px;margin:18px 0 9px;color:var(--gold)}small,.sub{font-size:13px;color:var(--muted)}strong{color:var(--mint)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:6px;background:#18343b;color:var(--paper);padding:6px 12px;max-width:100%}button,select,input[type=range],a{cursor:pointer}button:hover,button:focus-visible,a:hover{border-color:var(--gold);color:var(--gold)}button.on{background:var(--mint);border-color:transparent;color:#10242a;font-weight:bold}a{color:var(--mint);text-decoration:none}button:disabled{opacity:.4}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{border-bottom:1px solid var(--line);padding:18px 0 16px}nav button{font-size:16px}nav span{margin-left:auto}.split{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;margin-top:20px}aside{align-self:start;background:#132b32;border:1px solid var(--line);padding:15px;border-radius:9px;position:sticky;top:10px}.detail{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px;margin-top:18px}.detail aside{position:static;min-width:0}canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}#focus{width:100%;margin:12px auto;background:#203f46}#map,#film{width:100%;border-radius:4px;background:#0d181d}#map{touch-action:none;cursor:crosshair}#film{background:repeating-conic-gradient(#27434a 0 25%,#1e373e 0 50%) 50%/20px 20px}.strip,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.strip button,.grid button{padding:4px;background:var(--card);font-size:12px;word-break:break-all;line-height:1.35}.strip button.active,.grid button.active{border:2px solid var(--gold);padding:3px}.strip button.active{color:var(--gold)}.strip canvas{width:100%}.grid{grid-template-columns:repeat(auto-fill,minmax(119px,1fr));margin-top:14px}.grid canvas{margin:0 auto 6px;width:auto;max-height:114px}.thumb{height:120px;display:flex;align-items:center;justify-content:center}.stack{height:min(50vh,445px);overflow:auto;margin-top:9px}.stack button{font-size:12px;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:2px;margin-bottom:3px;width:100%;padding:5px 8px;line-height:1.45}.stack canvas{width:auto;height:auto;max-width:42px;max-height:32px}.stack .icon{flex:none;width:44px;display:flex;align-items:center;justify-content:center}.code,code{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}section[hidden]{display:none}#layerinfo p{margin:7px 0}#range{flex:auto;padding:0;min-width:120px;accent-color:var(--mint)}.box{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px;margin:12px 0}.row+.row{margin-top:10px}#groups{min-width:0}footer{color:var(--muted);padding:18px 0;margin-top:24px;border-top:1px solid var(--line);font-size:13px}#tools button{font-size:14px}#selection{min-height:64px}.frame-title{display:flex;align-items:center;justify-content:space-between;margin:23px 0 8px}.frame-title h3{margin:0}.muted{opacity:.55}.gold{color:var(--gold)}@media(max-width:820px){.detail,.split{grid-template-columns:1fr;gap:12px}aside{position:static}#focus{width:220px}nav span{display:none}.stack{height:300px}.strip{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}.frame-title{margin-top:14px}nav button{font-size:14px;padding:7px}}
+</style>
+<header><div class="row"><h1>春和小馆</h1><strong> /　素材图鉴</strong></div>
+<nav id="nav"><span>河畔午市　·　512 × 336　·　Godot 4.8</span></nav></header>
+<main>
+<section id="people">
+<div id="roster" class="row"></div>
+<div class="split"><aside><h2 id="who"></h2><p class="sub" id="note"></p><canvas id="focus" width="76" height="64"></canvas>
+<div class="row"><button id="prev">上一帧</button><button id="play">播放</button><button id="next">下一帧</button></div>
+<div id="layerinfo"></div><p class="sub">动作预览统一以每秒 10 帧播放。点击素材名下载原始透明图，角标为原帧号。</p></aside>
+<div id="groups"><div id="passes" class="row"></div><div id="clips"></div></div></div>
+</section>
+<section id="mapkit" hidden>
+<h2>拆件试摆　<span class="sub">新地图包 · 与营业工程分开保存</span></h2>
+<p class="sub">点画面或列表选择物件，可拖动原件。点「复制摆放」后，再点地图放下副本。修改仅保留在本页。</p>
+<div class="detail"><div><canvas width="512" height="336" id="map"></canvas>
+<div id="tools" class="row" style="margin:12px 0"><button id="copy">复制摆放</button><button id="visibility">隐藏</button><button id="mirror">水平翻转</button><button id="raise">置顶</button><button id="undo">撤销</button><button id="reset">还原</button></div>
+<div class="row"><button id="empty">空场</button><button id="furnish">家具</button><button id="complete">全景</button><button id="demo">复用示范</button><button id="dump">导出布局</button><button id="snapshot">保存 PNG</button></div>
+<div class="box" id="selection"></div>
+<p class="sub">原地图中的树冠、岸草、碗叠等按组拆分。边缘被视口裁掉的素材可用于贴边。植物阴影是单独图层。猫、灯笼、鱼和水波取自第 200 帧，这里为静态试摆。</p></div>
+<aside><h2 id="maptitle"></h2><p class="sub">输入名字或编号定位物件</p><input id="find" placeholder="花瓶、茶杯、地板、竹盆栽…" style="width:100%;margin:9px 0">
+<select id="cat" style="width:100%"></select><div id="parts" class="stack"></div></aside></div>
+</section>
+<section id="playback" hidden>
+<h2>原营业场景的绘制清单</h2><p class="sub">用原 Godot 脚本、同一起始状态和 25 帧固定步长重跑 87 秒，记录每帧的素材编号、坐标与镜像。这里按清单重绘，未嵌入视频。</p>
+<div class="detail"><div><canvas id="film" width="512" height="336"></canvas><div class="row" style="margin-top:13px"><button id="run">播放</button><button id="less">−1</button><input type="range" id="range" min="0" max="2174" value="200"><button id="more">+1</button><span id="stamp"></span></div><div class="row" id="filters"></div>
+<div class="box" id="selectedCall">点击清单里的素材，可在原位置单独查看。再次点击恢复。</div></div>
+<aside><h2 id="callsTitle"></h2><div id="calls" class="stack"></div><p class="sub">顺序由后到前。坐标是绘制锚点，图集裁边偏移另计。</p></aside></div>
+</section>
+<section id="index" hidden><h2>原始图集全部条目</h2>
+<p class="sub">2,042 个引用共用 861 个图区。包含备用图、兼容别名与重复帧。标签中的次数来自这次模拟重跑。点击可下载透明 PNG。</p>
+<div class="row" style="margin:14px 0"><input placeholder="按原始编号筛选" id="search"><select id="show"><option>全部</option><option>运行时使用</option><option>本次未调用</option></select><button id="pgprev">上一页</button><span id="page"></span><button id="pgnext">下一页</button><a id="atlas">下载图集</a><a id="json">下载索引</a></div><div id="all" class="grid"></div></section>
+<footer>角色与原图集来自 live/atlas.png 和 live/atlas.json。拆件试摆为本次新生成的独立地图，尚未替换营业场景的绘制逻辑。</footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict'
+const {players,atlas,meta,log,kit,src}=JSON.parse(document.getElementById('payload').textContent)
+const $=id=>document.getElementById(id),clear=e=>e.replaceChildren(),node=(name,cls='')=>{let e=document.createElement(name);e.className=cls;return e}
+function btn(parent,label,on){const b=node('button');b.textContent=label;b.onclick=on;parent.append(b);return b}
+function ctx(e){const g=e.getContext('2d');g.imageSmoothingEnabled=false;return g}
+function canvas(w,h){const e=node('canvas');e.width=w;e.height=h;return e}
+function img(s){return new Promise((ok,no)=>{let im=new Image;im.onload=()=>ok(im);im.onerror=no;im.src='data:image/png;base64,'+s})}
+function save(name,url){const a=node('a');a.href=url;a.download=name;a.click()}
+let sheet,tiles={},timer,frameLoop
+const views=['people','mapkit','playback','index']
+function stop(){clearInterval(timer);$('play').textContent='播放';cancelAnimationFrame(frameLoop);$('run').textContent='播放'}
+function tab(i){stop();views.forEach((id,j)=>{$(id).hidden=i!==j;$('nav').children[j].classList.toggle('on',i===j)})}
+function stamp(g,k,x,y,mirror=0){
+ const c=meta[k];g.save();g.translate(x+mirror,y);if(mirror)g.scale(-1,1)
+ g.drawImage(sheet,c.x,c.y,c.w,c.h,c.dx,c.dy,c.w,c.h);g.restore()
+}
+function raw(k){const c=meta[k],s=canvas(c.w,c.h);stamp(ctx(s),k,-c.dx,-c.dy);return s}
+function thumb(d,max){
+ const s=Math.min(7,Math.max(1,Math.floor(max/Math.max(d.width,d.height)))),c=canvas(d.width*s,d.height*s)
+ ctx(c).drawImage(d,0,0,c.width,c.height);return c
+}
+function download(key){return '<a class="code" href="'+raw(key).toDataURL()+'" download="'+key+'.png">'+key+' ↗</a>'}
+let person=0,clipNo=1,n=4,layer=0,showFood=false
+const frames=()=>players[person].clips[clipNo].frames
+const chosen=f=>layer&&f.keys.length>1?[f.keys[layer-1]]:f.keys
+function paintPose(e,f){
+ const g=ctx(e);g.clearRect(0,0,e.width,e.height)
+ for(const key of chosen(f)){
+  const [x,y]=person===0?[-228,-65]:[38,58]
+  stamp(g,key,x,y)
+  const grip=meta[key].grip
+  if(person===1&&showFood&&grip)stamp(g,'food0_2',x+grip[0],y+grip[1])
+ }
+}
+function focus(){
+ const f=frames()[n];paintPose($('focus'),f)
+ for(const el of document.querySelectorAll('.strip .active'))el.classList.remove('active')
+ $('frame'+clipNo+'_'+n).classList.add('active')
+ $('layerinfo').innerHTML='<h3>'+players[person].clips[clipNo].name+'　/　'+f.i+'</h3>'+chosen(f).map(k=>{const c=meta[k];return '<p>'+download(k)+'<br><small>'+c.w+' × '+c.h+'　图集 '+c.x+', '+c.y+'　偏移 '+c.dx+', '+c.dy+(c.grip?'<br>握点 '+c.grip.join(', '):'')+'<br>87 秒重跑中调用 '+(log.uses[k]||0)+' 次</small></p>'}).join('')
+}
+function roster(){
+ stop();const actor=players[person];$('who').textContent=actor.name;$('note').textContent=actor.note
+ clear($('roster'));clear($('passes'));clear($('clips'))
+ players.forEach((a,i)=>btn($('roster'),a.name,()=>{person=i;clipNo=0;n=0;layer=0;roster()}).classList.toggle('on',i===person))
+ if(person>1)['合成','身体','前手'].forEach((t,i)=>btn($('passes'),t,()=>{layer=i;roster()}).classList.toggle('on',layer===i))
+ if(person===1)btn($('passes'),showFood?'卸下示例碗':'按握点挂碗',()=>{showFood=!showFood;roster()}).classList.toggle('on',showFood)
+ actor.clips.forEach((clip,j)=>{
+   const heading=node('div','frame-title');heading.innerHTML='<h3>'+clip.name+'　<small>'+clip.frames.length+' 格</small></h3>'
+   btn(heading,'播放这组',()=>{stop();clipNo=j;n=0;focus();$('play').click()})
+   const strip=node('div','strip');$('clips').append(heading,strip)
+   clip.frames.forEach((f,i)=>{
+     const b=btn(strip,'',()=>{stop();clipNo=j;n=i;focus()});b.id='frame'+j+'_'+i
+     const e=canvas(76,64);paintPose(e,f);b.append(e,document.createTextNode((f.i===-2?'眨眼 ':f.i===-1?(j<2?'站立 ':'等餐 '):'')+f.i))
+     b.title=chosen(f).join(' + ')
+   })
+ })
+ focus()
+}
+function step(k){n=(n+k+frames().length)%frames().length;focus()}
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)}
+$('play').onclick=()=>{if($('play').textContent==='暂停'){stop();return}stop();$('play').textContent='暂停';timer=setInterval(()=>step(1),100)}
+
+
+let items,sel='a_flowers1',pending=false,drag=null,counter=0,historyStack=[]
+const category=o=>o.kind==='tile'?'地板':o.id.startsWith('k_')?'后厨':o.id.startsWith('t_')?'家具':o.id.startsWith('w_')?'水岸':o.id.startsWith('h_')?'建筑':'装饰'
+const selected=()=>items.find(o=>o.id===sel)
+function remember(){historyStack.push([items.map(o=>({...o})),sel]);if(historyStack.length>45)historyStack.shift()}
+function mapdraw(highlight=true){
+ const g=ctx($('map'));g.clearRect(0,0,512,336)
+ for(const o of items){
+  if(o.hidden)continue
+  const d=tiles[o.texture]
+  g.save();g.translate(o.x+(o.flip?d.width:0),o.y)
+  if(o.flip)g.scale(-1,1)
+  g.drawImage(d,0,0);g.restore()
+ }
+ const o=selected()
+ if(highlight&&o&&!o.hidden){
+  const t=tiles[o.texture];g.strokeStyle='#fff3a4';g.lineWidth=1;g.setLineDash([3,2])
+  g.strokeRect(o.x-1.5,o.y-1.5,t.width+3,t.height+3)
+ }
+}
+function info(){
+ const o=selected(),d=tiles[o.texture]
+ $('selection').innerHTML='<strong>'+o.name+'</strong>　<code>'+o.id+'</code>　'+d.width+' × '+d.height+'　坐标 '+o.x+', '+o.y+'　<a href="'+d.src+'" download="'+o.texture+'.png">下载透明 PNG</a><br><small>'+(pending?'下一次点击将放置副本，再点一次按钮取消。':'贴图 '+o.texture+'　·　原图集来源 '+o.source+'　·　'+(o.hidden?'已隐藏':'可见'))+'</small>'
+ $('visibility').textContent=o.hidden?'显示':'隐藏'
+ $('copy').textContent=pending?'取消摆放':'复制摆放'
+ $('copy').classList.toggle('on',pending)
+ $('undo').disabled=!historyStack.length
+ $('maptitle').textContent=items.filter(o=>!o.hidden).length+' / '+items.length+' 个物件'
+}
+function parts(){
+ const container=$('parts'),q=$('find').value.toLowerCase(),cat=$('cat').value
+ const before=container.scrollTop;clear(container)
+ for(const o of items){
+  if(cat!=='全部物件'&&category(o)!==cat||!(o.name+' '+o.id).toLowerCase().includes(q))continue
+  const b=btn(container,'',()=>{sel=o.id;pending=false;update()})
+  b.classList.toggle('on',sel===o.id);b.classList.toggle('muted',!!o.hidden)
+  const icon=node('span','icon'),text=node('span')
+  icon.append(thumb(tiles[o.texture],32));text.innerHTML=o.name+'<br><code>'+o.id+'</code>'
+  b.append(icon,text)
+ }
+ container.scrollTop=before
+}
+function update(){mapdraw();info();parts()}
+function preset(mode){
+ if(items)remember()
+ items=kit.objects.map(o=>({...o}))
+ for(const o of items){
+  const scene=['garden','walls','railRear','railFront','pierRear','pierFront'].includes(o.group)&&o.id!=='h_flag'
+  if(mode==='empty')o.hidden=!(scene||o.group==='base'&&o.kind!=='prop')
+  if(mode==='furnish')o.hidden=!(scene||o.kind!=='prop'||/^t_(seat|stool)/.test(o.id))
+ }
+ if(mode==='demo')for(const [id,x,y] of [['a_flowers1',175,194],['a_flowers1',355,194],['a_lamp1',144,82],['a_lamp1',390,90]]){
+   const o=items.find(o=>o.id===id),d=tiles[o.texture]
+   items.push({...o,id:id+'_copy'+(++counter),x:x-Math.floor(d.width/2),y:id==='a_lamp1'?y:y-d.height+1})
+ }
+ sel='a_flowers1';pending=false;update();mapdraw(false)
+}
+function point(e){let r=$('map').getBoundingClientRect();return [Math.floor(512*(e.clientX-r.left)/r.width),Math.floor(336*(e.clientY-r.top)/r.height)]}
+$('map').onpointerdown=e=>{
+ const [x,y]=point(e)
+ if(pending){
+   remember();const o=selected(),d=tiles[o.texture];sel=o.id.split('_copy')[0]+'_copy'+(++counter)
+   items.push({...o,id:sel,x:x-Math.floor(d.width/2),y:y-Math.floor(d.height/2),hidden:false})
+   pending=false;update();return
+ }
+ for(const o of items.slice().reverse()){
+   const d=tiles[o.texture],i=x-o.x,j=y-o.y
+   if(o.hidden||i<0||i>=d.width||j<0||j>=d.height||!d.alpha[j*d.width+(o.flip?d.width-i-1:i)])continue
+   sel=o.id;drag={x:i,y:j,begun:false};$('map').setPointerCapture(e.pointerId);update();break
+ }
+}
+$('map').onpointermove=e=>{
+ if(!drag)return
+ const [x,y]=point(e),o=selected()
+ if(!drag.begun){remember();drag.begun=true}
+ o.x=x-drag.x;o.y=y-drag.y;mapdraw();info()
+}
+$('map').onpointerup=$('map').onpointercancel=$('map').onlostpointercapture=()=>drag=null
+$('copy').onclick=()=>{pending=!pending;info()}
+$('visibility').onclick=()=>{remember();selected().hidden=!selected().hidden;update()}
+$('mirror').onclick=()=>{remember();selected().flip=!selected().flip;update()}
+$('raise').onclick=()=>{remember();let o=selected();items.splice(items.indexOf(o),1);items.push(o);update()}
+$('undo').onclick=()=>{if(historyStack.length){[items,sel]=historyStack.pop();pending=false;update()}}
+for(const mode of ['empty','furnish','complete','demo','reset'])$(mode).onclick=()=>preset(mode)
+$('dump').onclick=()=>save('layout.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...kit,objects:items.map((o,order)=>({...o,order}))},null,2)))
+$('snapshot').onclick=()=>{mapdraw(false);save('Room.png',$('map').toDataURL());mapdraw()}
+$('find').oninput=parts;$('cat').onchange=parts
+const categories=['厨师','服务员','顾客','菜品与特效','环境']
+const type=k=>/^chef/.test(k)?0:/^s0_/.test(k)?1:/^g\d_/.test(k)?2:/^(steam|tip|saucer|food|shadow)/.test(k)?3:4
+let visible=categories.map(()=>true),isolate=-1
+function film(){
+ const n=Number($('range').value),g=ctx($('film')),list=log.frames[n]
+ g.clearRect(0,0,512,336)
+ const stack=$('calls'),offset=stack.scrollTop;clear(stack)
+ let total=0
+ list.forEach(([k,x,y,flip],i)=>{
+    let show=isolate<0?visible[type(k)]:isolate===i
+    if(show){stamp(g,k,x,y,flip);total++}
+    const b=btn(stack,(i+1)+'　'+k+'　('+x+', '+y+')'+(flip?'　镜像':''),()=>{stop();isolate=isolate===i?-1:i;film()})
+    b.classList.toggle('muted',!show);b.classList.toggle('on',isolate===i)
+ })
+ stack.scrollTop=offset
+ $('callsTitle').textContent='绘制 '+total+' / '+list.length+' 层'
+ $('stamp').textContent=(n/25).toFixed(2)+' s　帧 '+n
+ $('selectedCall').innerHTML=isolate>=0?download(list[isolate][0])+'　再次点选恢复全部':'点击清单里的素材，可在原位置单独查看。再次点击恢复。'
+}
+function jump(n){isolate=-1;$('range').value=Math.min(2174,Math.max(0,n));film()}
+$('range').oninput=()=>{stop();jump(+$('range').value)}
+$('less').onclick=()=>{stop();jump(+$('range').value-1)}
+$('more').onclick=()=>{stop();jump(+$('range').value+1)}
+$('run').onclick=()=>{
+ if($('run').textContent==='暂停'){stop();return}
+ stop();$('run').textContent='暂停'
+ const origin=performance.now(),first=+$('range').value
+ function advance(now){
+   const n=(first+Math.floor((now-origin)/40))%2175
+   if(n!==+$('range').value)jump(n)
+   frameLoop=requestAnimationFrame(advance)
+ }
+ frameLoop=requestAnimationFrame(advance)
+}
+let page=0
+function catalog(){
+ const q=$('search').value.toLowerCase(),show=$('show').selectedIndex
+ const keys=Object.keys(meta).filter(k=>k!=='_meta'&&k.toLowerCase().includes(q)&&(!show||Boolean(log.uses[k])===(show===1)))
+ const size=60,pages=Math.max(1,Math.ceil(keys.length/size));page=Math.max(0,Math.min(pages-1,page))
+ $('page').textContent=(page+1)+' / '+pages+'　共 '+keys.length+' 条'
+ $('pgprev').disabled=page===0;$('pgnext').disabled=page===pages-1;clear($('all'))
+ for(const k of keys.slice(page*size,page*size+size)){
+   const c=meta[k],d=raw(k),b=btn($('all'),'',()=>save(k+'.png',d.toDataURL())),w=node('div','thumb')
+   w.append(thumb(d,112));b.append(w)
+   const caption=node('span','code');caption.innerHTML=k+'<br><small>'+c.w+' × '+c.h+'　'+(log.uses[k]||0)+' 次</small>'
+   b.append(caption);b.title='图集 '+c.x+', '+c.y+'　偏移 '+c.dx+', '+c.dy
+ }
+}
+$('search').oninput=$('show').onchange=()=>{page=0;catalog()}
+$('pgprev').onclick=()=>{page--;catalog()};$('pgnext').onclick=()=>{page++;catalog()}
+async function init(){
+ sheet=await img(atlas)
+ await Promise.all(Object.entries(src).map(async([k,url])=>{
+  const d=tiles[k]=await img(url),s=canvas(d.width,d.height),g=ctx(s);g.drawImage(d,0,0)
+  d.alpha=g.getImageData(0,0,d.width,d.height).data.filter((_,i)=>i%4===3)
+ }))
+ const tail=$('nav').firstElementChild
+ ;['人物逐帧','拆件试摆','逐帧查场景','图集总表'].forEach((t,i)=>btn($('nav'),t,()=>tab(i)))
+ $('nav').append(tail)
+ ;['全部物件','装饰','家具','后厨','建筑','地板','水岸'].forEach(t=>$('cat').add(new Option(t,t)))
+ categories.forEach((t,i)=>{let b=btn($('filters'),t,()=>{isolate=-1;visible[i]=!visible[i];b.classList.toggle('on',visible[i]);film()});b.classList.add('on')})
+ $('atlas').href='data:image/png;base64,'+atlas;$('atlas').download='atlas.png'
+ $('json').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(meta));$('json').download='atlas.json'
+ roster();preset('complete');film();catalog();tab(0)
+}
+init().catch(err=>{document.body.insertAdjacentText('afterbegin','出错 '+err.message);console.error(err)})
+</script></html>

@@ -1,0 +1,259 @@
+{
+  "frameBase": 0,
+  "order": "row-major",
+  "path": "res://clips/",
+  "stridePixels": 2,
+  "clips": [
+    {
+      "name": "walk",
+      "actor": "server",
+      "file": "walk.png",
+      "width": 105,
+      "height": 80,
+      "count": 16,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 30,
+      "loop": true,
+      "events": {}
+    },
+    {
+      "name": "carry",
+      "actor": "server",
+      "file": "carry.png",
+      "width": 105,
+      "height": 80,
+      "count": 16,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 30,
+      "loop": true,
+      "events": {}
+    },
+    {
+      "name": "return",
+      "actor": "server",
+      "file": "return.png",
+      "width": 105,
+      "height": 80,
+      "count": 16,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 30,
+      "loop": true,
+      "events": {}
+    },
+    {
+      "name": "serve",
+      "actor": "server",
+      "file": "serve.png",
+      "width": 105,
+      "height": 80,
+      "count": 16,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 16,
+      "loop": false,
+      "events": {
+        "release_to_table": 10
+      }
+    },
+    {
+      "name": "turn",
+      "actor": "server",
+      "file": "turn.png",
+      "width": 105,
+      "height": 80,
+      "count": 12,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 22.222222,
+      "loop": false,
+      "events": {}
+    },
+    {
+      "name": "collect",
+      "actor": "server",
+      "file": "collect.png",
+      "width": 105,
+      "height": 80,
+      "count": 16,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 16,
+      "loop": false,
+      "events": {
+        "take_from_table": 6
+      }
+    },
+    {
+      "name": "dock",
+      "actor": "server",
+      "file": "dock.png",
+      "width": 105,
+      "height": 80,
+      "count": 12,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 14.634146,
+      "loop": false,
+      "events": {
+        "release_at_counter": 6
+      }
+    },
+    {
+      "name": "lift",
+      "actor": "server",
+      "file": "lift.png",
+      "width": 105,
+      "height": 80,
+      "count": 12,
+      "columns": 4,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 14.634146,
+      "loop": false,
+      "events": {
+        "take_from_chef": 6
+      }
+    },
+    {
+      "name": "pivot",
+      "actor": "server",
+      "file": "pivot.png",
+      "width": 105,
+      "height": 80,
+      "count": 3,
+      "columns": 3,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 15,
+      "loop": false,
+      "events": {}
+    },
+    {
+      "name": "cook",
+      "actor": "chef",
+      "file": "cook.png",
+      "width": 131,
+      "height": 61,
+      "count": 24,
+      "columns": 6,
+      "pivot": [
+        64,
+        47
+      ],
+      "fps": 12.162162,
+      "loop": true,
+      "events": {}
+    },
+    {
+      "name": "pass",
+      "actor": "chef",
+      "file": "pass.png",
+      "width": 131,
+      "height": 61,
+      "count": 24,
+      "columns": 6,
+      "pivot": [
+        64,
+        47
+      ],
+      "fps": 11.111111,
+      "loop": false,
+      "events": {
+        "tray_visible": 4,
+        "release_to_server": 17
+      }
+    },
+    {
+      "name": "bite1",
+      "actor": "guest1",
+      "file": "bite1.png",
+      "width": 105,
+      "height": 80,
+      "count": 18,
+      "columns": 6,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 12,
+      "loop": false,
+      "events": {}
+    },
+    {
+      "name": "tea2",
+      "actor": "guest2",
+      "file": "tea2.png",
+      "width": 105,
+      "height": 80,
+      "count": 18,
+      "columns": 6,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 12,
+      "loop": false,
+      "events": {}
+    },
+    {
+      "name": "tea3",
+      "actor": "guest3",
+      "file": "tea3.png",
+      "width": 105,
+      "height": 80,
+      "count": 18,
+      "columns": 6,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 12,
+      "loop": false,
+      "events": {}
+    },
+    {
+      "name": "bite4",
+      "actor": "guest4",
+      "file": "bite4.png",
+      "width": 105,
+      "height": 80,
+      "count": 18,
+      "columns": 6,
+      "pivot": [
+        52,
+        68
+      ],
+      "fps": 12,
+      "loop": false,
+      "events": {}
+    }
+  ]
+}
