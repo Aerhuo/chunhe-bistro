@@ -56,6 +56,10 @@ Invoke-GodotBuildStep 'management' @('--quit-after','30','--script','res://test_
 if (!(Select-String -LiteralPath (Join-Path $stage 'management.log') -SimpleMatch 'Management input checks passed')) {
     throw 'Menu validation did not finish'
 }
+Invoke-GodotBuildStep 'dispatch' @('--quit-after','40','--script','res://test_dispatch.gd')
+if (!(Select-String -LiteralPath (Join-Path $stage 'dispatch.log') -SimpleMatch 'Dispatch tests passed')) {
+    throw 'Dispatch checks did not complete.'
+}
 Invoke-GodotBuildStep 'export' @('--export-release','Windows Desktop',$build)
 if ((Get-Item -LiteralPath $build).Length -le (Get-Item -LiteralPath $runtime).Length) {
     throw 'Game resources missing from Windows executable'

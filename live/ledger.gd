@@ -5,7 +5,7 @@ const Labels = preload("res://rack_labels.gd")
 const MENU = preload("res://floor_plan.gd").MENU
 const NUMERALS := "一二三四五六七八九十"
 # A repeat ticket is recorded before the previous set returns to the racks.
-const PENDING := ["collecting","returning_set","order","cooking","ready","pickup","carrying","placed"]
+const PENDING := ["repeat_wait","collecting","returning_set","order","cooking","ready","pickup","carrying","placed"]
 const STATUS := {
     "vacant":"空位", "enter":"进店中", "sit":"入座中",
     "waiting_menu":"等菜单", "called":"等点单", "claimed":"等点单",
@@ -14,7 +14,7 @@ const STATUS := {
     "pickup":"取餐中", "carrying":"送餐中", "placed":"上菜中",
     "eat":"用餐中", "enjoyed":"想加单", "refill_called":"等加单",
     "refill_claimed":"等加单", "refill_taking":"加单中",
-    "collecting":"已加单", "returning_set":"已加单",
+    "repeat_wait":"等收桌", "collecting":"已加单", "returning_set":"已加单",
     "paid":"已结账", "rise":"起身中", "leave":"离店中",
     "dirty":"待清桌", "clearing":"清桌中"
 }

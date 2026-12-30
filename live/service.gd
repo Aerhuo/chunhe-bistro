@@ -25,6 +25,7 @@ var at_pass := false
 var directions := 4
 var heading := 6
 var idle_heading := 6
+var rate:=1.0
 var has_tray := false
 var angle: int:
     get: return mini(heading,16-heading)
@@ -77,7 +78,7 @@ func _stride(route:Array,loaded:bool,returning:bool) -> void:
     var length:=first+corner.distance_to(b)
     assert(length>0)
     var name := ("backCarry" if loaded else "back") if returning else ("carry" if loaded else "walk")
-    _act(name,STRIDE,false,returning,length/(LOADED_SPEED if loaded else SPEED)+0.12)
+    _act(name,STRIDE,false,returning,length/((LOADED_SPEED if loaded else SPEED)*rate)+0.12)
     var start_delta:Vector2=corner-a if first>0 else b-a
     var end_delta:Vector2=b-corner if first<length else b-a
     var sign_dir:float=-1 if returning else 1
@@ -91,9 +92,10 @@ func can_chain() -> bool:
     # Only the optional empty walk remains. Never cancel a handoff.
     return job!="wash" and not has_tray and not held and actions.size()==1 and actions[0].has("origin") and actions[0].to==Plan.WAIT and ground==actions[0].get("start")
 
-func start_wash(rate:float) -> void:
+func start_wash(wash_rate:float) -> void:
     assert(job.is_empty() and ground==Plan.WAIT and not held and not has_tray)
     job="wash"
+    rate=1.0
     table={"id":-1}
     elapsed=0.0
     _act("wash_take",26,false,true,0.88)
@@ -101,19 +103,20 @@ func start_wash(rate:float) -> void:
     _stride([Plan.DROP,WASH_SINK],true,false)
     _act("extend",6,false,false,0.24)
     _act("dip",11,false,false,0.44)
-    _act("scrub",12,false,false,1.2/rate)
+    _act("scrub",12,false,false,1.2/wash_rate)
     _act("drain",11,false,true,0.44)
     _stride([WASH_SINK,WASH_CLEAN],true,false)
     _act("wash_store",26,false,false,0.88)
     _stride([WASH_CLEAN,Plan.WAIT],false,false)
     _sample()
 
-func start(t:Dictionary, task:String, aisle_busy:=false) -> void:
+func start(t:Dictionary, task:String, aisle_busy:=false,pace:=1.0) -> void:
     if can_chain():
         actions.clear()
         job=""
     assert(job.is_empty() and actions.is_empty())
     job=task
+    rate=pace
     food=t.food
     table=t
     elapsed=0.0
@@ -133,12 +136,13 @@ func start(t:Dictionary, task:String, aisle_busy:=false) -> void:
         origin=junction
     var empty_route:=[origin,dock]
     var home:=[Plan.WAIT,t.route.back()]
-    if job=="order":
+    if job in ["order","refill"]:
         assert(not held and not has_tray)
-        _stride(empty_route,false,false)
-        _act("give",21,t.mirror,false,0.76)
-        # Remain at the dock until the guest finishes reading.
-        _act("listen",1,t.mirror)
+        if origin!=dock:
+            _stride(empty_route,false,false)
+        if job=="order":
+            _act("give",21,t.mirror,false,0.76)
+            _act("listen",1,t.mirror)
         _act("record",21,t.mirror,false,0.64)
         _stride(home,false,true)
         idle_heading=10 if actions.back().to_dir in [10,14] else 6
@@ -148,9 +152,8 @@ func start(t:Dictionary, task:String, aisle_busy:=false) -> void:
         _stride([ground,Plan.PASS],false,false)
     if deliver:
         _act("counterServe",TRANSFER,false,true,0.80)
-    _stride(route if deliver else empty_route,deliver,false)
-    if job=="clear" and t.state=="refill_called":
-        _act("record",21,t.mirror,false,0.64)
+    if deliver or origin!=dock:
+        _stride(route if deliver else empty_route,deliver,false)
     _act("tableServe",TRANSFER,t.mirror,not deliver,0.80)
     _stride(home if deliver else route,not deliver,true)
     if not deliver:
@@ -286,7 +289,7 @@ func step(dt:float) -> String:
         if previous.clip=="record":
             # Commit while still centred at the table, before sampling
             # even a fraction of the first step of the return walk.
-            return "refill_recorded" if job=="clear" else "ordered"
+            return "refill_recorded" if job=="refill" else "ordered"
         if previous.clip=="tableServe":
             if job=="deliver":
                 return "served"

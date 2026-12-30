@@ -207,7 +207,8 @@ func _menu_input(index:int) -> void:
     match index:
         50: target=panel.dock_rect(panel.SALES)
         110: target=panel.tab_rect(panel.STAFF)
-        142: target=panel.priority_rect(1,current_scene.work.NORMAL)
+        142: target=panel.job_rect(1,4)
+        160: target=panel.level_rect(current_scene.work.NORMAL)
         184: target=panel.tab_rect(panel.STOCK)
         232: target=panel.tab_rect(panel.OPTIONS)
         270: target=panel._choice(3,1)

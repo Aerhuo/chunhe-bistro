@@ -35,7 +35,8 @@ func _run() -> void:
     var before:float=r.sim_time
     r._unhandled_input(key)
     assert(r.panel.page==r.panel.STAFF)
-    key.keycode=KEY_2
+    r.panel._menu_click(Vector2(182,416))
+    key.keycode=KEY_1
     r._unhandled_input(key)
     assert(r.work.priority(1)==1)
     r._process(0.04)
@@ -45,9 +46,11 @@ func _run() -> void:
     assert(r.panel.page==-1)
     r.paused=false
     r.layout.cells[Vector2i(1,1)]="plant"
+    r.layout.cells[Vector2i(0,-1)]="plant"
     r._process(0.04)
-    assert(r.work.owner==-1 and r.work.reason=="洗碗通道被挡")
+    assert(not r.exchange.active and r.work.owner==-1 and r.work.reason=="洗碗通道被挡")
     r.layout.cells.erase(Vector2i(1,1))
+    r.layout.cells.erase(Vector2i(0,-1))
     for extra in range(6,13):
         r.grid.store(Slot.CLEAN,"clean_bowl",extra)
     r._process(0.04)
@@ -73,7 +76,7 @@ func _run() -> void:
     click.position=Vector2(391,222)
     r._unhandled_input(click)
     assert(r.work.priority(0)==0)
-    click.position=r.panel.priority_rect(0,1).get_center()
+    click.position=r.panel.job_rect(0,4).get_center()
     r._unhandled_input(click)
     assert(r.work.priority(0)==1)
     click.position=r.panel.close_rect().get_center()
@@ -82,10 +85,20 @@ func _run() -> void:
     click.position=r.panel.dock_rect(r.panel.STAFF).get_center()
     r._unhandled_input(click)
     assert(r.panel.page==r.panel.STAFF)
-    click.position=r.panel.priority_rect(1,1).get_center()
+    click.position=r.panel.job_rect(1,4).get_center()
     r._unhandled_input(click)
     r._process(0.04)
     assert(r.work.priority(1)==1 and r.sim_time==before)
+    r.free()
+    # With just one approach blocked, the authorized employee can change sides.
+    r=_room(0,1)
+    _dirty(r)
+    r.layout.cells[Vector2i(1,1)]="plant"
+    for tick in 500:
+        r._process(0.04)
+        if r.work.finished[1]:
+            break
+    assert(r.exchange.finish_count==1 and r.work.finished==[0,1])
     r.free()
     for ranks in [[3,0],[0,2],[3,1],[1,3],[0,0]]:
         _shift(ranks,25,720)

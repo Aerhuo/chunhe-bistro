@@ -2,10 +2,13 @@ extends "res://bistro_skin.gd"
 
 const Ledger=preload("res://ledger.gd")
 enum { SALES, STAFF, STOCK, OPTIONS }
-const NAMES:=["营业","分工","餐具","设置"]
+const NAMES:=["营业","分工","库存","设置"]
 const SYMBOLS:=["ledger","staff","stock","settings"]
 const PORTRAITS:={"chef":["chefIdle0",22,30],"s0":["s0_wait_10",0,29]}
-const LEVEL_X:=[874,556,662,768]
+const Board=preload("res://work_board.gd")
+const DESCRIPTIONS:=["递菜单、记录点单和加单","取碗、烹饪、装盘和出餐","从出餐台取菜并送到桌上","收碗和托盘，送回柜台","从回收柜取碗，洗净入柜"]
+var selected_employee:=0
+var selected_job:=4
 const ROWS:=5
 const TILL:=Rect2(24,20,510,90)
 const CLOCK:=Rect2(1084,20,424,90)
@@ -22,8 +25,21 @@ func dock_rect(i:int) -> Rect2:
 func close_rect() -> Rect2:
     return Rect2(1264,80,156,58)
 
-func priority_rect(row:int,level:int) -> Rect2:
-    return Rect2(LEVEL_X[level],308+row*84,96,52)
+func job_rect(row:int,col:int) -> Rect2:
+    return Rect2(340+col*130,306+row*84,112,56)
+
+func level_rect(level:int) -> Rect2:
+    return Rect2(1050,436+posmod(level-1,4)*60,342,52)
+
+func _cell_click(p:Vector2,step:int) -> bool:
+    for row in mini(ROWS,work.staff.size()-first_row):
+        for col in Board.JOBS.size():
+            if job_rect(row,col).has_point(p):
+                selected_employee=first_row+row
+                selected_job=col
+                work.cycle(selected_employee,Board.JOBS[col],step)
+                return true
+    return false
 
 func speed_rect(i:int) -> Rect2:
     return Rect2(1236+i*64,36,60,54)
@@ -36,7 +52,7 @@ func _show(target:int) -> void:
     if page>=0:
         clean_view=false
         room.rack_labels.notice_left=0
-        first_row=clampi(first_row,0,maxi(0,work.staff.size()-ROWS))
+        _scroll(0)
     queue_redraw()
 
 func _key_input(code:Key) -> bool:
@@ -52,16 +68,16 @@ func _key_input(code:Key) -> bool:
             clean_view=not clean_view
             return true
         return false
-    if page==STAFF and code in [KEY_1,KEY_2]:
-        var i:=first_row+int(code==KEY_2)
-        if i<work.staff.size():
-            work.cycle(i)
+    if page==STAFF and not work.staff.is_empty() and code in [KEY_0,KEY_1,KEY_2,KEY_3]:
+        _scroll(0)
+        work.staff[selected_employee].jobs[Board.JOBS[selected_job]]=int(code)-int(KEY_0)
     if page==STAFF and code in [KEY_PAGEUP,KEY_PAGEDOWN,KEY_UP,KEY_DOWN]:
         _scroll({KEY_PAGEUP:-ROWS,KEY_PAGEDOWN:ROWS,KEY_UP:-1,KEY_DOWN:1}[code])
     return true
 
 func _scroll(delta:int) -> void:
     first_row=clampi(first_row+delta,0,maxi(work.staff.size()-ROWS,0))
+    selected_employee=clampi(selected_employee,first_row,mini(first_row+ROWS-1,work.staff.size()-1))
 
 func _main_click(p:Vector2) -> bool:
     if clean_view:
@@ -95,11 +111,21 @@ func _menu_click(p:Vector2) -> void:
             return
     match page:
         STAFF:
+            _scroll(0)
             for row in mini(ROWS,work.staff.size()-first_row):
-                for level in 4:
-                    if priority_rect(row,level).has_point(p):
-                        work.staff[first_row+row].jobs.wash=level
-                        return
+                if Rect2(118,292+84*row,208,82).has_point(p):
+                    selected_employee=first_row+row
+                    return
+            for col in Board.JOBS.size():
+                if Rect2(340+col*130,238,112,52).has_point(p):
+                    selected_job=col
+                    return
+            if _cell_click(p,1):
+                return
+            for level in 4:
+                if not work.staff.is_empty() and level_rect(level).has_point(p):
+                    work.staff[selected_employee].jobs[Board.JOBS[selected_job]]=level
+                    return
             if work.staff.size()>ROWS:
                 if Rect2(118,732,112,50).has_point(p):
                     _scroll(-ROWS)
@@ -132,7 +158,9 @@ func handle(event:InputEvent) -> bool:
             return event.button_index==MOUSE_BUTTON_LEFT and _main_click(event.position)
         match event.button_index:
             MOUSE_BUTTON_LEFT: _menu_click(event.position)
-            MOUSE_BUTTON_RIGHT: _show(-1)
+            MOUSE_BUTTON_RIGHT:
+                if page!=STAFF or not _cell_click(event.position,-1):
+                    _show(-1)
             MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
                 if page==STAFF:
                     _scroll(1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1)
@@ -225,52 +253,62 @@ func _portrait(i:int,y:int) -> void:
     draw_texture_rect_region(room.atlas,Rect2(Vector2(168-src.size.x,y+4),src.size*2),src)
 
 func _staff() -> void:
+    _scroll(0)
     _heading(120,218,"员工分工")
-    var enabled:=0
-    for member in work.staff:
-        enabled+=int(member.jobs.wash>0)
-    _text(326,216,"%d 名员工"%work.staff.size(),22,SEPIA)
+    _text(310,215,"%d 名员工"%work.staff.size(),22,SEPIA)
+    _text(578,215,"数字越小越优先，同级先处理等得久的",21,JADE)
     _tile(118,238,876,52,JADE)
-    for col in [[154,"员工"],[332,"洗碗速度"],[460,"已洗"],[560,"洗碗优先级"]]:
-        _text(col[0],272,col[1],22,IVORY,true)
+    _text(154,272,"员工",22,IVORY,true)
+    for col in Board.JOBS.size():
+        var head:=Rect2(340+col*130,238,112,52)
+        var allowed:bool=work.staff.any(func(person): return person.jobs[Board.JOBS[col]]>0)
+        if col==selected_job:
+            _box(int(head.position.x),284,112,6,GOLD)
+        _center(head,Board.TITLES[col] if allowed else Board.TITLES[col]+" !",22,IVORY if allowed else GOLD)
     var visible_count:=mini(ROWS,work.staff.size()-first_row)
-    for row in ROWS:
+    for row in visible_count:
         var y:=292+84*row
-        _line(y+82,118,994)
-        if row>=visible_count:
-            continue
-        if Rect2(118,y,876,82).has_point(pointer):
-            _box(118,y,876,82,"ffe0a0")
         var index:=row+first_row
+        if index==selected_employee:
+            _box(118,y,876,82,"ffe0a0")
+        _line(y+82,118,994)
         _portrait(index,y+6)
         var employee:String=work.staff[index].name
         _text(220,y+50,employee if employee.length()<=4 else employee.left(3)+"…",25,INK,true)
-        _text(340,y+50,"%d%%"%roundi(work.staff[index].speed.wash*100),23,JADE,true)
-        _text(466,y+50,"%d"%work.finished[index],23)
-        for level in 4:
-            var active:bool=work.priority(index)==level
-            _key(priority_rect(row,level),work.LEVELS[level],active,COLOURS[level],21)
+        for col in Board.JOBS.size():
+            var cell:=job_rect(row,col)
+            var level:int=work.priority(index,Board.JOBS[col])
+            if col==selected_job and index==selected_employee:
+                _tile(int(cell.position.x)-4,int(cell.position.y)-4,120,64,"df8339")
+            _key(cell,Board.LEVELS[level],level>0,COLOURS[level],24 if level else 20)
     if work.staff.size()>ROWS:
         _key(Rect2(118,732,112,50),"上一页")
         _key(Rect2(246,732,112,50),"下一页")
         _text(384,764,"%d – %d / %d"%[first_row+1,first_row+visible_count,work.staff.size()],21,SEPIA)
-    else:
-        _text(120,760,"点击档位调整优先级，按 1 或 2 可快速切换前两名员工的设置。",21,SEPIA)
+    elif visible_count<ROWS:
+        var bottom:=322+84*visible_count
+        _text(126,bottom+18,"左键切换档位，右键反向切换。点姓名和列名可查看详情。",21,SEPIA)
+        _text(126,bottom+56,"按 1、2、3 设定优先级，按 0 关闭。员工会先完成手里的任务。",21,SEPIA)
+    if work.staff.is_empty():
+        return
+    var job:String=Board.JOBS[selected_job]
+    var who:Dictionary=work.staff[selected_employee]
+    var total:int=work.completed[selected_employee].get(job,0) if selected_employee<work.completed.size() else 0
     _tile(1026,190,390,560,"bd7d49",8)
     _tile(1030,194,382,552,"ffdf9c",6)
-    _tile(1042,206,358,86,"8a3b2b")
-    _icon("stock",1070,224)
-    _text(1140,258,"洗碗",27,IVORY,true)
-    _text(1260,258,"%d 人负责"%enabled,22,GOLD,true)
-    var legend:=["不领取洗碗任务","优先安排洗碗","缺净碗时提前洗","忙完手头的工作再洗"]
-    for i in 4:
-        var level:int=[1,2,3,0][i]
-        var y:=322+82*i
-        _tile(1056,y,80,44,COLOURS[level])
-        _center(Rect2(1056,y,80,44),work.LEVELS[level],20,IVORY)
-        _text(1154,y+30,legend[level],21,INK)
-    _line(650,1054,1388)
-    _text(1058,704,"无人负责洗碗" if enabled==0 else "已接的工作会先做完",22,RED if enabled==0 else SEPIA,true)
+    _tile(1042,206,358,76,"8a3b2b")
+    _icon(["ledger","store","bell","chair","stock"][selected_job],1066,220)
+    _text(1134,254,who.name.left(4)+"  ·  "+Board.TITLES[selected_job],26,IVORY,true)
+    _text(1056,330,DESCRIPTIONS[selected_job],21,INK)
+    _text(1056,382,"速度 %d%%     已完成 %d 次"%[roundi(who.speed[job]*100),total],21,JADE)
+    _line(408,1054,1388)
+    for level in 4:
+        var title:String=["关    禁止领取","1    最先处理","2    其次处理","3    最后处理"][level]
+        _key(level_rect(level),title,level==work.priority(selected_employee,job),COLOURS[level],22)
+    var count:=0
+    for person in work.staff:
+        count+=int(person.jobs[job]>0)
+    _text(1058,718,"%d 人获准%s"%[count,Board.TITLES[selected_job]] if count else "无人负责"+Board.TITLES[selected_job],22,JADE if count else RED,true)
 
 func _sales() -> void:
     _heading(120,218,"本次营业")

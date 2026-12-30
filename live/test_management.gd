@@ -120,19 +120,27 @@ func _scroll_staff() -> void:
         work.staff.append(employee)
         work.finished.append(0)
     assert(panel.first_row==0)
-    _click(panel.priority_rect(0,1),MOUSE_BUTTON_WHEEL_DOWN)
+    _click(panel.job_rect(0,4),MOUSE_BUTTON_WHEEL_DOWN)
     assert(panel.first_row==1)
     var level:int=(work.priority(1)+1)%4
-    _click(panel.priority_rect(0,level))
+    _click(panel.job_rect(0,4))
     assert(work.priority(1)==level and work.staff[0]==original[0])
-    _click(panel.priority_rect(0,level),MOUSE_BUTTON_WHEEL_UP)
+    _click(panel.job_rect(0,4),MOUSE_BUTTON_WHEEL_UP)
     assert(panel.first_row==0)
     _key(KEY_PAGEDOWN)
     assert(panel.first_row==5)
     _click(Rect2(246,732,112,50))
     assert(panel.first_row==9)
-    _click(panel.priority_rect(4,2))
+    _click(panel.job_rect(4,4))
+    _click(panel.level_rect(2))
     assert(work.priority(count+11)==2)
+    for col in 5:
+        var key:String=room.Work.JOBS[col]
+        var old:int=work.priority(count+11,key)
+        _click(panel.job_rect(4,col))
+        assert(work.priority(count+11,key)==(old+1)%4)
+        _click(panel.job_rect(4,col),MOUSE_BUTTON_RIGHT)
+        assert(work.priority(count+11,key)==old and panel.page==panel.STAFF)
     _key(KEY_PAGEDOWN)
     assert(panel.first_row==9)
     _key(KEY_PAGEUP)
@@ -141,6 +149,12 @@ func _scroll_staff() -> void:
     work.staff[1].jobs.wash=original[1].jobs.wash
     work.staff.resize(count)
     work.finished.resize(count)
+    _click(Rect2(118,292,208,82))
+    _click(Rect2(340,238,112,52))
+    assert(panel.selected_employee==0 and panel.selected_job==0 and work.staff==original)
+    for code in [KEY_1,KEY_3,KEY_2,KEY_0]:
+        _key(code)
+        assert(work.priority(0,"order")==code-KEY_0)
     assert(work.staff==original)
 
 func _screens() -> void:

@@ -301,12 +301,12 @@ func _verify() -> void:
             if diner_table.state in ["taking","order"] and diner_table.servings==0:
                 assert(menus.has(diner_table.id) and diner_table.food>=0)
         if s.clip=="record":
-            assert(not s.held and ((s.table.state in ["taking","order"] and s.job=="order") or (s.table.state in ["refill_taking","collecting"] and s.job=="clear")))
+            assert(not s.held and ((s.table.state in ["taking","order"] and s.job=="order") or (s.table.state in ["refill_taking","repeat_wait"] and s.job=="refill")))
         for place in room.tables:
-            if place.state in ["enjoyed","refill_called","refill_claimed","refill_taking","collecting","returning_set"]:
+            if place.state in ["enjoyed","refill_called","refill_claimed","refill_taking","repeat_wait","collecting","returning_set"]:
                 assert(place.seated and place.servings==1 and place.bill==room.MENU[place.food].price)
                 assert(chef.target!=place.id)
-                if place.state not in ["collecting","returning_set"]:
+                if place.state not in ["repeat_wait","collecting","returning_set"]:
                     assert(place.dish_id>=0 and place.tray_id>=0 and place.portion==0)
             if place.state in ["cooking","order","pickup","carrying"]:
                 assert(place.portion==-1 and place.dish_id==-1 and place.tray_id==-1)
