@@ -15,6 +15,12 @@
 
 **可回看的基准**　[点餐与营业全景](preview/OrderTalk-Godot.mp4) · [厨师提速对照](preview/ChefPace-Compare.mp4) · [过道让行对照](preview/CompareCrossing.mp4)。录像用于对照，最新结果以当前工程复测为准。
 
+## Windows 试玩包 · v0.2.3
+
+- [x] 新增 [Windows 构建脚本](build-windows.ps1) 和 [独立发布预设](live/export_presets.cfg)。每次完成可试玩的改动后，交付 `exports/Windows/春和小馆.exe`。保留上一版程序在 `exports/previous.exe`。
+- [x] 菜单、14 人名单翻页和倍速一致性测试通过。单文件 Windows x64 成品在后台运行 1900 帧，另从最终交付路径启动图形模式运行 300 帧，并检查了单独采集的 1536 × 864 游戏截图。
+- 当前在本机验证，未签名。其他硬件和不同系统缩放比例仍需验证。
+
 ## M1 经营菜单 · v0.2.2
 
 - [x] [全屏经营菜单](live/work_panel.gd) 共用营业、分工、餐具、设置四页。打开时暂停模拟，关闭时保留原有暂停状态。主画面显示营业时长、已收款和入座数，支持暂停及 1 至 3 倍速。
