@@ -1,6 +1,6 @@
 {
   "schema": "spring-bistro-art",
-  "version": 29,
+  "version": 30,
   "mapGrid": {
     "first": [
       28,
@@ -6738,7 +6738,7 @@
     "contact": 5
   },
   "width": 2048,
-  "height": 4539,
+  "height": 4547,
   "viewport": {
     "width": 512,
     "height": 336

@@ -20,6 +20,8 @@ var layout:=Plan.new()
 var tables:Array = layout.tables
 var server := Service.new()
 var kitchen := Chef.new()
+const Work=preload("res://work_board.gd")
+var work:=Work.new()
 signal meal_ready(table_id:int)
 signal guest_called(table_id:int)
 const TAP_STEP:=0.064
@@ -66,6 +68,11 @@ var record_events := false
 
 func _ready() -> void:
     for option in OS.get_cmdline_args():
+        if option=="--front-wash":
+            work.staff[Work.BACK].jobs.wash=Work.OFF
+            work.staff[Work.FRONT].jobs.wash=Work.NORMAL
+        if option=="--work-panel":
+            work.opened=true
         if option.begins_with("--stock-labels="):
             var selection:=option.trim_prefix("--stock-labels=").to_upper()
             if Labels.Mode.has(selection):
@@ -194,6 +201,9 @@ func _process(delta:float) -> void:
     grid.tick(delta)
     _kitchen(delta)
     _service(delta)
+    work.update_status(self)
+    if server.clip=="wash_store" and server.wash_bowl>=0:
+        grid.press(Slot.CLEAN,smoothstep(5,11,server.frame))
     if kitchen.phase=="replace":
         grid.press(Slot.CLEAN,(kitchen.frame-1)/5.0)
     if server.clip=="unload" and server.held and server.frame>5:
@@ -227,11 +237,21 @@ func _pass_open(stand:Vector2) -> bool:
 func can_handoff() -> bool:
     return _pass_open(Chef.WINDOW) and _pass_open(Plan.PASS)
 
+func _assign_back_wash(can_fill:bool) -> bool:
+    if not work.can_claim(self,Work.BACK):
+        return false
+    var rank:=work.priority(Work.BACK)
+    if can_fill and rank!=Work.FIRST and not (rank==Work.NORMAL and kitchen.clean.size()<=1):
+        return false
+    if server.job.is_empty() and work.priority(Work.FRONT)<rank and work.can_claim(self,Work.FRONT):
+        return false
+    return work.claim(self,Work.BACK)
+
 func _kitchen(dt:float) -> void:
     if not kitchen.can_operate(kitchen.phase):
         return
-    kitchen.time+=dt
-    if kitchen.phase=="prep" and (not kitchen.used.is_empty() or not _oldest("order").is_empty()):
+    kitchen.time+=dt*(work.staff[Work.BACK].speed.wash if kitchen.phase=="wash" else 1.0)
+    if kitchen.phase=="prep" and (work.can_claim(self,Work.BACK) or not _oldest("order").is_empty()):
         kitchen.enter("idle")
     match kitchen.phase:
         "idle":
@@ -239,7 +259,7 @@ func _kitchen(dt:float) -> void:
             # The wok and the pass are separate work surfaces. Start the
             # next order while the server is finishing the previous pickup.
             var can_fill := can_handoff() and not (ticket.is_empty() or kitchen.clean.is_empty() or trays.is_empty())
-            if not kitchen.used.is_empty() and not can_fill and grid.accepts(Slot.CLEAN,"clean_bowl"):
+            if _assign_back_wash(can_fill):
                 kitchen.enter("fetch")
             elif can_fill:
                 kitchen.target=ticket.id
@@ -295,14 +315,14 @@ func _kitchen(dt:float) -> void:
                     meal_ready.emit(pass_table)
                     # On the way back the return bin comes before the stove.
                     var queued:=not _oldest("order").is_empty() and not kitchen.clean.is_empty() and not trays.is_empty()
-                    var rinse:=not queued and not kitchen.used.is_empty() and grid.accepts(Slot.CLEAN,"clean_bowl")
+                    var rinse:=_assign_back_wash(queued)
                     kitchen.enter("to_bin" if rinse else "return")
                 "return": kitchen.enter("idle")
                 "fetch","to_bin": kitchen.enter("reach_used")
                 "reach_used":
-                    if (server.clip=="unload" and server.held) or not kitchen.can_operate("unload"):
+                    if not kitchen.can_operate("unload"):
                         return
-                    kitchen.dish=grid.take(Slot.USED)
+                    kitchen.dish=work.pickup(grid,Work.BACK)
                     kitchen.enter("unload")
                 "unload": kitchen.enter("swing")
                 "swing": kitchen.enter("bring")
@@ -315,7 +335,7 @@ func _kitchen(dt:float) -> void:
                 "gather": kitchen.enter("restock")
                 "restock": kitchen.enter("replace")
                 "replace":
-                    grid.store(Slot.CLEAN,"clean_bowl",kitchen.dish)
+                    work.deliver(grid,Work.BACK,kitchen.dish)
                     kitchen.dish=-1
                     kitchen.enter("let_go")
                 "let_go": kitchen.enter("home")
@@ -348,6 +368,14 @@ func _available(state:String) -> Dictionary:
             best=t
     return best
 
+func _assign_front_wash(max_rank:int) -> bool:
+    if not server.job.is_empty() or work.priority(Work.FRONT)>max_rank:
+        return false
+    if not work.claim(self,Work.FRONT):
+        return false
+    server.start_wash(work.staff[Work.FRONT].speed.wash)
+    return true
+
 func _service(dt:float) -> void:
     if server.job.is_empty() or server.can_chain():
         # A guest still on the bridge cannot reach the dining-room
@@ -361,6 +389,8 @@ func _service(dt:float) -> void:
         var can_clear:=grid.accepts(Slot.USED,"dirty_bowl") and grid.accepts(Slot.TRAYS,"tray")
         var refill:=_available("refill_called")
         var pending:=_available("called")
+        if _assign_front_wash(Work.NORMAL if kitchen.clean.size()<=1 else Work.FIRST):
+            return
         if can_clear and not refill.is_empty() and (pending.is_empty() or refill.time+3.0>=pending.time):
             server.start(refill,"clear",aisle_busy)
             _state(refill,"refill_claimed")
@@ -376,16 +406,26 @@ func _service(dt:float) -> void:
             _state(pending,"claimed")
             return
         if server.job.is_empty():
+            _assign_front_wash(Work.SPARE)
             return
     # The first worker to reach the rim owns its top layer through release.
     # Wait in the first hand pose if the other worker is already lifting.
     if server.clip=="stow" and server.has_tray and kitchen.phase in ["lower","settle","raise"]:
         return
-    if server.clip=="unload" and server.held and kitchen.phase=="unload":
+    if server.clip=="unload" and server.held and (kitchen.phase=="unload" or (work.owner==Work.BACK and not work.started)):
+        return
+    if server.clip=="wash_store" and server.wash_bowl>=0 and kitchen.phase in ["reach_clean","lift"]:
         return
     var event := server.step(dt)
     var t := server.table
     match event:
+        "wash_pickup":
+            server.wash_bowl=work.pickup(grid,Work.FRONT)
+        "washed":
+            residue[server.wash_bowl]=-1
+        "wash_put":
+            work.deliver(grid,Work.FRONT,server.wash_bowl)
+            server.wash_bowl=-1
         "refill_taking":
             assert(t.seated and t.portion==0 and t.state=="refill_claimed" and server.can_operate("record"))
             _state(t,"refill_taking")
@@ -580,6 +620,10 @@ func _notification(what:int) -> void:
         queue_redraw()
 
 func _unhandled_input(event:InputEvent) -> void:
+    if work.input(event,make_canvas_position_local(event.position) if event is InputEventMouseButton else Vector2.ZERO):
+        work.update_status(self)
+        queue_redraw()
+        return
     if event is InputEventMouseMotion:
         rack_labels.pointer=make_canvas_position_local(event.position).floor()
         if paused:
@@ -653,6 +697,8 @@ func dish_locations() -> Dictionary:
         places[kitchen.dish]=kitchen.tray_point(sprites)
     if carried_set>=0:
         places[carried_set]=_return_bowl() if server.clip=="unload" else _grip()
+    if server.wash_bowl>=0:
+        places[server.wash_bowl]=_wash_point()
     for table in tables:
         if table.dish_id>=0:
             places[table.dish_id]=table.plate
@@ -1094,7 +1140,38 @@ func _eyes_visible() -> bool:
 func _above_rim() -> bool:
     return server.held and server.walking and not server.behind and server.pos.distance_to(server.table.pos)<52
 
+func _wash_point() -> Vector2:
+    var grip:=_grip()
+    # Use continuous reach time. A high stack adds eight pixels of lift,
+    # so inferring height from a skipped wrist cel makes the bowl jump.
+    var lift:=server.elapsed if server.clip=="wash_store" else 0.88-server.elapsed
+    var reach:=smoothstep(0.06,0.49,lift)
+    var start:=server.pos+Vector2(18,-22)
+    match server.clip:
+        "wash_take":return start.lerp(kitchen.used_point(kitchen.used.size()),reach).round()
+        "wash_store":return start.lerp(kitchen.stack_point(kitchen.clean.size()),reach).round()
+        "dip","drain":return grip.lerp(Chef.TUB,smoothstep(4,10,server.frame)).round()
+        "scrub":return Chef.TUB+Vector2(server.frame-10,0)
+    return grip
+
+func _draw_washer() -> void:
+    var behind:=server.walking and server.angle==2
+    if behind and server.wash_bowl>=0:
+        _empty(server.wash_bowl,_wash_point())
+    _sprite(server.pose,server.pos,server.flip)
+    if not behind and server.wash_bowl>=0:
+        _empty(server.wash_bowl,_wash_point())
+    if server.clip in ["dip","scrub","drain"]:
+        _sprite("washLip",Chef.TUB)
+        if server.clip=="scrub":
+            _sprite("suds"+str(floori(server.elapsed*12)%12),Chef.TUB)
+    if server.clip in Service.WASH_AT:
+        _sprite(server.pose+"_arm",server.pos)
+
 func _server() -> void:
+    if server.job=="wash":
+        _draw_washer()
+        return
     var far_side := server.behind
     if far_side:
         _held_dish()
@@ -1189,6 +1266,7 @@ func _draw() -> void:
         _draw_map_grid()
     _draw_stock()
     rack_labels.draw_notice(self)
+    work.draw(self,self)
 
 func _draw_stock() -> void:
     # The label belongs to the stationary housing, not the moving lift.

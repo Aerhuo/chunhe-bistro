@@ -85,6 +85,7 @@ func _protect_routes() -> void:
     # Keep the exact approach, service bends and door clear, including
     # walks that chain straight from one order to the next.
     var docks:=[PASS,DROP,SHELF]
+    _protect(Grid.HANDOFF,DROP)
     for t in tables:
         docks.append(Grid.ground_center(t.service))
         for i in range(1,t.aisle.size()):
@@ -158,7 +159,7 @@ func decorate_variant() -> void:
         decor.remove("left"),
         decor.place("window","sideboard",Vector2i(0,2)),
         decor.place("fruit","orange",Vector2i(0,5)),
-        decor.place("basket","planter",Vector2i(0,1)),
+        decor.place("basket","planter",Vector2i(7,3)),
         decor.place("right","bamboo",Vector2i(7,-2)),
         decor.set_top("window",0,""),decor.set_top("window",1,""),
         decor.set_top("window",2,""),decor.set_top("window",0,"sideboardDishes"),

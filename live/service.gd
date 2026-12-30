@@ -6,6 +6,10 @@ const LOADED_SPEED := Plan.LOADED_SPEED
 const STRIDE := 20
 const TRANSFER := 26
 const SWITCH := 14
+const WASH_SINK:=Plan.Grid.HANDOFF
+const WASH_CLEAN:=WASH_SINK+Vector2.RIGHT*Plan.Grid.SIDE*Plan.Grid.Slot.CLEAN
+const WASH_AT:={"wash_take":Plan.Grid.Slot.USED,"dip":Plan.Grid.Slot.SINK,"scrub":Plan.Grid.Slot.SINK,"drain":Plan.Grid.Slot.SINK,"wash_store":Plan.Grid.Slot.CLEAN}
+var wash_bowl:=-1
 var job := ""
 var table: Dictionary = {}
 var actions := []
@@ -30,6 +34,17 @@ var behind: bool:
     get: return walking and angle<=1
 var pose: String:
     get:
+        if job=="wash":
+            if walking and wash_bowl>=0:
+                if angle==2:
+                    var edge:=minf(elapsed,actions[0].duration-elapsed)
+                    if edge<0.16:
+                        return "s0_tuck%d_%d" % [clampi(floori(edge*25),0,3),frame]
+                return "s0_bowl%d_%d" % [angle,frame]
+            if clip in ["cup","extend"]:
+                return "s0_cup_"+str(frame)
+            if clip in WASH_AT:
+                return "s0_counterServe_"+str(frame)
         if clip=="listen":
             return "s0_wait_10"
         if clip in ["retract","stow"]:
@@ -74,7 +89,24 @@ func _stride(route:Array,loaded:bool,returning:bool) -> void:
 
 func can_chain() -> bool:
     # Only the optional empty walk remains. Never cancel a handoff.
-    return not has_tray and not held and actions.size()==1 and actions[0].has("origin") and actions[0].to==Plan.WAIT and ground==actions[0].get("start")
+    return job!="wash" and not has_tray and not held and actions.size()==1 and actions[0].has("origin") and actions[0].to==Plan.WAIT and ground==actions[0].get("start")
+
+func start_wash(rate:float) -> void:
+    assert(job.is_empty() and ground==Plan.WAIT and not held and not has_tray)
+    job="wash"
+    table={"id":-1}
+    elapsed=0.0
+    _act("wash_take",26,false,true,0.88)
+    _act("cup",6,false,true,0.24)
+    _stride([Plan.DROP,WASH_SINK],true,false)
+    _act("extend",6,false,false,0.24)
+    _act("dip",11,false,false,0.44)
+    _act("scrub",12,false,false,1.2/rate)
+    _act("drain",11,false,true,0.44)
+    _stride([WASH_SINK,WASH_CLEAN],true,false)
+    _act("wash_store",26,false,false,0.88)
+    _stride([WASH_CLEAN,Plan.WAIT],false,false)
+    _sample()
 
 func start(t:Dictionary, task:String, aisle_busy:=false) -> void:
     if can_chain():
@@ -198,8 +230,14 @@ func _sample() -> void:
         frame=(int(delta.x+delta.y)+6)%STRIDE
     else:
         var keys:Array=[]
+        if clip=="scrub":
+            frame=[9,10,11,10,9,8][floori(u*18)%6]
+            return
         if clip in ["counterServe","tableServe","stow"]:
             keys=HANDOFF_KEYS
+        elif clip in ["wash_take","wash_store"]:
+            # Keep every contact cel, compress only empty-hand recovery.
+            keys=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,21,23,25]
         elif clip=="give":
             keys=GIVE_KEYS
         elif clip=="unload":
@@ -213,6 +251,8 @@ func _sample() -> void:
 func can_operate(name:String) -> bool:
     # Recheck before the grip or ownership flags change, including the
     # first frame after a walk and the last frame of a handoff.
+    if name in WASH_AT:
+        return Plan.Grid.can_use_slot(ground,WASH_AT[name])
     match name:
         "counterServe":return ground.is_equal_approx(Plan.PASS) and Plan.Grid.can_use_slot(ground,Plan.Grid.Slot.PASS)
         "unload","retract":return ground.is_equal_approx(Plan.DROP) and Plan.Grid.can_use_slot(ground,Plan.Grid.Slot.USED)
@@ -237,6 +277,12 @@ func step(dt:float) -> String:
         elapsed-=previous.duration
         if previous.has("to"):
             ground=previous.to
+        if previous.clip=="scrub":
+            event="washed"
+        if previous.clip=="wash_take" and wash_bowl<0:
+            event="wash_pickup"
+        if previous.clip=="wash_store" and wash_bowl>=0:
+            event="wash_put"
         if previous.clip=="record":
             # Commit while still centred at the table, before sampling
             # even a fraction of the first step of the return walk.
@@ -260,6 +306,10 @@ func step(dt:float) -> String:
     if not can_operate(actions.front().clip):
         return event
     _sample()
+    if clip=="wash_take" and frame<=13 and wash_bowl<0:
+        return "wash_pickup"
+    if clip=="wash_store" and frame>=14 and wash_bowl>=0:
+        return "wash_put"
     if clip=="give" and table.state=="claimed":
         return "present"
     if clip=="give" and frame>=11 and table.state=="receiving":

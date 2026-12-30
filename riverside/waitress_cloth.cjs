@@ -120,6 +120,9 @@ const lidAnchor=[20,11]
 const serving=layer()
 carry(serving)
 const tray=serving.crop(23,21,28,15)
+const bareHands=layer()
+carry(bareHands,false)
+const cradle=bareHands.crop(23,21,28,15)
 const shoulder=`
 ....kk
 ...kOOkk
@@ -206,8 +209,8 @@ const carryCycle=[
  'back','back','drop','drop','drop','settle','settle','rest','rest','rest',
  'rest','settle','settle','settle','rest','rest','tuck','tuck','rest','rest'
 ]
-function balance(d,t){
- d.blit(tray,23,21)
+function balance(d,t,bowlOnly=false){
+ d.blit(bowlOnly?cradle:tray,23,21)
  d.p(29,24,ink.u)
  paint(d,11,20,shoulder)
  paint(d,11,24,sleeves[carryCycle[t]])
@@ -219,7 +222,7 @@ function animate(sprite,t,loaded,blink,{arm,backSleeve,s,X,Y,hem=t}){
  if(!loaded)backSleeve(body,4-Math.round(s/2))
  paint(body,12,15,blouse)
  body.blit(costume(hem),0,0)
- if(loaded)balance(body,t)
+ if(loaded)balance(body,t,loaded==='bowl')
  else arm(body,s,t)
  body.blit(head(0,t),0,0)
  if(blink)body.blit(eyelids.crop(blink==='half'?0:9,0,9,3),...lidAnchor)

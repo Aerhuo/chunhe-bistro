@@ -120,9 +120,9 @@ func remove(id:String) -> bool:
 
 func furnish() -> void:
     var placed:=[
-        set_cabinet("window",Vector2i(0,2),0,true),
+        set_cabinet("window",Vector2i(0,3),0,true),
         set_top("window",0,"flowers"), set_top("window",1,"cat"), set_top("window",2,"sideboardDishes"),
-        place("left","bamboo",Vector2i(0,4)), place("fruit","orange",Vector2i(0,6)),
+        place("left","bamboo",Vector2i(0,5)), place("fruit","orange",Vector2i(0,6)),
         place("right","bamboo",Vector2i(7,-1)),
         mount("spices","spiceRack",Vector2i(0,-2),"rear"),
         mount("order","bell",Vector2i(5,-2),"rear"),

@@ -228,7 +228,7 @@ function serve(n,high){
 }
 // Gather the tray against the apron before a change of facing. The tray
 // centre crosses the body while the feet retain their current step phase.
-function gather(t,k){
+function gather(t,k,bowlOnly=false){
  // The extended pose is shared with the carry cycle, including its folds.
  if(k===6){
    if(t<0)return stand(true)
@@ -251,7 +251,7 @@ function gather(t,k){
  image.blit(head(0,t<0?10:t),29,12)
  const far=[52,54,56,57,58,59][k]
  if(k>=3)paint(image,far-3,gy-5,'rvvk\nrvvvk\nuvvvvk\n.kuvvvk\n..kyyyk')
- putTray(image,mid,gy)
+ if(!bowlOnly)putTray(image,mid,gy)
  if(k<4)paint(image,far,gy+3,'xxxxxx\nxfsssx\n.xttx\n..xx')
  if(k===4)paint(image,far,gy+3,'xxxxx\nxtssx\n.xxx')
  if(k===5)paint(image,far,gy+3,'xxxx\n.xtx')

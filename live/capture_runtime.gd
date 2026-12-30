@@ -45,6 +45,17 @@ func _capture() -> void:
         _fail("Cannot load %s: %s" % [main_path, error_string(status)])
         return
     await scene_changed
+    # Advance the ordinary shift to the first return, without seeding bowls.
+    if "--capture-wash" in OS.get_cmdline_args():
+        for i in 25*120:
+            if current_scene.server.clip=="unload":
+                break
+            current_scene._process(0.04)
+        if current_scene.server.clip!="unload":
+            _fail("No dish returned during the first two minutes")
+            return
+        current_scene.bell_player.stop()
+        current_scene.table_player.stop()
     # Start with the near diner finishing the last bite. All movement,
     # billing, clearing and subsequent visits use the ordinary lunch shift.
     if "--exit-demo" in OS.get_cmdline_args():
@@ -133,6 +144,8 @@ func _capture() -> void:
         fixtures.store_line("%d,%d,%d,%d,%d,%d,%d,%d" % [index,cook.clean.size(),cook.used.size(),current_scene.trays.size(),cook.grid.stroke(grid.Slot.CLEAN),cook.grid.stroke(grid.Slot.USED),cook.grid.stroke(grid.Slot.TRAYS),current_scene.bell_count])
         if cook.WORK_AT.has(cook.phase):
             _reach(reach,index,"chef",cook.phase,cook.ground,Vector2i(cook.WORK_AT[cook.phase],0))
+        if actor.clip in actor.WASH_AT:
+            _reach(reach,index,"server",actor.clip,actor.ground,Vector2i(actor.WASH_AT[actor.clip],0))
         if actor.job!="" and actor.clip in ["counterServe","unload","retract","stow","tableServe","record","give","listen"]:
             var target:Vector2i=actor.table.cell
             if actor.clip not in ["tableServe","record","give","listen"]:

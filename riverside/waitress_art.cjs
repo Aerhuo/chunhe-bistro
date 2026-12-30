@@ -41,7 +41,7 @@ const lacquer=board()
 function putTray(d,x,y){
  d.blit(lacquer,x-trayFoot[0],y-trayFoot[1])
 }
-function carry(d){
+function carry(d,withTray=true){
  paint(d,25,21,`
 .rk
 .ork
@@ -54,7 +54,7 @@ function carry(d){
 ...kkkkkkkkk
 `)
  // Both hands and the lacquer tray belong to the pose. Food is an interchangeable sprite.
- putTray(d,37,28)
+ if(withTray)putTray(d,37,28)
  paint(d,11,20,`
 ....kk
 ...kOOkk

@@ -153,6 +153,19 @@ for(let k=0;k<6;k++){
   for(let shape=1;shape<=3;shape++)add('speak_'+shape,diner.speak(k%3,shape))
   add('rear_nod',guestWalk.sitBack(k%3,6,{nod:1}))
 }
+// Bare bowl, no baked tray. The same grip carries clean or soiled crockery.
+for(let k=0;k<6;k++){
+  const q=require('../riverside/handoff.cjs').gather(-1,k,true)
+  register('s0_cup_'+k,q.image,48,62,q.grip)
+}
+for(let n=0;n<20;n++){
+  const front=px(96,72)
+  front.blit(require('../riverside/waitress_base.cjs').make(n,'bowl').sprite,27,9)
+  register('s0_bowl6_'+n,front,48,62,[15,-21])
+  const rear=require('../riverside/waitress_rear.cjs').rear(n,true,3,4)
+  rear.image.pic(60,40,'..xxx/xssfx/xtssx/.xxx.',{x:'a64e48',s:'ffac7c',t:'d9795c',f:'ffd19d'})
+  register('s0_bowl2_'+n,rear.image,48,62,[14,-22])
+}
 const W=2048,meta={},unique=[...used.values()]
 let x=0,y=0,row=0
 for(const [name,v] of Object.entries(images)){
@@ -166,7 +179,7 @@ const atlas=px(W,y+row)
 for(const s of unique)atlas.blit(s,s._slot.x,s._slot.y)
 meta._meta={
   schema:'spring-bistro-art',
-  version:29, mapGrid,
+  version:30, mapGrid,
   chairPull:guestWalk.drawIn,
   chairStance:guestWalk.stance,
   tableBell:require('../riverside/table_bell.cjs').socket,
