@@ -48,6 +48,9 @@ var next_blink := 2.24
 var blink_start := -1.0
 var blink_index := 0
 var cash := 0
+var served_count:=0
+var speed:=1
+var bells_enabled:=true
 var paused := false
 var on_bridge := -1
 var departures:Array = []
@@ -76,7 +79,7 @@ func _ready() -> void:
             work.staff[Work.BACK].jobs.wash=Work.OFF
             work.staff[Work.FRONT].jobs.wash=Work.NORMAL
         if option=="--work-panel":
-            work.opened=true
+            panel.page=panel.STAFF
         if option.begins_with("--stock-labels="):
             var selection:=option.trim_prefix("--stock-labels=").to_upper()
             if Labels.Mode.has(selection):
@@ -171,14 +174,14 @@ func _call_server(table_id:int) -> void:
     t.called_at=sim_time
     table_calls+=1
     # Headless shift tests advance minutes in a single engine tick.
-    if DisplayServer.get_name()!="headless":
+    if bells_enabled and DisplayServer.get_name()!="headless":
         table_player.play()
 
 func _ring(_table_id:int) -> void:
     if pass_bell:
         bell_start=sim_time
         bell_count+=1
-        if DisplayServer.get_name()!="headless":
+        if bells_enabled and DisplayServer.get_name()!="headless":
             bell_player.play()
 
 func _state(t:Dictionary,state:String) -> void:
@@ -195,12 +198,20 @@ func _move_guest(t:Dictionary,point:Vector2) -> void:
     t.walk=point
 
 func _process(delta:float) -> void:
+    if panel.page>=0:
+        return
     if rack_labels.notice_left>0:
         rack_labels.notice_left=maxf(0,rack_labels.notice_left-delta)
         if paused and rack_labels.notice_left==0:
             queue_redraw()
     if paused:
         return
+    # Repeat normal ticks so pickup and drop frames are still evaluated at speed.
+    for step in speed:
+        _tick(delta)
+    queue_redraw()
+
+func _tick(delta:float) -> void:
     sim_time+=delta
     _advance_walkers(delta)
     for t in tables:
@@ -222,7 +233,6 @@ func _process(delta:float) -> void:
         blink_start=sim_time
         next_blink=sim_time+[3.68,4.28,2.84,3.56,4.16][blink_index%5]
         blink_index+=1
-    queue_redraw()
 
 func _advance_walkers(delta:float) -> void:
     for g in departures:
@@ -471,6 +481,7 @@ func _service(dt:float) -> void:
             t.portion=2
             _state(t,"placed")
         "served":
+            served_count+=1
             _state(t,"eat")
         "lift":
             assert(t.portion==0 and t.tray_id>=0 and t.dish_id>=0)
@@ -630,7 +641,10 @@ func _notification(what:int) -> void:
 
 func _unhandled_input(event:InputEvent) -> void:
     if panel.handle(event):
+        if event is InputEventMouseMotion:
+            return
         work.update_status(self)
+        rack_labels.pointer=Vector2.INF
         queue_redraw()
         return
     if event is InputEventMouseMotion:
@@ -645,6 +659,7 @@ func _unhandled_input(event:InputEvent) -> void:
         queue_redraw()
     if event.is_action_pressed("ui_accept"):
         paused=not paused
+        queue_redraw()
 
 
 func _sprite(key:String,anchor:=Vector2.ZERO,mirror:=false,cutoff:=0) -> void:
@@ -1277,6 +1292,8 @@ func _draw() -> void:
     _mounts(true)
     _layer("front")
     _sprite("nearTrees")
+    if panel.clean_view:
+        return
     if grid_review:
         _draw_map_grid()
     _draw_stock()

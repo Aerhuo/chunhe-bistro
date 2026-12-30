@@ -34,12 +34,15 @@ func _run() -> void:
     r.paused=true
     var before:float=r.sim_time
     r._unhandled_input(key)
-    assert(r.work.opened)
+    assert(r.panel.page==r.panel.STAFF)
     key.keycode=KEY_2
     r._unhandled_input(key)
     assert(r.work.priority(1)==1)
     r._process(0.04)
     assert(r.sim_time==before and r.work.owner==-1)
+    key.keycode=KEY_ESCAPE
+    r._unhandled_input(key)
+    assert(r.panel.page==-1)
     r.paused=false
     r.layout.cells[Vector2i(1,1)]="plant"
     r._process(0.04)
@@ -65,19 +68,21 @@ func _run() -> void:
     assert(r.get_global_transform()*Vector2(256,168)==Vector2(768,432))
     r.paused=true
     before=r.sim_time
+    click.position=r.panel.dock_rect(r.panel.STAFF).get_center()
+    r._unhandled_input(click)
     click.position=Vector2(391,222)
     r._unhandled_input(click)
     assert(r.work.priority(0)==0)
-    click.position=Vector2(1400,600)
+    click.position=r.panel.priority_rect(0,1).get_center()
     r._unhandled_input(click)
     assert(r.work.priority(0)==1)
-    click.position=Vector2(1460,526)
+    click.position=r.panel.close_rect().get_center()
     r._unhandled_input(click)
-    assert(not r.work.opened)
-    click.position=Vector2(1440,55)
+    assert(r.panel.page==-1)
+    click.position=r.panel.dock_rect(r.panel.STAFF).get_center()
     r._unhandled_input(click)
-    assert(r.work.opened)
-    click.position=Vector2(1180,712)
+    assert(r.panel.page==r.panel.STAFF)
+    click.position=r.panel.priority_rect(1,1).get_center()
     r._unhandled_input(click)
     r._process(0.04)
     assert(r.work.priority(1)==1 and r.sim_time==before)

@@ -1,151 +1,349 @@
-extends Node2D
+extends "res://bistro_skin.gd"
 
-# Screen-space artwork. The room uses two screen pixels per texel, while
-# text and hit areas here use the full 1536 x 864 design resolution.
-const ORIGIN:=Vector2(1112,488)
-const CLOSE:=Rect2(ORIGIN+Vector2(324,12),Vector2(58,42))
+const Ledger=preload("res://ledger.gd")
+enum { SALES, STAFF, STOCK, OPTIONS }
+const NAMES:=["营业","分工","餐具","设置"]
+const SYMBOLS:=["ledger","staff","stock","settings"]
 const PORTRAITS:={"chef":["chefIdle0",22,30],"s0":["s0_wait_10",0,29]}
-const INK:="422437"
-const PAPER:="ffedbf"
-const IVORY:="fff5d4"
-const PIGMENTS:=[["866859","b49779","ddc29b"],["9e3029","da502e","ff9453"],["175551","22806d","68c28d"],["88532d","bb712f","f6ad4b"]]
-var pointer:=Vector2.INF
-var regular:=SystemFont.new()
-var bold:=SystemFont.new()
-@onready var room=get_parent()
-@onready var work=room.work
+const LEVEL_X:=[874,556,662,768]
+const ROWS:=5
+const TILL:=Rect2(24,20,510,90)
+const CLOCK:=Rect2(1084,20,424,90)
+var page:=-1
+var first_row:=0
+var clean_view:=false
 
-func _ready() -> void:
-    for font in [regular,bold]:
-        font.font_names=PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","PingFang SC"])
-        font.subpixel_positioning=TextServer.SUBPIXEL_POSITIONING_DISABLED
-    bold.font_weight=700
+func tab_rect(i:int) -> Rect2:
+    return Rect2(360+i*204,74,194,76)
 
-func _button() -> Rect2:
-    var width:=184 if work.reason.is_empty() else 312
-    return Rect2(1508-width,24,width,70)
+func dock_rect(i:int) -> Rect2:
+    return Rect2(922+i*142,764,140,66)
 
-func _row(i:int) -> Rect2:
-    return Rect2(ORIGIN+Vector2(16,74+i*100),Vector2(364,94))
+func close_rect() -> Rect2:
+    return Rect2(1264,80,156,58)
+
+func priority_rect(row:int,level:int) -> Rect2:
+    return Rect2(LEVEL_X[level],308+row*84,96,52)
+
+func speed_rect(i:int) -> Rect2:
+    return Rect2(1236+i*64,36,60,54)
+
+func _choice(row:int,col:int) -> Rect2:
+    return Rect2(828+col*186,282+row*112,168,58)
+
+func _show(target:int) -> void:
+    page=target
+    if page>=0:
+        clean_view=false
+        room.rack_labels.notice_left=0
+        first_row=clampi(first_row,0,maxi(0,work.staff.size()-ROWS))
+    queue_redraw()
+
+func _key_input(code:Key) -> bool:
+    if code==KEY_W:
+        _show(-1 if page==STAFF else STAFF)
+        return true
+    if code==KEY_ESCAPE:
+        _show(-1 if page>=0 or clean_view else OPTIONS)
+        clean_view=false
+        return true
+    if page<0:
+        if code==KEY_H:
+            clean_view=not clean_view
+            return true
+        return false
+    if page==STAFF and code in [KEY_1,KEY_2]:
+        var i:=first_row+int(code==KEY_2)
+        if i<work.staff.size():
+            work.cycle(i)
+    if page==STAFF and code in [KEY_PAGEUP,KEY_PAGEDOWN,KEY_UP,KEY_DOWN]:
+        _scroll({KEY_PAGEUP:-ROWS,KEY_PAGEDOWN:ROWS,KEY_UP:-1,KEY_DOWN:1}[code])
+    return true
+
+func _scroll(delta:int) -> void:
+    first_row=clampi(first_row+delta,0,maxi(work.staff.size()-ROWS,0))
+
+func _main_click(p:Vector2) -> bool:
+    if clean_view:
+        return false
+    if TILL.has_point(p):
+        _show(SALES)
+        return true
+    for i in 4:
+        if dock_rect(i).has_point(p):
+            _show(i)
+            return true
+        if speed_rect(i).has_point(p):
+            if i==0:
+                room.paused=not room.paused
+            else:
+                room.paused=false
+                room.speed=i
+            return true
+    if not work.reason.is_empty() and Rect2(1116,684,392,62).has_point(p):
+        _show(STAFF)
+        return true
+    return false
+
+func _menu_click(p:Vector2) -> void:
+    if close_rect().has_point(p):
+        _show(-1)
+        return
+    for i in 4:
+        if tab_rect(i).has_point(p):
+            _show(i)
+            return
+    match page:
+        STAFF:
+            for row in mini(ROWS,work.staff.size()-first_row):
+                for level in 4:
+                    if priority_rect(row,level).has_point(p):
+                        work.staff[first_row+row].jobs.wash=level
+                        return
+            if work.staff.size()>ROWS:
+                if Rect2(118,732,112,50).has_point(p):
+                    _scroll(-ROWS)
+                elif Rect2(246,732,112,50).has_point(p):
+                    _scroll(ROWS)
+        STOCK:
+            for i in 3:
+                if _choice(3,i).has_point(p):
+                    room.rack_labels.mode=i
+        OPTIONS:
+            for i in 3:
+                if _choice(0,i).has_point(p):
+                    room.rack_labels.mode=i
+                if _choice(3,i).has_point(p):
+                    room.speed=i+1
+            for i in 2:
+                if _choice(1,i).has_point(p):
+                    room.grid_review=i==1
+                if _choice(2,i).has_point(p):
+                    room.bells_enabled=i==1
 
 func handle(event:InputEvent) -> bool:
     if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_W or (work.opened and event.keycode==KEY_ESCAPE):
-            work.opened=not work.opened
-            return true
-        if work.opened and event.keycode in [KEY_1,KEY_2]:
-            work.cycle(0 if event.keycode==KEY_1 else 1)
-            return true
+        return _key_input(event.keycode)
     if event is InputEventMouseMotion:
         pointer=event.position
         queue_redraw()
-    if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-        if (CLOSE if work.opened else _button()).has_point(event.position):
-            work.opened=not work.opened
-            return true
-        if work.opened:
-            for i in 2:
-                if _row(i).has_point(event.position):
-                    work.cycle(i)
-                    return true
-    return false
+    if event is InputEventMouseButton and event.pressed:
+        if page<0:
+            return event.button_index==MOUSE_BUTTON_LEFT and _main_click(event.position)
+        match event.button_index:
+            MOUSE_BUTTON_LEFT: _menu_click(event.position)
+            MOUSE_BUTTON_RIGHT: _show(-1)
+            MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
+                if page==STAFF:
+                    _scroll(1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1)
+        return true
+    return page>=0
 
-func _box(x:int,y:int,w:int,h:int,color:String) -> void:
-    draw_rect(Rect2(x,y,w,h),Color(color))
-
-func _tile(x:int,y:int,w:int,h:int,color:String,r:=4) -> void:
-    _box(x+r,y,w-2*r,h,color)
-    _box(x,y+r,w,h-2*r,color)
-    if r>2:
-        _box(x+2,y+2,w-4,h-4,color)
-
-func _text(x:int,y:int,s:String,size:int,c:String,strong:=false) -> void:
-    draw_string(bold if strong else regular,Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color(c))
-
-func _wood(width:int,height:int) -> void:
-    _tile(4,6,width,height,"30243a",8)
-    _tile(0,0,width,height,INK,8)
-    _tile(4,4,width-8,height-8,"93432c",6)
-    _tile(4,4,width-8,height-16,"dc7840",6)
-    _tile(6,4,width-12,6,"ffd17a",2)
-    for x in [6,width-12]:
-        for y in range(16,height-16,34):
-            _box(x,y,2,12,"b05432")
-            _box(x+2,y+8,2,10,"f59d51")
-    _tile(12,10,width-24,height-24,"652c28")
-    _tile(14,12,width-28,42,"bf3929")
-    _box(18,12,width-36,4,"ff7840")
-    _box(16,48,width-32,4,"98252a")
-
-# Celadon bowl, water and soap bubbles, drawn on the same 2 px grid as the room.
-func _bowl(x:int,y:int) -> void:
-    for b in [[10,2,8],[24,0,6],[32,8,4]]:
-        _tile(x+b[0],y+b[1],b[2],b[2],"fffadb",2)
-        _box(x+b[0]+2,y+b[1]+2,2,2,"75cdcd")
-    _tile(x+12,y+30,20,8,INK,2)
-    _box(x+16,y+32,12,4,"fff2ac")
-    for a in [[0,14,44,10,INK],[4,20,36,8,INK],[8,26,28,6,INK],[6,20,32,6,"81b8b5"],[10,24,24,6,"add8bf"],[10,22,18,4,IVORY],[14,26,12,4,IVORY],[2,14,40,6,IVORY],[6,12,32,4,IVORY],[8,14,28,4,"288482"],[10,16,20,2,"88e4cf"]]:
-        _box(x+a[0],y+a[1],a[2],a[3],a[4])
-
-func _portrait(i:int,y:int) -> void:
-    _tile(24,y,78,78,"894830",6)
-    _tile(26,y+2,74,74,"f4ac50",4)
-    _tile(28,y+4,70,70,"ffe5a0",4)
-    _tile(30,y+6,66,66,"e7ad67" if i==0 else "87c8a0",4)
-    var portrait:Array=PORTRAITS[work.staff[i].look]
-    var a:Dictionary=room.sprites[portrait[0]]
-    var src:=Rect2(a.x+portrait[1],a.y,portrait[2],32)
-    draw_texture_rect_region(room.atlas,Rect2(Vector2(64-src.size.x,y+8),src.size*2),src)
-
-func _staff(i:int) -> void:
-    var y:=82+100*i
-    var hot:=_row(i).has_point(pointer)
-    if hot:
-        _box(16,y-8,364,94,"ffdb90")
-    _portrait(i,y)
-    _text(116,y+32,work.staff[i].name,26,INK,true)
-    _text(116,y+64,"已洗 %d 只" % work.finished[i],20,"79452e")
-    var level:int=work.priority(i)
-    var p:Array=PIGMENTS[level]
-    _tile(236,y+10,132,60,INK,6)
-    _tile(240,y+14,124,52,p[0])
-    _tile(240,y+14,124,46,p[1])
-    _box(244,y+14,116,4,IVORY if hot else p[2])
-    _tile(248,y+22,26,30,p[0],2)
-    _text(255,y+45,str(i+1),19,IVORY,true)
-    _text(282,y+45,work.LEVELS[level],23,IVORY if level else INK,true)
-    for j in 5:
-        _box(340+2*j,y+28+j*2,6,4,IVORY if level else INK)
-        _box(340+2*j,y+44-j*2,6,4,IVORY if level else INK)
+func _hud() -> void:
+    if clean_view:
+        return
+    var stats:=Ledger.summary(room)
+    _wood(TILL)
+    _icon("store",46,38)
+    _text(104,73,"春和小馆",26,IVORY,true)
+    _box(226,40,2,46,"4c8272")
+    _icon("coin",238,40)
+    _text(294,73,str(stats.cash),26 if stats.cash<10000 else 20,GOLD,true)
+    _icon("chair",380,40)
+    _text(436,73,"%d/%d"%[stats.seated,stats.seats],25,IVORY,true)
+    _wood(CLOCK)
+    var seconds:=int(room.sim_time)
+    _text(1112,73,"%02d:%02d"%[seconds/60,seconds%60],25 if seconds<6000 else 21,IVORY,true)
+    for i in 4:
+        var r:=speed_rect(i)
+        var selected:bool=room.paused if i==0 else (not room.paused and room.speed==i)
+        _key(r,"" if not i else "%d×"%i,selected,RED,21)
+        if not i:
+            if room.paused:
+                for n in 5:
+                    _box(1258+n*4,48+n*2,4,26-4*n,IVORY)
+            else:
+                _box(1256,50,6,22,INK)
+                _box(1270,50,6,22,INK)
+    _wood(Rect2(906,748,602,100),RED)
+    for i in 4:
+        var r:=dock_rect(i)
+        var x:=int(r.position.x)
+        var hot:=r.has_point(pointer)
+        _tile(x,764,140,64,"812a2b")
+        _tile(x,764,140,58,"ffdc8c" if hot else "bf412c")
+        _box(x+4,764,132,2,IVORY if hot else "f7773c")
+        _icon(SYMBOLS[i],x+12,770)
+        _text(x+70,802,NAMES[i],24,INK if hot else IVORY,true)
+    if not work.reason.is_empty():
+        _tile(1116,684,392,62,INK)
+        _tile(1120,688,384,54,RED)
+        _icon("bell",1130,690)
+        _text(1192,724,work.reason,24,IVORY,true)
+        _chevron(1470,704,true,GOLD)
+    room.rack_labels.draw_notice(self)
 
 func _draw() -> void:
-    room.rack_labels.draw_notice(self)
-    if not work.opened:
-        var rect:=_button()
-        var w:=int(rect.size.x)
-        draw_set_transform(rect.position)
-        _wood(w,70)
-        _bowl(20,14)
-        _text(72,42,"分工" if work.reason.is_empty() else work.reason,22,IVORY,true)
-        _tile(w-58,18,38,32,"ffde93" if rect.has_point(pointer) else "7e2627")
-        _text(w-49,41,"W",20,INK if rect.has_point(pointer) else PAPER,true)
+    if page<0:
+        _hud()
         return
-    draw_set_transform(ORIGIN)
-    _wood(396,348)
-    _box(14,54,368,226,"bf7446")
-    _box(16,58,364,222,PAPER)
-    _box(16,58,364,6,"eabe82")
-    _bowl(26,12)
-    _text(84,44,"洗碗分工",26,IVORY,true)
-    _tile(328,18,48,30,"ffce76" if CLOSE.has_point(pointer) else "81272b")
-    for i in 8:
-        _box(342+i*2,24+i*2,6,4,INK if CLOSE.has_point(pointer) else PAPER)
-        _box(356-i*2,24+i*2,6,4,INK if CLOSE.has_point(pointer) else PAPER)
-    for x in range(26,370,14):
-        _box(x,170,8,2,"cb9562")
-    for i in 2:
-        _staff(i)
-    _box(14,280,368,52,"173c40")
-    _box(16,284,364,44,"205655" if work.reason.is_empty() else "89372e")
-    _tile(30,300,12,12,"86dfad" if work.reason.is_empty() else "ffd468",4)
-    _text(54,313,work.status(room),20,IVORY)
+    draw_rect(Rect2(0,0,1536,864),Color("14212dc4"))
+    _wood(Rect2(64,46,1408,766),"742e2b")
+    _box(80,60,1376,92,RED)
+    _box(80,60,1376,4,"e95933")
+    _icon("store",110,80)
+    _text(174,116,"春和小馆",31,IVORY,true)
+    _tile(80,152,1376,642,PAPER)
+    _box(80,152,1376,4,"ffcf7c")
+    for i in 4:
+        var r:=tab_rect(i)
+        var x:=int(r.position.x)
+        var active:=page==i
+        _tile(x,74,194,76,"6f2729",6)
+        _tile(x+4,78,186,72,PAPER if active else ("d66035" if r.has_point(pointer) else "8f2b2c"),6)
+        if active:
+            _box(x+4,94,186,62,PAPER)
+        _icon(SYMBOLS[i],x+24,90)
+        _text(x+88,124,NAMES[i],27,INK if active else IVORY,true)
+    _key(close_rect(),"返回小馆",false,JADE,23)
+    match page:
+        SALES: _sales()
+        STAFF: _staff()
+        STOCK: _stock()
+        OPTIONS: _options()
+
+func _portrait(i:int,y:int) -> void:
+    var look:String=work.staff[i].look
+    _tile(132,y,72,72,"914d30",6)
+    _tile(134,y+2,68,68,"f7c87b" if look=="chef" else "9ad3ab")
+    if not PORTRAITS.has(look):
+        _icon("staff",144,y+12)
+        return
+    var portrait:Array=PORTRAITS[look]
+    var a:Dictionary=room.sprites[portrait[0]]
+    var src:=Rect2(a.x+portrait[1],a.y,portrait[2],32)
+    draw_texture_rect_region(room.atlas,Rect2(Vector2(168-src.size.x,y+4),src.size*2),src)
+
+func _staff() -> void:
+    _heading(120,218,"员工分工")
+    var enabled:=0
+    for member in work.staff:
+        enabled+=int(member.jobs.wash>0)
+    _text(326,216,"%d 名员工"%work.staff.size(),22,SEPIA)
+    _tile(118,238,876,52,JADE)
+    for col in [[154,"员工"],[332,"洗碗速度"],[460,"已洗"],[560,"洗碗优先级"]]:
+        _text(col[0],272,col[1],22,IVORY,true)
+    var visible_count:=mini(ROWS,work.staff.size()-first_row)
+    for row in ROWS:
+        var y:=292+84*row
+        _line(y+82,118,994)
+        if row>=visible_count:
+            continue
+        if Rect2(118,y,876,82).has_point(pointer):
+            _box(118,y,876,82,"ffe0a0")
+        var index:=row+first_row
+        _portrait(index,y+6)
+        var employee:String=work.staff[index].name
+        _text(220,y+50,employee if employee.length()<=4 else employee.left(3)+"…",25,INK,true)
+        _text(340,y+50,"%d%%"%roundi(work.staff[index].speed.wash*100),23,JADE,true)
+        _text(466,y+50,"%d"%work.finished[index],23)
+        for level in 4:
+            var active:bool=work.priority(index)==level
+            _key(priority_rect(row,level),work.LEVELS[level],active,COLOURS[level],21)
+    if work.staff.size()>ROWS:
+        _key(Rect2(118,732,112,50),"上一页")
+        _key(Rect2(246,732,112,50),"下一页")
+        _text(384,764,"%d – %d / %d"%[first_row+1,first_row+visible_count,work.staff.size()],21,SEPIA)
+    else:
+        _text(120,760,"点击档位调整优先级，按 1 或 2 可快速切换前两名员工的设置。",21,SEPIA)
+    _tile(1026,190,390,560,"bd7d49",8)
+    _tile(1030,194,382,552,"ffdf9c",6)
+    _tile(1042,206,358,86,"8a3b2b")
+    _icon("stock",1070,224)
+    _text(1140,258,"洗碗",27,IVORY,true)
+    _text(1260,258,"%d 人负责"%enabled,22,GOLD,true)
+    var legend:=["不领取洗碗任务","优先安排洗碗","缺净碗时提前洗","忙完手头的工作再洗"]
+    for i in 4:
+        var level:int=[1,2,3,0][i]
+        var y:=322+82*i
+        _tile(1056,y,80,44,COLOURS[level])
+        _center(Rect2(1056,y,80,44),work.LEVELS[level],20,IVORY)
+        _text(1154,y+30,legend[level],21,INK)
+    _line(650,1054,1388)
+    _text(1058,704,"无人负责洗碗" if enabled==0 else "已接的工作会先做完",22,RED if enabled==0 else SEPIA,true)
+
+func _sales() -> void:
+    _heading(120,218,"本次营业")
+    var s:=Ledger.summary(room)
+    var stats:=[["营业额",str(s.cash)+" 文"],["入座","%d / %d"%[s.seated,s.seats]],["已点单",str(s.orders)+" 份"],["已上菜",str(s.served)+" 份"],["待上菜",str(s.waiting)+" 份"]]
+    _tile(118,246,1298,108,JADE)
+    for i in stats.size():
+        var x:=118+260*i
+        if i:
+            _box(x,266,2,68,"518679")
+        _center(Rect2(x,256,256,32),stats[i][0],20,"b9e2be")
+        _center(Rect2(x,290,256,50),stats[i][1],28,GOLD if i==0 else IVORY)
+    _heading(120,416,"桌位")
+    _heading(1018,416,"今日菜单")
+    for col in [[142,"座位"],[290,"状态"],[464,"菜品"],[690,"已吃完"],[844,"已记账"]]:
+        _text(col[0],468,col[1],21,SEPIA,true)
+    var rows:=Ledger.tables(room)
+    for i in rows.size():
+        var y:=484+70*i
+        var row:Dictionary=rows[i]
+        _line(y,120,954)
+        _text(142,y+44,row.name,24,INK,true)
+        _text(290,y+44,row.status,23,JADE,true)
+        _text(464,y+44,row.dish,23)
+        _text(704,y+44,"%d 份"%row.servings,22)
+        _text(852,y+44,"%d 文"%row.bill,22)
+    for i in room.MENU.size():
+        var y:int=444+108*i
+        _tile(1018,y,398,96,"edbd7e")
+        _tile(1020,y+2,394,90,"ffdda0")
+        _art("food%d_2"%i,1080,y+46,4)
+        _text(1144,y+56,room.MENU[i].item,24,INK,true)
+        _text(1310,y+56,"%d 文"%room.MENU[i].price,22,RED,true)
+
+func _stock() -> void:
+    _heading(120,218,"餐具库存")
+    var rows:=Ledger.stocks(room)
+    var sprites:=["food0_0","leftovers0","trayDeck"]
+    for i in rows.size():
+        var row:Dictionary=rows[i]
+        var y:=246+112*i
+        var c:String=[JADE,"ab5a1c",RED][row.level]
+        _line(y)
+        _art(sprites[i],202,y+60,4)
+        _text(300,y+68,row.name,27,INK,true)
+        _text(484,y+68,"%d / %d"%[row.count,row.total],27,c,true)
+        var count:int=maxi(row.total,1)
+        var block:=floori(444.0/count)
+        for j in count:
+            _tile(636+j*block,y+42,block-6,34,"ba8057")
+            _tile(638+j*block,y+44,block-10,30,c if j<row.count else "f4ce8f")
+        _text(1180,y+68,row.hint,24,c,true)
+    _line(582)
+    _heading(120,660,"柜台数量显示")
+    _text(144,716,"智能模式只在余量不足或回收柜接近满载时提示。",21,SEPIA)
+    _choices(3,room.rack_labels.MODE_NAMES,room.rack_labels.mode)
+
+func _choices(row:int,names:Array,selected:int) -> void:
+    for i in names.size():
+        _key(_choice(row,i),names[i],selected==i)
+
+func _options() -> void:
+    _heading(120,218,"小馆设置")
+    var entries:=[
+        ["柜台数量","鼠标移到柜台上可查看数量。",room.rack_labels.MODE_NAMES,room.rack_labels.mode],
+        ["布局网格","显示地板、家具和操作位的占格。",["隐藏","显示"],int(room.grid_review)],
+        ["铃声","顾客呼叫和厨房出餐时响铃。",["关闭","开启"],int(room.bells_enabled)],
+        ["营业速度","返回小馆后按所选速度营业。",["1 倍","2 倍","3 倍"],room.speed-1]]
+    for i in entries.size():
+        var y:=254+i*112
+        _line(y)
+        _text(146,y+48,entries[i][0],26,INK,true)
+        _text(146,y+86,entries[i][1],21,SEPIA)
+        _choices(i,entries[i][2],entries[i][3])
+    _line(702)
+    _text(146,756,"空格  暂停或继续       W  员工分工       I  柜台数量       G  布局网格       H  隐藏或显示界面       Esc  返回",21,JADE,true)

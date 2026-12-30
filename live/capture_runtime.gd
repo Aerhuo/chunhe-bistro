@@ -48,6 +48,8 @@ func _capture() -> void:
     # Advance the ordinary shift to the first return, without seeding bowls.
     var show_scrub:="--capture-scrub" in OS.get_cmdline_args()
     if show_scrub or "--capture-wash" in OS.get_cmdline_args():
+        var saved_page:int=current_scene.panel.page
+        current_scene.panel.page=-1
         var clip:="scrub" if show_scrub else "unload"
         for i in 25*120:
             if current_scene.server.clip==clip:
@@ -58,6 +60,8 @@ func _capture() -> void:
             return
         current_scene.bell_player.stop()
         current_scene.table_player.stop()
+        current_scene.panel.page=saved_page
+        current_scene.queue_redraw()
     # Start with the near diner finishing the last bite. All movement,
     # billing, clearing and subsequent visits use the ordinary lunch shift.
     if "--exit-demo" in OS.get_cmdline_args():
@@ -130,15 +134,22 @@ func _capture() -> void:
         _fail("Cannot write dining trace")
         return
     dining.store_line("frame,table,group,state,visit,guest,seated,food,portion,bowl,tray,bill,servings,kitchen_target")
+    var tour:="--capture-management" in OS.get_cmdline_args()
+    var expected_time:=0.0
     for index in range(count):
+        if tour:
+            _menu_input(index)
         await RenderingServer.frame_post_draw
         if not is_instance_valid(current_scene):
             _fail("Main scene exited during capture")
             return
         if index == 0:
             start_time = current_scene.sim_time
-        elif absf(current_scene.sim_time - start_time - index / 25.0) > 0.001:
-            _fail("Check --fixed-fps 25 at frame %d %.6f vs %.6f" % [index,current_scene.sim_time, start_time + index/25.0])
+            expected_time=start_time
+        elif current_scene.panel.page<0 and not current_scene.paused:
+            expected_time+=current_scene.speed/25.0
+        if absf(current_scene.sim_time-expected_time)>0.001:
+            _fail("Check --fixed-fps 25 at frame %d %.6f vs %.6f" % [index,current_scene.sim_time,expected_time])
             return
         var image := root.get_texture().get_image()
         if image == null or image.is_empty():
@@ -188,6 +199,27 @@ func _capture() -> void:
     reach.close()
     print("Engine time ",start_time," .. ",current_scene.sim_time," sales ",current_scene.cash)
     quit(0)
+
+# Replay clicks through the game viewport, never the system pointer.
+func _menu_input(index:int) -> void:
+    var panel=current_scene.panel
+    var target:Rect2
+    match index:
+        50: target=panel.dock_rect(panel.SALES)
+        110: target=panel.tab_rect(panel.STAFF)
+        142: target=panel.priority_rect(1,current_scene.work.NORMAL)
+        184: target=panel.tab_rect(panel.STOCK)
+        232: target=panel.tab_rect(panel.OPTIONS)
+        270: target=panel._choice(3,1)
+        290: target=panel.close_rect()
+        _: return
+    var click:=InputEventMouseButton.new()
+    click.position=target.get_center()
+    click.button_index=MOUSE_BUTTON_LEFT
+    click.pressed=true
+    root.push_input(click,true)
+    click.pressed=false
+    root.push_input(click,true)
 
 func _reach(file:FileAccess,index:int,actor:String,phase:String,ground:Vector2,target:Vector2i) -> void:
     var grid=current_scene.Grid

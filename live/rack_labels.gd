@@ -66,11 +66,11 @@ func draw_notice(target:CanvasItem) -> void:
         notice_font.font_names=PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","PingFang SC"])
     var label:="库存 · "+str(MODE_NAMES[mode])
     var width:=ceili(notice_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x)
-    target.draw_rect(Rect2(24,24,width+64,50),INK)
-    target.draw_rect(Rect2(26,26,width+60,46),BACKGROUNDS[0])
-    target.draw_rect(Rect2(34,36,26,26),DIGIT_COLORS[0])
-    target.draw_string(ThemeDB.fallback_font,Vector2(34,56),"I",HORIZONTAL_ALIGNMENT_CENTER,26,19,INK)
-    target.draw_string(notice_font,Vector2(72,57),label,HORIZONTAL_ALIGNMENT_LEFT,-1,21,DIGIT_COLORS[0])
+    target.draw_rect(Rect2(24,126,width+64,50),INK)
+    target.draw_rect(Rect2(26,128,width+60,46),BACKGROUNDS[0])
+    target.draw_rect(Rect2(34,138,26,26),DIGIT_COLORS[0])
+    target.draw_string(ThemeDB.fallback_font,Vector2(34,158),"I",HORIZONTAL_ALIGNMENT_CENTER,26,19,INK)
+    target.draw_string(notice_font,Vector2(72,159),label,HORIZONTAL_ALIGNMENT_LEFT,-1,21,DIGIT_COLORS[0])
 
 static func _plaque(count:int,level:int) -> Image:
     var trim:Color=ACCENTS[level]

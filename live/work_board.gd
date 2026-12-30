@@ -19,7 +19,6 @@ var owner:=-1
 var bowl:=-1
 var started:=false
 var finished:=[0,0]
-var opened:=false
 var reason:=""
 
 func priority(index:int) -> int:
@@ -73,18 +72,3 @@ func update_status(room) -> void:
         reason="净碗柜已满"
     elif not can_claim(room,BACK) and not can_claim(room,FRONT):
         reason="洗碗通道被挡"
-
-func status(room) -> String:
-    if owner<0:
-        if not reason.is_empty():
-            return reason
-        return "暂无待洗碗" if room.kitchen.used.is_empty() else "等待员工完成手头工作"
-    var action:="取脏碗"
-    if started:
-        if room.residue[bowl]<0:
-            action="送回净碗"
-        elif room.server.clip in ["dip","scrub"] or room.kitchen.phase in ["dip","wash"]:
-            action="正在清洗"
-        else:
-            action="前往水槽"
-    return "%s · %s%s" % [staff[owner].name,action,"（完成后停）" if not priority(owner) else ""]
